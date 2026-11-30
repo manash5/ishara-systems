@@ -61,3 +61,26 @@ export const SignSchema = z.object({
 });
 
 export type SignType = z.infer<typeof SignSchema>;
+
+/** What the API returns for a sign: the public fields plus signed media URLs (never the storage keys). */
+export const SignResponseSchema = SignSchema.pick({
+  id: true,
+  slug: true,
+  kind: true,
+  category: true,
+  letterGroup: true,
+  glyph: true,
+  meaningEn: true,
+  meaningNe: true,
+  howTo: true,
+  recognitionMethod: true,
+  recognitionKey: true,
+  verification: true,
+  attribution: true,
+}).extend({
+  animationUrl: z.string().nullable(),
+  posterUrl: z.string().nullable(),
+  videoUrl: z.string().nullable(),
+});
+
+export type SignResponse = z.infer<typeof SignResponseSchema>;

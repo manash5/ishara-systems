@@ -4,13 +4,14 @@ import path from "node:path";
 import { getTableColumns, sql } from "drizzle-orm";
 import type { PgDatabase } from "drizzle-orm/pg-core";
 import { SignsContentFileDto, type SignContentDto } from "../dtos/sign-content.dto";
+import { SIGN_BUCKET } from "../config/storage";
 import type * as schema from "../models";
 import { signs, type NewSign } from "../models";
 
 // NOTE: no import of config/constant.ts or database/db.ts here — they read env / exit the process.
 // The caller injects the db and storage so tests can use PGlite and a fake bucket.
 
-export const SIGN_BUCKET = "sign-videos";
+export { SIGN_BUCKET };
 export const CACHE_CONTROL = "31536000";
 
 export type SeedDb = PgDatabase<any, typeof schema>;

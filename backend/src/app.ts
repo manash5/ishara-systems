@@ -7,6 +7,7 @@ import { pingDb } from "./database/db";
 import { HttpException } from "./exceptions/http-exception";
 import { errorMiddleware } from "./middleware/error.middleware";
 import { notFoundMiddleware } from "./middleware/not-found.middleware";
+import signRoute from "./routes/sign.route";
 import { ApiResponseHelper } from "./utils/api-response";
 
 const app = express();
@@ -38,6 +39,7 @@ app.get("/api/v1/health", async (_req: Request, res: Response) => {
 });
 
 // Feature routers are mounted here: app.use("/api/v1/<resource>", route);
+app.use("/api/v1/signs", signRoute);
 
 app.use(notFoundMiddleware);
 app.use(errorMiddleware);

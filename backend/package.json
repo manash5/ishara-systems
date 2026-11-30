@@ -15,7 +15,8 @@
     "seed:content": "tsx src/seed/seed-content.cli.ts",
     "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js",
     "content:curriculum": "tsx src/seed/build-curriculum.cli.ts",
-    "seed:curriculum": "tsx src/seed/seed-curriculum.cli.ts"
+    "seed:curriculum": "tsx src/seed/seed-curriculum.cli.ts",
+    "content:offline-seed": "tsx src/seed/export-offline-seed.cli.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.119.2",

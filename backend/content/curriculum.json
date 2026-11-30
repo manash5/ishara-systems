@@ -1,0 +1,4607 @@
+{
+  "units": [
+    {
+      "id": "7bd25ae1-e652-5ce7-beea-12a8581d29fe",
+      "position": 1,
+      "title": "Vowels",
+      "subtitle": "अ आ इ ई उ ऊ ऋ ए ऐ ओ औ अं अः",
+      "color": "teal",
+      "published": true,
+      "lessons": [
+        {
+          "id": "c9308872-9903-5142-9d73-e8752582ccce",
+          "position": 1,
+          "title": "अ आ इ ई",
+          "kind": "lesson",
+          "xpReward": 10,
+          "minutes": 5,
+          "exercises": [
+            {
+              "id": "a3385437-b5f3-5a86-8789-9fd7ec937375",
+              "type": "watch",
+              "sign": "a",
+              "payload": {
+                "title": "अ  a",
+                "description": null,
+                "tip": "Watch the hand shape. Slow motion and the mirror button can help.",
+                "verified": false
+              }
+            },
+            {
+              "id": "8b9bbb73-f286-5a9e-9c0f-d9fb71866cb5",
+              "type": "watch",
+              "sign": "aa",
+              "payload": {
+                "title": "आ  ā",
+                "description": null,
+                "tip": "Watch the hand shape. Slow motion and the mirror button can help.",
+                "verified": false
+              }
+            },
+            {
+              "id": "505f1304-d4a9-5e0f-9d08-004666b4e7e5",
+              "type": "watch",
+              "sign": "i",
+              "payload": {
+                "title": "इ  i",
+                "description": null,
+                "tip": "Watch the hand shape. Slow motion and the mirror button can help.",
+                "verified": false
+              }
+            },
+            {
+              "id": "7dd7fad4-8e38-5464-a50e-3c6285261528",
+              "type": "watch",
+              "sign": "ii",
+              "payload": {
+                "title": "ई  ī",
+                "description": null,
+                "tip": "Watch the hand shape. Slow motion and the mirror button can help.",
+                "verified": false
+              }
+            },
+            {
+              "id": "43894998-6dc8-51d5-88ba-2dbd1244596d",
+              "type": "recognise",
+              "sign": "i",
+              "payload": {
+                "options": [
+                  "आ  ā",
+                  "इ  i",
+                  "अ  a",
+                  "ई  ī"
+                ],
+                "optionSlugs": [
+                  "aa",
+                  "i",
+                  "a",
+                  "ii"
+                ],
+                "answerIndex": 1
+              }
+            },
+            {
+              "id": "2a4562c5-5f4e-535d-9789-9dd36ce62d21",
+              "type": "recognise",
+              "sign": "ii",
+              "payload": {
+                "options": [
+                  "इ  i",
+                  "आ  ā",
+                  "ई  ī",
+                  "अ  a"
+                ],
+                "optionSlugs": [
+                  "i",
+                  "aa",
+                  "ii",
+                  "a"
+                ],
+                "answerIndex": 2
+              }
+            },
+            {
+              "id": "81e4893f-b161-5bab-9655-0865c777809c",
+              "type": "recognise",
+              "sign": "a",
+              "payload": {
+                "options": [
+                  "अ  a",
+                  "ई  ī",
+                  "आ  ā",
+                  "इ  i"
+                ],
+                "optionSlugs": [
+                  "a",
+                  "ii",
+                  "aa",
+                  "i"
+                ],
+                "answerIndex": 0
+              }
+            },
+            {
+              "id": "1e2e1a8d-d323-5341-9f92-5320f9e3f520",
+              "type": "recognise",
+              "sign": "aa",
+              "payload": {
+                "options": [
+                  "इ  i",
+                  "ई  ī",
+                  "अ  a",
+                  "आ  ā"
+                ],
+                "optionSlugs": [
+                  "i",
+                  "ii",
+                  "a",
+                  "aa"
+                ],
+                "answerIndex": 3
+              }
+            },
+            {
+              "id": "d3249b34-c0c2-5991-94f3-a5ef002a7ba8",
+              "type": "pick_sign",
+              "sign": "i",
+              "payload": {
+                "meaning": "इ  i",
+                "optionSlugs": [
+                  "aa",
+                  "a",
+                  "ii",
+                  "i"
+                ],
+                "answerIndex": 3
+              }
+            },
+            {
+              "id": "81acad91-8bbd-5b86-b78a-21463f80f4ed",
+              "type": "pick_sign",
+              "sign": "a",
+              "payload": {
+                "meaning": "अ  a",
+                "optionSlugs": [
+                  "a",
+                  "ii",
+                  "i",
+                  "aa"
+                ],
+                "answerIndex": 0
+              }
+            },
+            {
+              "id": "daf524a4-efe9-5790-b1ea-aa0e3de77813",
+              "type": "pick_sign",
+              "sign": "ii",
+              "payload": {
+                "meaning": "ई  ī",
+                "optionSlugs": [
+                  "a",
+                  "aa",
+                  "ii",
+                  "i"
+                ],
+                "answerIndex": 2
+              }
+            },
+            {
+              "id": "93534068-6ae8-552a-b9e8-e2d898713f99",
+              "type": "pick_sign",
+              "sign": "aa",
+              "payload": {
+                "meaning": "आ  ā",
+                "optionSlugs": [
+                  "aa",
+                  "ii",
+                  "a",
+                  "i"
+                ],
+                "answerIndex": 0
+              }
+            },
+            {
+              "id": "c819bf73-d174-51d8-8a5e-b3076fb2cbad",
+              "type": "match_pairs",
+              "sign": "aa",
+              "payload": {
+                "words": [
+                  "आ  ā",
+                  "इ  i",
+                  "ई  ī"
+                ],
+                "optionSlugs": [
+                  "aa",
+                  "i",
+                  "ii"
+                ],
+                "videoOrder": [
+                  0,
+                  2,
+                  1
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "d6ddb7c5-2c0f-547b-b8c3-b006e5c4cd54",
+          "position": 2,
+          "title": "उ ऊ ऋ",
+          "kind": "lesson",
+          "xpReward": 10,
+          "minutes": 5,
+          "exercises": [
+            {
+              "id": "3ddb2318-dbed-5b71-b021-0821ab6e1d9a",
+              "type": "watch",
+              "sign": "u",
+              "payload": {
+                "title": "उ  u",
+                "description": null,
+                "tip": "Watch the hand shape. Slow motion and the mirror button can help.",
+                "verified": false
+              }
+            },
+            {
+              "id": "4f7d3d11-9c5a-5426-b9d2-aee934138fe6",
+              "type": "watch",
+              "sign": "uu",
+              "payload": {
+                "title": "ऊ  ū",
+                "description": null,
+                "tip": "Watch the hand shape. Slow motion and the mirror button can help.",
+                "verified": false
+              }
+            },
+            {
+              "id": "d321684e-785d-5d90-a8cf-fa94547f15ed",
+              "type": "watch",
+              "sign": "ri",
+              "payload": {
+                "title": "ऋ  ṛ",
+                "description": null,
+                "tip": "Watch the hand shape. Slow motion and the mirror button can help.",
+                "verified": false
+              }
+            },
+            {
+              "id": "70546c46-9aa6-5ef6-a791-987b109e59da",
+              "type": "recognise",
+              "sign": "uu",
+              "payload": {
+                "options": [
+                  "ऋ  ṛ",
+                  "इ  i",
+                  "ऊ  ū",
+                  "उ  u"
+                ],
+                "optionSlugs": [
+                  "ri",
+                  "i",
+                  "uu",
+                  "u"
+                ],
+                "answerIndex": 2
+              }
+            },
+            {
+              "id": "264f9948-2b2f-5624-b048-b6b76e01b24c",
+              "type": "recognise",
+              "sign": "u",
+              "payload": {
+                "options": [
+                  "उ  u",
+                  "ऊ  ū",
+                  "ऋ  ṛ",
+                  "अ  a"
+                ],
+                "optionSlugs": [
+                  "u",
+                  "uu",
+                  "ri",
+                  "a"
+                ],
+                "answerIndex": 0
+              }
+            },
+            {
+              "id": "4d9e2857-7bc9-5bfb-925e-9711e313ec2e",
+              "type": "recognise",
+              "sign": "ri",
+              "payload": {
+                "options": [
+                  "ऋ  ṛ",
+                  "उ  u",
+                  "ऊ  ū",
+                  "अ  a"
+                ],
+                "optionSlugs": [
+                  "ri",
+                  "u",
+                  "uu",
+                  "a"
+                ],
+                "answerIndex": 0
+              }
+            },
+            {
+              "id": "a5561c93-ff95-5f23-8edb-dcea72525e37",
+              "type": "pick_sign",
+              "sign": "u",
+              "payload": {
+                "meaning": "उ  u",
+                "optionSlugs": [
+                  "uu",
+                  "a",
+                  "ri",
+                  "u"
+                ],
+                "answerIndex": 3
+              }
+            },
+            {
+              "id": "db844232-aebb-5e75-aba5-72bb29613168",
+              "type": "pick_sign",
+              "sign": "ri",
+              "payload": {
+                "meaning": "ऋ  ṛ",
+                "optionSlugs": [
+                  "i",
+                  "u",
+                  "uu",
+                  "ri"
+                ],
+                "answerIndex": 3
+              }
+            },
+            {
+              "id": "34aa2a9f-02d1-57c5-a18b-317b17bfdcf4",
+              "type": "pick_sign",
+              "sign": "uu",
+              "payload": {
+                "meaning": "ऊ  ū",
+                "optionSlugs": [
+                  "ri",
+                  "ii",
+                  "u",
+                  "uu"
+                ],
+                "answerIndex": 3
+              }
+            },
+            {
+              "id": "dab13fea-2009-5a87-bb4b-0cd50478e76b",
+              "type": "match_pairs",
+              "sign": "u",
+              "payload": {
+                "words": [
+                  "उ  u",
+                  "ऊ  ū",
+                  "ऋ  ṛ"
+                ],
+                "optionSlugs": [
+                  "u",
+                  "uu",
+                  "ri"
+                ],
+                "videoOrder": [
+                  0,
+                  2,
+                  1
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "b350914c-22eb-5c05-9d30-c7913bccbab1",
+          "position": 3,
+          "title": "ए ऐ ओ",
+          "kind": "lesson",
+          "xpReward": 10,
+          "minutes": 5,
+          "exercises": [
+            {
+              "id": "bacb2f08-a60f-58c1-a5b8-72adc4d06433",
+              "type": "watch",
+              "sign": "e",
+              "payload": {
+                "title": "ए  e",
+                "description": null,
+                "tip": "Watch the hand shape. Slow motion and the mirror button can help.",
+                "verified": false
+              }
+            },
+            {
+              "id": "f7843423-1c2f-516f-be77-23c1de61688e",
+              "type": "watch",
+              "sign": "ai",
+              "payload": {
+                "title": "ऐ  ai",
+                "description": null,
+                "tip": "Watch the hand shape. Slow motion and the mirror button can help.",
+                "verified": false
+              }
+            },
+            {
+              "id": "28ef7820-5829-5f9e-b588-7ff5f8401bf4",
+              "type": "watch",
+              "sign": "o",
+              "payload": {
+                "title": "ओ  o",
+                "description": null,
+                "tip": "Watch the hand shape. Slow motion and the mirror button can help.",
+                "verified": false
+              }
+            },
+            {
+              "id": "66c01819-f12d-52df-9915-6feb5e814d56",
+              "type": "recognise",
+              "sign": "ai",
+              "payload": {
+                "options": [
+                  "ए  e",
+                  "ओ  o",
+                  "ऐ  ai",
+                  "ई  ī"
+                ],
+                "optionSlugs": [
+                  "e",
+                  "o",
+                  "ai",
+                  "ii"
+                ],
+                "answerIndex": 2
+              }
+            },
+            {
+              "id": "0c2bc38a-743e-5e00-8da7-e848cb6958c9",
+              "type": "recognise",
+              "sign": "o",
+              "payload": {
+                "options": [
+                  "ए  e",
+                  "ओ  o",
+                  "ई  ī",
+                  "ऐ  ai"
+                ],
+                "optionSlugs": [
+                  "e",
+                  "o",
+                  "ii",
+                  "ai"
+                ],
+                "answerIndex": 1
+              }
+            },
+            {
+              "id": "bc5fcddc-b0a3-5821-a70f-0335a09772bd",
+              "type": "recognise",
+              "sign": "e",
+              "payload": {
+                "options": [
+                  "ए  e",
+                  "इ  i",
+                  "ओ  o",
+                  "ऐ  ai"
+                ],
+                "optionSlugs": [
+                  "e",
+                  "i",
+                  "o",
+                  "ai"
+                ],
+                "answerIndex": 0
+              }
+            },
+            {
+              "id": "2be64e5c-eaa6-5d05-8591-20a0c33754b7",
+              "type": "pick_sign",
+              "sign": "e",
+              "payload": {
+                "meaning": "ए  e",
+                "optionSlugs": [
+                  "o",
+                  "ai",
+                  "e",
+                  "ri"
+                ],
+                "answerIndex": 2
+              }
+            },
+            {
+              "id": "92855b54-bc4b-51d5-a94a-4978e8cd861a",
+              "type": "pick_sign",
+              "sign": "ai",
+              "payload": {
+                "meaning": "ऐ  ai",
+                "optionSlugs": [
+                  "u",
+                  "o",
+                  "ai",
+                  "e"
+                ],
+                "answerIndex": 2
+              }
+            },
+            {
+              "id": "4abd4cc6-6e65-5480-8e1e-bf4ef36dcb1c",
+              "type": "pick_sign",
+              "sign": "o",
+              "payload": {
+                "meaning": "ओ  o",
+                "optionSlugs": [
+                  "o",
+                  "uu",
+                  "ai",
+                  "e"
+                ],
+                "answerIndex": 0
+              }
+            },
+            {
+              "id": "c8758f73-a31e-540b-b7c9-6b3689019199",
+              "type": "match_pairs",
+              "sign": "o",
+              "payload": {
+                "words": [
+                  "ओ  o",
+                  "ए  e",
+                  "ऐ  ai"
+                ],
+                "optionSlugs": [
+                  "o",
+                  "e",
+                  "ai"
+                ],
+                "videoOrder": [
+                  2,
+                  1,
+                  0
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "0c790bb8-4174-53cf-a4fc-f15d6d0889bd",
+          "position": 4,
+          "title": "औ अं अः",
+          "kind": "lesson",
+          "xpReward": 10,
+          "minutes": 5,
+          "exercises": [
+            {
+              "id": "fe1cf37d-2380-5b6f-96a2-e8cccf67b5e2",
+              "type": "watch",
+              "sign": "au",
+              "payload": {
+                "title": "औ  au",
+                "description": null,
+                "tip": "Watch the hand shape. Slow motion and the mirror button can help.",
+                "verified": false
+              }
+            },
+            {
+              "id": "4a5f7a20-bd51-539e-b974-9a32a73c6846",
+              "type": "watch",
+              "sign": "am",
+              "payload": {
+                "title": "अं  aṃ",
+                "description": null,
+                "tip": "Watch the hand shape. Slow motion and the mirror button can help.",
+                "verified": false
+              }
+            },
+            {
+              "id": "1d11e862-e1bf-5750-ac8c-4662ad7a3446",
+              "type": "watch",
+              "sign": "ah",
+              "payload": {
+                "title": "अः  aḥ",
+                "description": null,
+                "tip": "Watch the hand shape. Slow motion and the mirror button can help.",
+                "verified": false
+              }
+            },
+            {
+              "id": "8d660249-eb4d-546d-b097-89eee589062f",
+              "type": "recognise",
+              "sign": "am",
+              "payload": {
+                "options": [
+                  "अं  aṃ",
+                  "औ  au",
+                  "ए  e",
+                  "अः  aḥ"
+                ],
+                "optionSlugs": [
+                  "am",
+                  "au",
+                  "e",
+                  "ah"
+                ],
+                "answerIndex": 0
+              }
+            },
+            {
+              "id": "0ddbcece-33b9-53c1-80db-7836caf93ee3",
+              "type": "recognise",
+              "sign": "au",
+              "payload": {
+                "options": [
+                  "अः  aḥ",
+                  "अं  aṃ",
+                  "औ  au",
+                  "आ  ā"
+                ],
+                "optionSlugs": [
+                  "ah",
+                  "am",
+                  "au",
+                  "aa"
+                ],
+                "answerIndex": 2
+              }
+            },
+            {
+              "id": "3a3c8f01-f521-5b0f-95f4-a2d102911f3f",
+              "type": "recognise",
+              "sign": "ah",
+              "payload": {
+                "options": [
+                  "अं  aṃ",
+                  "इ  i",
+                  "औ  au",
+                  "अः  aḥ"
+                ],
+                "optionSlugs": [
+                  "am",
+                  "i",
+                  "au",
+                  "ah"
+                ],
+                "answerIndex": 3
+              }
+            },
+            {
+              "id": "3b5f2cf7-f322-5ea7-a7a7-6e716f095757",
+              "type": "pick_sign",
+              "sign": "am",
+              "payload": {
+                "meaning": "अं  aṃ",
+                "optionSlugs": [
+                  "au",
+                  "ah",
+                  "am",
+                  "o"
+                ],
+                "answerIndex": 2
+              }
+            },
+            {
+              "id": "4818df0f-8003-5d58-9113-406d4746649b",
+              "type": "pick_sign",
+              "sign": "ah",
+              "payload": {
+                "meaning": "अः  aḥ",
+                "optionSlugs": [
+                  "am",
+                  "au",
+                  "a",
+                  "ah"
+                ],
+                "answerIndex": 3
+              }
+            },
+            {
+              "id": "acb9d313-26a2-5650-bbe8-df91348135dc",
+              "type": "pick_sign",
+              "sign": "au",
+              "payload": {
+                "meaning": "औ  au",
+                "optionSlugs": [
+                  "ri",
+                  "am",
+                  "ah",
+                  "au"
+                ],
+                "answerIndex": 3
+              }
+            },
+            {
+              "id": "d80ee43b-fe01-5ffa-b3e1-0d4989624cf8",
+              "type": "match_pairs",
+              "sign": "am",
+              "payload": {
+                "words": [
+                  "अं  aṃ",
+                  "औ  au",
+                  "अः  aḥ"
+                ],
+                "optionSlugs": [
+                  "am",
+                  "au",
+                  "ah"
+                ],
+                "videoOrder": [
+                  2,
+                  0,
+                  1
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "46d0d5c3-311e-5634-b6bd-69b528bab77e",
+          "position": 5,
+          "title": "Review: Vowels",
+          "kind": "review",
+          "xpReward": 10,
+          "minutes": 5,
+          "exercises": [
+            {
+              "id": "e6ecc4c8-efa9-5aa3-a6ff-0b5b17b11d90",
+              "type": "recognise",
+              "sign": "o",
+              "payload": {
+                "options": [
+                  "आ  ā",
+                  "ओ  o",
+                  "अः  aḥ",
+                  "उ  u"
+                ],
+                "optionSlugs": [
+                  "aa",
+                  "o",
+                  "ah",
+                  "u"
+                ],
+                "answerIndex": 1
+              }
+            },
+            {
+              "id": "d04247e2-10c1-5a92-88f1-e493cc34fffc",
+              "type": "recognise",
+              "sign": "e",
+              "payload": {
+                "options": [
+                  "ए  e",
+                  "ऐ  ai",
+                  "ओ  o",
+                  "अः  aḥ"
+                ],
+                "optionSlugs": [
+                  "e",
+                  "ai",
+                  "o",
+                  "ah"
+                ],
+                "answerIndex": 0
+              }
+            },
+            {
+              "id": "6d4fee40-7df8-5297-9c8c-f17abc38e629",
+              "type": "recognise",
+              "sign": "ah",
+              "payload": {
+                "options": [
+                  "उ  u",
+                  "औ  au",
+                  "अः  aḥ",
+                  "ओ  o"
+                ],
+                "optionSlugs": [
+                  "u",
+                  "au",
+                  "ah",
+                  "o"
+                ],
+                "answerIndex": 2
+              }
+            },
+            {
+              "id": "d3f4a916-2e05-5892-b375-f112697e9687",
+              "type": "recognise",
+              "sign": "ai",
+              "payload": {
+                "options": [
+                  "ऊ  ū",
+                  "ऐ  ai",
+                  "उ  u",
+                  "ओ  o"
+                ],
+                "optionSlugs": [
+                  "uu",
+                  "ai",
+                  "u",
+                  "o"
+                ],
+                "answerIndex": 1
+              }
+            },
+            {
+              "id": "4dda7c55-5add-5e95-85c2-1f38415cb16f",
+              "type": "recognise",
+              "sign": "au",
+              "payload": {
+                "options": [
+                  "इ  i",
+                  "ओ  o",
+                  "ऐ  ai",
+                  "औ  au"
+                ],
+                "optionSlugs": [
+                  "i",
+                  "o",
+                  "ai",
+                  "au"
+                ],
+                "answerIndex": 3
+              }
+            },
+            {
+              "id": "359ec39a-f673-5537-abeb-beb10d93cf39",
+              "type": "recognise",
+              "sign": "ii",
+              "payload": {
+                "options": [
+                  "अ  a",
+                  "ऋ  ṛ",
+                  "ए  e",
+                  "ई  ī"
+                ],
+                "optionSlugs": [
+                  "a",
+                  "ri",
+                  "e",
+                  "ii"
+                ],
+                "answerIndex": 3
+              }
+            },
+            {
+              "id": "ecb512d8-e57c-5a66-8daa-36ecf6655a95",
+              "type": "recognise",
+              "sign": "uu",
+              "payload": {
+                "options": [
+                  "ऊ  ū",
+                  "ई  ī",
+                  "उ  u",
+                  "ऋ  ṛ"
+                ],
+                "optionSlugs": [
+                  "uu",
+                  "ii",
+                  "u",
+                  "ri"
+                ],
+                "answerIndex": 0
+              }
+            },
+            {
+              "id": "0c5fcf87-b50a-5b0c-a3c7-36da0f674ade",
+              "type": "recognise",
+              "sign": "ri",
+              "payload": {
+                "options": [
+                  "ऐ  ai",
+                  "उ  u",
+                  "ऋ  ṛ",
+                  "इ  i"
+                ],
+                "optionSlugs": [
+                  "ai",
+                  "u",
+                  "ri",
+                  "i"
+                ],
+                "answerIndex": 2
+              }
+            },
+            {
+              "id": "b392ac1b-3abe-5d37-86e0-dd709c90d6e6",
+              "type": "pick_sign",
+              "sign": "ri",
+              "payload": {
+                "meaning": "ऋ  ṛ",
+                "optionSlugs": [
+                  "ri",
+                  "a",
+                  "aa",
+                  "i"
+                ],
+                "answerIndex": 0
+              }
+            },
+            {
+              "id": "1392a479-1fbe-587e-ac18-8d51446f2ca5",
+              "type": "pick_sign",
+              "sign": "ii",
+              "payload": {
+                "meaning": "ई  ī",
+                "optionSlugs": [
+                  "uu",
+                  "ii",
+                  "e",
+                  "a"
+                ],
+                "answerIndex": 1
+              }
+            },
+            {
+              "id": "71127ddc-0d80-537f-aa43-60e1294e8450",
+              "type": "pick_sign",
+              "sign": "u",
+              "payload": {
+                "meaning": "उ  u",
+                "optionSlugs": [
+                  "u",
+                  "ah",
+                  "au",
+                  "uu"
+                ],
+                "answerIndex": 0
+              }
+            },
+            {
+              "id": "1b9bd80f-b6a9-559f-bc87-7d6166d3e698",
+              "type": "pick_sign",
+              "sign": "ai",
+              "payload": {
+                "meaning": "ऐ  ai",
+                "optionSlugs": [
+                  "aa",
+                  "ai",
+                  "ri",
+                  "am"
+                ],
+                "answerIndex": 1
+              }
+            },
+            {
+              "id": "22887a20-dd5b-5d26-a36d-b22001473487",
+              "type": "match_pairs",
+              "sign": "ri",
+              "payload": {
+                "words": [
+                  "ऋ  ṛ",
+                  "इ  i",
+                  "ऊ  ū"
+                ],
+                "optionSlugs": [
+                  "ri",
+                  "i",
+                  "uu"
+                ],
+                "videoOrder": [
+                  1,
+                  0,
+                  2
+                ]
+              }
+            },
+            {
+              "id": "8bc9300c-c1a6-5b57-aed4-e7e7ec51d0d2",
+              "type": "match_pairs",
+              "sign": "am",
+              "payload": {
+                "words": [
+                  "अं  aṃ",
+                  "ओ  o",
+                  "ऐ  ai"
+                ],
+                "optionSlugs": [
+                  "am",
+                  "o",
+                  "ai"
+                ],
+                "videoOrder": [
+                  2,
+                  1,
+                  0
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "155dbec0-f7dc-5924-93c3-d1dc1364da54",
+      "position": 2,
+      "title": "क-वर्ग",
+      "subtitle": "क ख ग घ ङ",
+      "color": "mint",
+      "published": true,
+      "lessons": [
+        {
+          "id": "8bdd5b01-fd02-5c35-abed-a6c07d960259",
+          "position": 1,
+          "title": "क ख ग",
+          "kind": "lesson",
+          "xpReward": 10,
+          "minutes": 5,
+          "exercises": [
+            {
+              "id": "2ad3c53f-ac1c-5f50-827e-e226d6b7f2fd",
+              "type": "watch",
+              "sign": "ka",
+              "payload": {
+                "title": "क  ka",
+                "description": null,
+                "tip": "Watch the hand shape. Slow motion and the mirror button can help.",
+                "verified": false
+              }
+            },
+            {
+              "id": "fd0d8a2e-2676-510c-acd5-2071d680712b",
+              "type": "watch",
+              "sign": "kha",
+              "payload": {
+                "title": "ख  kha",
+                "description": null,
+                "tip": "Watch the hand shape. Slow motion and the mirror button can help.",
+                "verified": false
+              }
+            },
+            {
+              "id": "f7579b06-d5dc-56bd-a8e5-5dd1a3270198",
+              "type": "watch",
+              "sign": "ga",
+              "payload": {
+                "title": "ग  ga",
+                "description": null,
+                "tip": "Watch the hand shape. Slow motion and the mirror button can help.",
+                "verified": false
+              }
+            },
+            {
+              "id": "69b3de81-70ad-5a51-b1b1-2d7263d72c74",
+              "type": "recognise",
+              "sign": "kha",
+              "payload": {
+                "options": [
+                  "औ  au",
+                  "ग  ga",
+                  "ख  kha",
+                  "क  ka"
+                ],
+                "optionSlugs": [
+                  "au",
+                  "ga",
+                  "kha",
+                  "ka"
+                ],
+                "answerIndex": 2
+              }
+            },
+            {
+              "id": "0339d1f0-c035-5f1c-93ee-7b932db1f815",
+              "type": "recognise",
+              "sign": "ga",
+              "payload": {
+                "options": [
+                  "क  ka",
+                  "ग  ga",
+                  "ख  kha",
+                  "आ  ā"
+                ],
+                "optionSlugs": [
+                  "ka",
+                  "ga",
+                  "kha",
+                  "aa"
+                ],
+                "answerIndex": 1
+              }
+            },
+            {
+              "id": "3a638da7-5396-5dfa-b3c7-8065c0b141c7",
+              "type": "recognise",
+              "sign": "ka",
+              "payload": {
+                "options": [
+                  "ख  kha",
+                  "ग  ga",
+                  "क  ka",
+                  "आ  ā"
+                ],
+                "optionSlugs": [
+                  "kha",
+                  "ga",
+                  "ka",
+                  "aa"
+                ],
+                "answerIndex": 2
+              }
+            },
+            {
+              "id": "d42deb9e-9a43-57cb-800d-353e2ddd84f4",
+              "type": "pick_sign",
+              "sign": "ka",
+              "payload": {
+                "meaning": "क  ka",
+                "optionSlugs": [
+                  "ka",
+                  "ga",
+                  "kha",
+                  "e"
+                ],
+                "answerIndex": 0
+              }
+            },
+            {
+              "id": "723362fb-121d-5348-a2c6-c35597476479",
+              "type": "pick_sign",
+              "sign": "kha",
+              "payload": {
+                "meaning": "ख  kha",
+                "optionSlugs": [
+                  "ka",
+                  "ga",
+                  "kha",
+                  "o"
+                ],
+                "answerIndex": 2
+              }
+            },
+            {
+              "id": "ef614abd-a20d-5ce2-ba8d-9751b98faf41",
+              "type": "pick_sign",
+              "sign": "ga",
+              "payload": {
+                "meaning": "ग  ga",
+                "optionSlugs": [
+                  "a",
+                  "kha",
+                  "ka",
+                  "ga"
+                ],
+                "answerIndex": 3
+              }
+            },
+            {
+              "id": "20bba00b-7fef-5689-9465-e3a409353e9e",
+              "type": "match_pairs",
+              "sign": "kha",
+              "payload": {
+                "words": [
+                  "ख  kha",
+                  "ग  ga",
+                  "क  ka"
+                ],
+                "optionSlugs": [
+                  "kha",
+                  "ga",
+                  "ka"
+                ],
+                "videoOrder": [
+                  2,
+                  1,
+                  0
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "6fde267d-196e-591d-9cf7-59b82a8a3fba",
+          "position": 2,
+          "title": "घ ङ",
+          "kind": "lesson",
+          "xpReward": 10,
+          "minutes": 5,
+          "exercises": [
+            {
+              "id": "fc222d9b-a524-5b25-9d51-0ff2a0132cc6",
+              "type": "watch",
+              "sign": "gha",
+              "payload": {
+                "title": "घ  gha",
+                "description": null,
+                "tip": "Watch the hand shape. Slow motion and the mirror button can help.",
+                "verified": false
+              }
+            },
+            {
+              "id": "6924eb84-db6b-50cd-9d81-c9434e1712e4",
+              "type": "watch",
+              "sign": "nga",
+              "payload": {
+                "title": "ङ  ṅa",
+                "description": null,
+                "tip": "Watch the hand shape. Slow motion and the mirror button can help.",
+                "verified": false
+              }
+            },
+            {
+              "id": "d8390fe3-3a24-5482-8ce9-d1ccb4962200",
+              "type": "recognise",
+              "sign": "gha",
+              "payload": {
+                "options": [
+                  "ग  ga",
+                  "ख  kha",
+                  "ङ  ṅa",
+                  "घ  gha"
+                ],
+                "optionSlugs": [
+                  "ga",
+                  "kha",
+                  "nga",
+                  "gha"
+                ],
+                "answerIndex": 3
+              }
+            },
+            {
+              "id": "7b1dc664-e571-56da-869c-c246d460c67c",
+              "type": "recognise",
+              "sign": "nga",
+              "payload": {
+                "options": [
+                  "क  ka",
+                  "घ  gha",
+                  "ख  kha",
+                  "ङ  ṅa"
+                ],
+                "optionSlugs": [
+                  "ka",
+                  "gha",
+                  "kha",
+                  "nga"
+                ],
+                "answerIndex": 3
+              }
+            },
+            {
+              "id": "dcac1382-722b-5a08-8ec2-eafd997e69e1",
+              "type": "pick_sign",
+              "sign": "nga",
+              "payload": {
+                "meaning": "ङ  ṅa",
+                "optionSlugs": [
+                  "gha",
+                  "ka",
+                  "ga",
+                  "nga"
+                ],
+                "answerIndex": 3
+              }
+            },
+            {
+              "id": "73bd3d47-1ad5-557f-9336-2122f9428cf5",
+              "type": "pick_sign",
+              "sign": "gha",
+              "payload": {
+                "meaning": "घ  gha",
+                "optionSlugs": [
+                  "ga",
+                  "gha",
+                  "ka",
+                  "nga"
+                ],
+                "answerIndex": 1
+              }
+            },
+            {
+              "id": "9f573da1-54e3-504e-b94c-78c7c06c1e7b",
+              "type": "match_pairs",
+              "sign": "nga",
+              "payload": {
+                "words": [
+                  "ङ  ṅa",
+                  "घ  gha"
+                ],
+                "optionSlugs": [
+                  "nga",
+                  "gha"
+                ],
+                "videoOrder": [
+                  0,
+                  1
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "b3fff975-95cd-561c-9b57-6cb8fc03bf62",
+          "position": 3,
+          "title": "Review: क-वर्ग",
+          "kind": "review",
+          "xpReward": 10,
+          "minutes": 5,
+          "exercises": [
+            {
+              "id": "0547c636-8ad8-51e7-b69b-544d55c3c2b2",
+              "type": "recognise",
+              "sign": "ga",
+              "payload": {
+                "options": [
+                  "ग  ga",
+                  "ङ  ṅa",
+                  "क  ka",
+                  "घ  gha"
+                ],
+                "optionSlugs": [
+                  "ga",
+                  "nga",
+                  "ka",
+                  "gha"
+                ],
+                "answerIndex": 0
+              }
+            },
+            {
+              "id": "21335dee-2555-5a9f-aa0a-a5c3565ef256",
+              "type": "recognise",
+              "sign": "ka",
+              "payload": {
+                "options": [
+                  "ख  kha",
+                  "ग  ga",
+                  "घ  gha",
+                  "क  ka"
+                ],
+                "optionSlugs": [
+                  "kha",
+                  "ga",
+                  "gha",
+                  "ka"
+                ],
+                "answerIndex": 3
+              }
+            },
+            {
+              "id": "53bf16ce-e6af-5dec-b0f7-d5ba691e9fdd",
+              "type": "recognise",
+              "sign": "kha",
+              "payload": {
+                "options": [
+                  "घ  gha",
+                  "ख  kha",
+                  "ङ  ṅa",
+                  "ग  ga"
+                ],
+                "optionSlugs": [
+                  "gha",
+                  "kha",
+                  "nga",
+                  "ga"
+                ],
+                "answerIndex": 1
+              }
+            },
+            {
+              "id": "52a2c3b5-9a3e-5b2b-b1af-6565cd7c3a9b",
+              "type": "recognise",
+              "sign": "nga",
+              "payload": {
+                "options": [
+                  "क  ka",
+                  "ख  kha",
+                  "ग  ga",
+                  "ङ  ṅa"
+                ],
+                "optionSlugs": [
+                  "ka",
+                  "kha",
+                  "ga",
+                  "nga"
+                ],
+                "answerIndex": 3
+              }
+            },
+            {
+              "id": "3aa8e3ca-4229-5c7e-88ad-a69c4a543b40",
+              "type": "recognise",
+              "sign": "gha",
+              "payload": {
+                "options": [
+                  "क  ka",
+                  "ङ  ṅa",
+                  "घ  gha",
+                  "ग  ga"
+                ],
+                "optionSlugs": [
+                  "ka",
+                  "nga",
+                  "gha",
+                  "ga"
+                ],
+                "answerIndex": 2
+              }
+            },
+            {
+              "id": "0b27bfde-c37a-5be3-92ac-eacaf7f471c6",
+              "type": "pick_sign",
+              "sign": "ga",
+              "payload": {
+                "meaning": "ग  ga",
+                "optionSlugs": [
+                  "ga",
+                  "nga",
+                  "ka",
+                  "kha"
+                ],
+                "answerIndex": 0
+              }
+            },
+            {
+              "id": "eee86f70-b478-5429-968a-dc17fbebaea7",
+              "type": "pick_sign",
+              "sign": "gha",
+              "payload": {
+                "meaning": "घ  gha",
+                "optionSlugs": [
+                  "gha",
+                  "ka",
+                  "ga",
+                  "nga"
+                ],
+                "answerIndex": 0
+              }
+            },
+            {
+              "id": "6156ceaa-1563-5b5e-a058-29f11f6094e9",
+              "type": "pick_sign",
+              "sign": "ka",
+              "payload": {
+                "meaning": "क  ka",
+                "optionSlugs": [
+                  "kha",
+                  "gha",
+                  "nga",
+                  "ka"
+                ],
+                "answerIndex": 3
+              }
+            },
+            {
+              "id": "f1ab3794-7d99-5b26-ada6-56da64ef1839",
+              "type": "pick_sign",
+              "sign": "kha",
+              "payload": {
+                "meaning": "ख  kha",
+                "optionSlugs": [
+                  "ga",
+                  "ka",
+                  "kha",
+                  "gha"
+                ],
+                "answerIndex": 2
+              }
+            },
+            {
+              "id": "2a06363c-bfb5-5f13-8799-f26d1d5e8c94",
+              "type": "match_pairs",
+              "sign": "ka",
+              "payload": {
+                "words": [
+                  "क  ka",
+                  "घ  gha",
+                  "ग  ga"
+                ],
+                "optionSlugs": [
+                  "ka",
+                  "gha",
+                  "ga"
+                ],
+                "videoOrder": [
+                  2,
+                  1,
+                  0
+                ]
+              }
+            },
+            {
+              "id": "241ba6ab-24c6-5d98-a7eb-00f016518f2d",
+              "type": "match_pairs",
+              "sign": "kha",
+              "payload": {
+                "words": [
+                  "ख  kha",
+                  "ङ  ṅa"
+                ],
+                "optionSlugs": [
+                  "kha",
+                  "nga"
+                ],
+                "videoOrder": [
+                  1,
+                  0
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "306ff0e3-94b9-55c7-a461-78cf9ad98c58",
+      "position": 3,
+      "title": "च-वर्ग",
+      "subtitle": "च छ ज झ ञ",
+      "color": "lavender",
+      "published": true,
+      "lessons": [
+        {
+          "id": "732176d6-fec8-5a74-bd69-89aadcfdd43c",
+          "position": 1,
+          "title": "च छ ज",
+          "kind": "lesson",
+          "xpReward": 10,
+          "minutes": 5,
+          "exercises": [
+            {
+              "id": "9058e989-09ca-598e-99df-4decc0fde6e1",
+              "type": "watch",
+              "sign": "cha",
+              "payload": {
+                "title": "च  cha",
+                "description": null,
+                "tip": "Watch the hand shape. Slow motion and the mirror button can help.",
+                "verified": false
+              }
+            },
+            {
+              "id": "a348410c-6376-5557-a345-8dd94d30931e",
+              "type": "watch",
+              "sign": "chha",
+              "payload": {
+                "title": "छ  chha",
+                "description": null,
+                "tip": "Watch the hand shape. Slow motion and the mirror button can help.",
+                "verified": false
+              }
+            },
+            {
+              "id": "a01b662f-2293-5edb-a737-c5c67cb274f6",
+              "type": "watch",
+              "sign": "ja",
+              "payload": {
+                "title": "ज  ja",
+                "description": null,
+                "tip": "Watch the hand shape. Slow motion and the mirror button can help.",
+                "verified": false
+              }
+            },
+            {
+              "id": "d244f362-54b5-5dd6-9a50-b1dfbc34d9f0",
+              "type": "recognise",
+              "sign": "ja",
+              "payload": {
+                "options": [
+                  "च  cha",
+                  "ऐ  ai",
+                  "ज  ja",
+                  "छ  chha"
+                ],
+                "optionSlugs": [
+                  "cha",
+                  "ai",
+                  "ja",
+                  "chha"
+                ],
+                "answerIndex": 2
+              }
+            },
+            {
+              "id": "489d557b-cefd-5e20-b7a9-03b1ebb628af",
+              "type": "recognise",
+              "sign": "chha",
+              "payload": {
+                "options": [
+                  "च  cha",
+                  "छ  chha",
+                  "ज  ja",
+                  "ऊ  ū"
+                ],
+                "optionSlugs": [
+                  "cha",
+                  "chha",
+                  "ja",
+                  "uu"
+                ],
+                "answerIndex": 1
+              }
+            },
+            {
+              "id": "6a2dfe3f-3a7b-51b4-ae8a-9dd2dd18a6dc",
+              "type": "recognise",
+              "sign": "cha",
+              "payload": {
+                "options": [
+                  "छ  chha",
+                  "उ  u",
+                  "ज  ja",
+                  "च  cha"
+                ],
+                "optionSlugs": [
+                  "chha",
+                  "u",
+                  "ja",
+                  "cha"
+                ],
+                "answerIndex": 3
+              }
+            },
+            {
+              "id": "09f46bdf-2381-58aa-ac88-6dd9d415bba1",
+              "type": "pick_sign",
+              "sign": "cha",
+              "payload": {
+                "meaning": "च  cha",
+                "optionSlugs": [
+                  "cha",
+                  "ja",
+                  "o",
+                  "chha"
+                ],
+                "answerIndex": 0
+              }
+            },
+            {
+              "id": "adf5d8a0-7f3c-5f05-9770-5217cedb03d8",
+              "type": "pick_sign",
+              "sign": "chha",
+              "payload": {
+                "meaning": "छ  chha",
+                "optionSlugs": [
+                  "nga",
+                  "chha",
+                  "ja",
+                  "cha"
+                ],
+                "answerIndex": 1
+              }
+            },
+            {
+              "id": "73fcffe2-474c-58a8-9bb3-b44b8968bad8",
+              "type": "pick_sign",
+              "sign": "ja",
+              "payload": {
+                "meaning": "ज  ja",
+                "optionSlugs": [
+                  "cha",
+                  "chha",
+                  "ja",
+                  "ai"
+                ],
+                "answerIndex": 2
+              }
+            },
+            {
+              "id": "1329b436-2609-52fe-8809-20a1aa0310b1",
+              "type": "match_pairs",
+              "sign": "cha",
+              "payload": {
+                "words": [
+                  "च  cha",
+                  "छ  chha",
+                  "ज  ja"
+                ],
+                "optionSlugs": [
+                  "cha",
+                  "chha",
+                  "ja"
+                ],
+                "videoOrder": [
+                  0,
+                  1,
+                  2
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "cddedd07-c1f8-5a44-be2c-5b3126beb5cb",
+          "position": 2,
+          "title": "झ ञ",
+          "kind": "lesson",
+          "xpReward": 10,
+          "minutes": 5,
+          "exercises": [
+            {
+              "id": "becb411d-a6ce-5049-930c-58c93283a8b0",
+              "type": "watch",
+              "sign": "jha",
+              "payload": {
+                "title": "झ  jha",
+                "description": null,
+                "tip": "Watch the hand shape. Slow motion and the mirror button can help.",
+                "verified": false
+              }
+            },
+            {
+              "id": "fa849bb1-0ee8-5768-bef1-a05727c186f0",
+              "type": "watch",
+              "sign": "nya",
+              "payload": {
+                "title": "ञ  ña",
+                "description": null,
+                "tip": "Watch the hand shape. Slow motion and the mirror button can help.",
+                "verified": false
+              }
+            },
+            {
+              "id": "82fdd4fe-477a-50bd-ab7e-842030be346e",
+              "type": "recognise",
+              "sign": "nya",
+              "payload": {
+                "options": [
+                  "ञ  ña",
+                  "च  cha",
+                  "झ  jha",
+                  "ज  ja"
+                ],
+                "optionSlugs": [
+                  "nya",
+                  "cha",
+                  "jha",
+                  "ja"
+                ],
+                "answerIndex": 0
+              }
+            },
+            {
+              "id": "5906efd1-5997-5acb-bd3c-4342432bf5b9",
+              "type": "recognise",
+              "sign": "jha",
+              "payload": {
+                "options": [
+                  "छ  chha",
+                  "झ  jha",
+                  "च  cha",
+                  "ञ  ña"
+                ],
+                "optionSlugs": [
+                  "chha",
+                  "jha",
+                  "cha",
+                  "nya"
+                ],
+                "answerIndex": 1
+              }
+            },
+            {
+              "id": "4fcd6535-c513-5f1c-a0c2-f87721f46ddd",
+              "type": "pick_sign",
+              "sign": "nya",
+              "payload": {
+                "meaning": "ञ  ña",
+                "optionSlugs": [
+                  "nya",
+                  "cha",
+                  "ja",
+                  "jha"
+                ],
+                "answerIndex": 0
+              }
+            },
+            {
+              "id": "a170988f-f0ef-5ac3-bb13-ec727f9eaea7",
+              "type": "pick_sign",
+              "sign": "jha",
+              "payload": {
+                "meaning": "झ  jha",
+                "optionSlugs": [
+                  "cha",
+                  "nya",
+                  "jha",
+                  "chha"
+                ],
+                "answerIndex": 2
+              }
+            },
+            {
+              "id": "2545d521-f1cd-5108-b66c-064281150ca8",
+              "type": "match_pairs",
+              "sign": "nya",
+              "payload": {
+                "words": [
+                  "ञ  ña",
+                  "झ  jha"
+                ],
+                "optionSlugs": [
+                  "nya",
+                  "jha"
+                ],
+                "videoOrder": [
+                  1,
+                  0
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "4f6369a2-e279-5b59-a0ea-870b71d2e7c7",
+          "position": 3,
+          "title": "Review: च-वर्ग",
+          "kind": "review",
+          "xpReward": 10,
+          "minutes": 5,
+          "exercises": [
+            {
+              "id": "9e16a36e-2db9-5678-a47f-b36c41897c2f",
+              "type": "recognise",
+              "sign": "chha",
+              "payload": {
+                "options": [
+                  "ज  ja",
+                  "झ  jha",
+                  "च  cha",
+                  "छ  chha"
+                ],
+                "optionSlugs": [
+                  "ja",
+                  "jha",
+                  "cha",
+                  "chha"
+                ],
+                "answerIndex": 3
+              }
+            },
+            {
+              "id": "fbfd8974-712b-5a7b-8b6f-8b4b48c92ec6",
+              "type": "recognise",
+              "sign": "ja",
+              "payload": {
+                "options": [
+                  "झ  jha",
+                  "ज  ja",
+                  "च  cha",
+                  "ञ  ña"
+                ],
+                "optionSlugs": [
+                  "jha",
+                  "ja",
+                  "cha",
+                  "nya"
+                ],
+                "answerIndex": 1
+              }
+            },
+            {
+              "id": "2b6440ef-4d67-52eb-899f-cf66f307d046",
+              "type": "recognise",
+              "sign": "nya",
+              "payload": {
+                "options": [
+                  "ञ  ña",
+                  "छ  chha",
+                  "च  cha",
+                  "ज  ja"
+                ],
+                "optionSlugs": [
+                  "nya",
+                  "chha",
+                  "cha",
+                  "ja"
+                ],
+                "answerIndex": 0
+              }
+            },
+            {
+              "id": "de4f5803-f4d3-5f91-bb9e-cb3b0be6cbd6",
+              "type": "recognise",
+              "sign": "cha",
+              "payload": {
+                "options": [
+                  "च  cha",
+                  "झ  jha",
+                  "ज  ja",
+                  "ञ  ña"
+                ],
+                "optionSlugs": [
+                  "cha",
+                  "jha",
+                  "ja",
+                  "nya"
+                ],
+                "answerIndex": 0
+              }
+            },
+            {
+              "id": "7d6f2059-8f12-5a16-954e-6d6678aedf11",
+              "type": "recognise",
+              "sign": "jha",
+              "payload": {
+                "options": [
+                  "ज  ja",
+                  "च  cha",
+                  "छ  chha",
+                  "झ  jha"
+                ],
+                "optionSlugs": [
+                  "ja",
+                  "cha",
+                  "chha",
+                  "jha"
+                ],
+                "answerIndex": 3
+              }
+            },
+            {
+              "id": "11e19da7-bc1f-5a42-83f6-d63742c3e34b",
+              "type": "pick_sign",
+              "sign": "nya",
+              "payload": {
+                "meaning": "ञ  ña",
+                "optionSlugs": [
+                  "nya",
+                  "ja",
+                  "cha",
+                  "chha"
+                ],
+                "answerIndex": 0
+              }
+            },
+            {
+              "id": "6bdb68df-2cfb-5bbd-be2c-15527a30db00",
+              "type": "pick_sign",
+              "sign": "cha",
+              "payload": {
+                "meaning": "च  cha",
+                "optionSlugs": [
+                  "cha",
+                  "ja",
+                  "chha",
+                  "nya"
+                ],
+                "answerIndex": 0
+              }
+            },
+            {
+              "id": "72e13bdd-d7cc-5da1-8e61-6422cdb2aae1",
+              "type": "pick_sign",
+              "sign": "chha",
+              "payload": {
+                "meaning": "छ  chha",
+                "optionSlugs": [
+                  "jha",
+                  "chha",
+                  "ja",
+                  "nya"
+                ],
+                "answerIndex": 1
+              }
+            },
+            {
+              "id": "5d76bed5-b403-55d8-8d95-4d239c7e39e5",
+              "type": "pick_sign",
+              "sign": "jha",
+              "payload": {
+                "meaning": "झ  jha",
+                "optionSlugs": [
+                  "cha",
+                  "jha",
+                  "ja",
+                  "chha"
+                ],
+                "answerIndex": 1
+              }
+            },
+            {
+              "id": "adc8f177-0ba5-54c5-a22f-1e136907bb8a",
+              "type": "match_pairs",
+              "sign": "chha",
+              "payload": {
+                "words": [
+                  "छ  chha",
+                  "झ  jha",
+                  "ञ  ña"
+                ],
+                "optionSlugs": [
+                  "chha",
+                  "jha",
+                  "nya"
+                ],
+                "videoOrder": [
+                  2,
+                  0,
+                  1
+                ]
+              }
+            },
+            {
+              "id": "8990906b-7a38-5881-a2a0-10c0f34f3c51",
+              "type": "match_pairs",
+              "sign": "ja",
+              "payload": {
+                "words": [
+                  "ज  ja",
+                  "च  cha"
+                ],
+                "optionSlugs": [
+                  "ja",
+                  "cha"
+                ],
+                "videoOrder": [
+                  1,
+                  0
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "91299d4a-a3f2-5a81-ae2d-9efeefe6f01b",
+      "position": 4,
+      "title": "ट-वर्ग",
+      "subtitle": "ट ठ ड ढ ण",
+      "color": "lime",
+      "published": true,
+      "lessons": [
+        {
+          "id": "2f044b05-991e-5d1f-92c0-e50807f0382c",
+          "position": 1,
+          "title": "ट ठ ड",
+          "kind": "lesson",
+          "xpReward": 10,
+          "minutes": 5,
+          "exercises": [
+            {
+              "id": "892c3b4a-7e7f-5008-aa6a-376892840930",
+              "type": "watch",
+              "sign": "tta",
+              "payload": {
+                "title": "ट  ṭa",
+                "description": null,
+                "tip": "Watch the hand shape. Slow motion and the mirror button can help.",
+                "verified": false
+              }
+            },
+            {
+              "id": "1f226c82-9dc7-5b8e-8c2c-44035a1d9927",
+              "type": "watch",
+              "sign": "ttha",
+              "payload": {
+                "title": "ठ  ṭha",
+                "description": null,
+                "tip": "Watch the hand shape. Slow motion and the mirror button can help.",
+                "verified": false
+              }
+            },
+            {
+              "id": "51e5f495-e6c0-50e3-ba2a-aeaa05759991",
+              "type": "watch",
+              "sign": "dda",
+              "payload": {
+                "title": "ड  ḍa",
+                "description": null,
+                "tip": "Watch the hand shape. Slow motion and the mirror button can help.",
+                "verified": false
+              }
+            },
+            {
+              "id": "54ecdeca-2f87-5cfc-be17-763316643b95",
+              "type": "recognise",
+              "sign": "dda",
+              "payload": {
+                "options": [
+                  "आ  ā",
+                  "ठ  ṭha",
+                  "ड  ḍa",
+                  "ट  ṭa"
+                ],
+                "optionSlugs": [
+                  "aa",
+                  "ttha",
+                  "dda",
+                  "tta"
+                ],
+                "answerIndex": 2
+              }
+            },
+            {
+              "id": "59253604-7db7-56a2-a3ec-8101edf1a43c",
+              "type": "recognise",
+              "sign": "tta",
+              "payload": {
+                "options": [
+                  "ड  ḍa",
+                  "ट  ṭa",
+                  "इ  i",
+                  "ठ  ṭha"
+                ],
+                "optionSlugs": [
+                  "dda",
+                  "tta",
+                  "i",
+                  "ttha"
+                ],
+                "answerIndex": 1
+              }
+            },
+            {
+              "id": "ad97bcbb-963d-5bc6-b489-1a6150db68d2",
+              "type": "recognise",
+              "sign": "ttha",
+              "payload": {
+                "options": [
+                  "ठ  ṭha",
+                  "ऋ  ṛ",
+                  "ट  ṭa",
+                  "ड  ḍa"
+                ],
+                "optionSlugs": [
+                  "ttha",
+                  "ri",
+                  "tta",
+                  "dda"
+                ],
+                "answerIndex": 0
+              }
+            },
+            {
+              "id": "aced346e-47f9-55f9-b6ea-811b6058a18f",
+              "type": "pick_sign",
+              "sign": "dda",
+              "payload": {
+                "meaning": "ड  ḍa",
+                "optionSlugs": [
+                  "dda",
+                  "ttha",
+                  "tta",
+                  "chha"
+                ],
+                "answerIndex": 0
+              }
+            },
+            {
+              "id": "b85d85c4-1dd0-5e39-ad88-7822e5180947",
+              "type": "pick_sign",
+              "sign": "tta",
+              "payload": {
+                "meaning": "ट  ṭa",
+                "optionSlugs": [
+                  "ttha",
+                  "dda",
+                  "kha",
+                  "tta"
+                ],
+                "answerIndex": 3
+              }
+            },
+            {
+              "id": "33e23a70-2b88-5961-8bd8-18aa6784bb36",
+              "type": "pick_sign",
+              "sign": "ttha",
+              "payload": {
+                "meaning": "ठ  ṭha",
+                "optionSlugs": [
+                  "dda",
+                  "ttha",
+                  "chha",
+                  "tta"
+                ],
+                "answerIndex": 1
+              }
+            },
+            {
+              "id": "3db54dd6-0d11-566c-aa89-c26d19b2d239",
+              "type": "match_pairs",
+              "sign": "tta",
+              "payload": {
+                "words": [
+                  "ट  ṭa",
+                  "ड  ḍa",
+                  "ठ  ṭha"
+                ],
+                "optionSlugs": [
+                  "tta",
+                  "dda",
+                  "ttha"
+                ],
+                "videoOrder": [
+                  1,
+                  0,
+                  2
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "2689dc1b-40ce-503c-8963-678c50e1d661",
+          "position": 2,
+          "title": "ढ ण",
+          "kind": "lesson",
+          "xpReward": 10,
+          "minutes": 5,
+          "exercises": [
+            {
+              "id": "bab4bbff-ed6f-5549-8b51-2662621fbe6b",
+              "type": "watch",
+              "sign": "ddha",
+              "payload": {
+                "title": "ढ  ḍha",
+                "description": null,
+                "tip": "Watch the hand shape. Slow motion and the mirror button can help.",
+                "verified": false
+              }
+            },
+            {
+              "id": "915f42bc-4ed6-5a71-bb43-60b80219230e",
+              "type": "watch",
+              "sign": "nna",
+              "payload": {
+                "title": "ण  ṇa",
+                "description": null,
+                "tip": "Watch the hand shape. Slow motion and the mirror button can help.",
+                "verified": false
+              }
+            },
+            {
+              "id": "7d7ff8c0-7df8-5c5c-97e8-61b04cd9460b",
+              "type": "recognise",
+              "sign": "nna",
+              "payload": {
+                "options": [
+                  "ड  ḍa",
+                  "ढ  ḍha",
+                  "ट  ṭa",
+                  "ण  ṇa"
+                ],
+                "optionSlugs": [
+                  "dda",
+                  "ddha",
+                  "tta",
+                  "nna"
+                ],
+                "answerIndex": 3
+              }
+            },
+            {
+              "id": "def391a0-0885-5be3-a3ff-e7719cd83248",
+              "type": "recognise",
+              "sign": "ddha",
+              "payload": {
+                "options": [
+                  "ढ  ḍha",
+                  "ण  ṇa",
+                  "ठ  ṭha",
+                  "ट  ṭa"
+                ],
+                "optionSlugs": [
+                  "ddha",
+                  "nna",
+                  "ttha",
+                  "tta"
+                ],
+                "answerIndex": 0
+              }
+            },
+            {
+              "id": "476c61ba-2f1f-5a04-9f81-2217a0963cef",
+              "type": "pick_sign",
+              "sign": "nna",
+              "payload": {
+                "meaning": "ण  ṇa",
+                "optionSlugs": [
+                  "dda",
+                  "ddha",
+                  "nna",
+                  "tta"
+                ],
+                "answerIndex": 2
+              }
+            },
+            {
+              "id": "246f73a5-0746-50f4-aa5f-9ae42c8a68a6",
+              "type": "pick_sign",
+              "sign": "ddha",
+              "payload": {
+                "meaning": "ढ  ḍha",
+                "optionSlugs": [
+                  "nna",
+                  "tta",
+                  "dda",
+                  "ddha"
+                ],
+                "answerIndex": 3
+              }
+            },
+            {
+              "id": "7fffa4aa-9c44-5718-913d-b22d4b0a9711",
+              "type": "match_pairs",
+              "sign": "ddha",
+              "payload": {
+                "words": [
+                  "ढ  ḍha",
+                  "ण  ṇa"
+                ],
+                "optionSlugs": [
+                  "ddha",
+                  "nna"
+                ],
+                "videoOrder": [
+                  0,
+                  1
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "6f0da7fa-08fe-5715-9f5f-eb88fe5a55c1",
+          "position": 3,
+          "title": "Review: ट-वर्ग",
+          "kind": "review",
+          "xpReward": 10,
+          "minutes": 5,
+          "exercises": [
+            {
+              "id": "1b2dcb7d-480f-54a4-a0c6-7da828d1cb22",
+              "type": "recognise",
+              "sign": "dda",
+              "payload": {
+                "options": [
+                  "ढ  ḍha",
+                  "ड  ḍa",
+                  "ठ  ṭha",
+                  "ण  ṇa"
+                ],
+                "optionSlugs": [
+                  "ddha",
+                  "dda",
+                  "ttha",
+                  "nna"
+                ],
+                "answerIndex": 1
+              }
+            },
+            {
+              "id": "b4ed21fa-06a7-5f45-b1e6-3f0d33d8adfc",
+              "type": "recognise",
+              "sign": "ddha",
+              "payload": {
+                "options": [
+                  "ण  ṇa",
+                  "ट  ṭa",
+                  "ढ  ḍha",
+                  "ठ  ṭha"
+                ],
+                "optionSlugs": [
+                  "nna",
+                  "tta",
+                  "ddha",
+                  "ttha"
+                ],
+                "answerIndex": 2
+              }
+            },
+            {
+              "id": "2cb933eb-a283-5845-8df7-814a829f2e2a",
+              "type": "recognise",
+              "sign": "nna",
+              "payload": {
+                "options": [
+                  "ड  ḍa",
+                  "ठ  ṭha",
+                  "ढ  ḍha",
+                  "ण  ṇa"
+                ],
+                "optionSlugs": [
+                  "dda",
+                  "ttha",
+                  "ddha",
+                  "nna"
+                ],
+                "answerIndex": 3
+              }
+            },
+            {
+              "id": "b469f234-7568-56b0-9245-1d7a8943dd65",
+              "type": "recognise",
+              "sign": "tta",
+              "payload": {
+                "options": [
+                  "ट  ṭa",
+                  "ठ  ṭha",
+                  "ढ  ḍha",
+                  "ड  ḍa"
+                ],
+                "optionSlugs": [
+                  "tta",
+                  "ttha",
+                  "ddha",
+                  "dda"
+                ],
+                "answerIndex": 0
+              }
+            },
+            {
+              "id": "b0af53bc-7066-51ff-a634-104bee1836d7",
+              "type": "recognise",
+              "sign": "ttha",
+              "payload": {
+                "options": [
+                  "ण  ṇa",
+                  "ठ  ṭha",
+                  "ड  ḍa",
+                  "ट  ṭa"
+                ],
+                "optionSlugs": [
+                  "nna",
+                  "ttha",
+                  "dda",
+                  "tta"
+                ],
+                "answerIndex": 1
+              }
+            },
+            {
+              "id": "38de3073-5ce3-59c9-8a93-7e484d51771c",
+              "type": "pick_sign",
+              "sign": "nna",
+              "payload": {
+                "meaning": "ण  ṇa",
+                "optionSlugs": [
+                  "ttha",
+                  "dda",
+                  "ddha",
+                  "nna"
+                ],
+                "answerIndex": 3
+              }
+            },
+            {
+              "id": "84f40770-25de-5825-807e-c6531637cb09",
+              "type": "pick_sign",
+              "sign": "dda",
+              "payload": {
+                "meaning": "ड  ḍa",
+                "optionSlugs": [
+                  "ddha",
+                  "ttha",
+                  "dda",
+                  "nna"
+                ],
+                "answerIndex": 2
+              }
+            },
+            {
+              "id": "8023c19a-46d4-5faf-8edf-57faee647b41",
+              "type": "pick_sign",
+              "sign": "tta",
+              "payload": {
+                "meaning": "ट  ṭa",
+                "optionSlugs": [
+                  "tta",
+                  "ttha",
+                  "dda",
+                  "ddha"
+                ],
+                "answerIndex": 0
+              }
+            },
+            {
+              "id": "14e10c9d-e33d-5a33-b6ac-e6e83ccf1976",
+              "type": "pick_sign",
+              "sign": "ttha",
+              "payload": {
+                "meaning": "ठ  ṭha",
+                "optionSlugs": [
+                  "ttha",
+                  "nna",
+                  "dda",
+                  "ddha"
+                ],
+                "answerIndex": 0
+              }
+            },
+            {
+              "id": "4322c0fe-9d4f-5b1c-85ac-49e0316eb92e",
+              "type": "match_pairs",
+              "sign": "ddha",
+              "payload": {
+                "words": [
+                  "ढ  ḍha",
+                  "ण  ṇa",
+                  "ड  ḍa"
+                ],
+                "optionSlugs": [
+                  "ddha",
+                  "nna",
+                  "dda"
+                ],
+                "videoOrder": [
+                  2,
+                  1,
+                  0
+                ]
+              }
+            },
+            {
+              "id": "51e52e30-4152-5cfa-9547-abeb76c0f58b",
+              "type": "match_pairs",
+              "sign": "ttha",
+              "payload": {
+                "words": [
+                  "ठ  ṭha",
+                  "ट  ṭa"
+                ],
+                "optionSlugs": [
+                  "ttha",
+                  "tta"
+                ],
+                "videoOrder": [
+                  1,
+                  0
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "8d0595a5-95e5-5ec7-b705-ddbd2db09fe2",
+      "position": 5,
+      "title": "त-वर्ग",
+      "subtitle": "त थ द ध न",
+      "color": "teal",
+      "published": true,
+      "lessons": [
+        {
+          "id": "c65ba7db-6e20-598a-b19f-5f3aea52996e",
+          "position": 1,
+          "title": "त थ द",
+          "kind": "lesson",
+          "xpReward": 10,
+          "minutes": 5,
+          "exercises": [
+            {
+              "id": "ffd7a9b8-e6fa-5f1b-b8f1-61b449fac6bb",
+              "type": "watch",
+              "sign": "ta",
+              "payload": {
+                "title": "त  ta",
+                "description": null,
+                "tip": "Watch the hand shape. Slow motion and the mirror button can help.",
+                "verified": false
+              }
+            },
+            {
+              "id": "f65dff98-3d9b-5ef8-a2e9-555c27f39432",
+              "type": "watch",
+              "sign": "tha",
+              "payload": {
+                "title": "थ  tha",
+                "description": null,
+                "tip": "Watch the hand shape. Slow motion and the mirror button can help.",
+                "verified": false
+              }
+            },
+            {
+              "id": "13f3e5e9-0797-5b2d-971f-ec953abb80da",
+              "type": "watch",
+              "sign": "da",
+              "payload": {
+                "title": "द  da",
+                "description": null,
+                "tip": "Watch the hand shape. Slow motion and the mirror button can help.",
+                "verified": false
+              }
+            },
+            {
+              "id": "b4ea8107-89b1-5d8c-9088-bd57f3583562",
+              "type": "recognise",
+              "sign": "tha",
+              "payload": {
+                "options": [
+                  "द  da",
+                  "थ  tha",
+                  "उ  u",
+                  "त  ta"
+                ],
+                "optionSlugs": [
+                  "da",
+                  "tha",
+                  "u",
+                  "ta"
+                ],
+                "answerIndex": 1
+              }
+            },
+            {
+              "id": "05603e33-c4d8-599a-ac5a-f70258a3b23e",
+              "type": "recognise",
+              "sign": "ta",
+              "payload": {
+                "options": [
+                  "द  da",
+                  "ढ  ḍha",
+                  "थ  tha",
+                  "त  ta"
+                ],
+                "optionSlugs": [
+                  "da",
+                  "ddha",
+                  "tha",
+                  "ta"
+                ],
+                "answerIndex": 3
+              }
+            },
+            {
+              "id": "b4a9800a-8076-5a24-a98d-e199a4f947b5",
+              "type": "recognise",
+              "sign": "da",
+              "payload": {
+                "options": [
+                  "द  da",
+                  "थ  tha",
+                  "ओ  o",
+                  "त  ta"
+                ],
+                "optionSlugs": [
+                  "da",
+                  "tha",
+                  "o",
+                  "ta"
+                ],
+                "answerIndex": 0
+              }
+            },
+            {
+              "id": "8b289fd0-5ba6-5119-bff7-72af6fddbf45",
+              "type": "pick_sign",
+              "sign": "tha",
+              "payload": {
+                "meaning": "थ  tha",
+                "optionSlugs": [
+                  "da",
+                  "dda",
+                  "ta",
+                  "tha"
+                ],
+                "answerIndex": 3
+              }
+            },
+            {
+              "id": "d684477b-ed5a-53bc-a13e-5399ac0909a4",
+              "type": "pick_sign",
+              "sign": "ta",
+              "payload": {
+                "meaning": "त  ta",
+                "optionSlugs": [
+                  "tha",
+                  "gha",
+                  "ta",
+                  "da"
+                ],
+                "answerIndex": 2
+              }
+            },
+            {
+              "id": "7a0f4628-221c-5987-9758-646bc66c48ae",
+              "type": "pick_sign",
+              "sign": "da",
+              "payload": {
+                "meaning": "द  da",
+                "optionSlugs": [
+                  "da",
+                  "ai",
+                  "ta",
+                  "tha"
+                ],
+                "answerIndex": 0
+              }
+            },
+            {
+              "id": "6d684eef-20cf-546f-a1bc-134d3aa0a33e",
+              "type": "match_pairs",
+              "sign": "da",
+              "payload": {
+                "words": [
+                  "द  da",
+                  "थ  tha",
+                  "त  ta"
+                ],
+                "optionSlugs": [
+                  "da",
+                  "tha",
+                  "ta"
+                ],
+                "videoOrder": [
+                  2,
+                  1,
+                  0
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "156b4c00-b942-5e19-9ea4-6dccc4aee8a5",
+          "position": 2,
+          "title": "ध न",
+          "kind": "lesson",
+          "xpReward": 10,
+          "minutes": 5,
+          "exercises": [
+            {
+              "id": "83d46621-d9a4-5849-b198-40127c9b832a",
+              "type": "watch",
+              "sign": "dha",
+              "payload": {
+                "title": "ध  dha",
+                "description": null,
+                "tip": "Watch the hand shape. Slow motion and the mirror button can help.",
+                "verified": false
+              }
+            },
+            {
+              "id": "38eaed7f-3fef-5593-9ce4-0ab1294973e3",
+              "type": "watch",
+              "sign": "na",
+              "payload": {
+                "title": "न  na",
+                "description": null,
+                "tip": "Watch the hand shape. Slow motion and the mirror button can help.",
+                "verified": false
+              }
+            },
+            {
+              "id": "88373aaf-ee3d-542b-b6e6-2cf9d42509db",
+              "type": "recognise",
+              "sign": "dha",
+              "payload": {
+                "options": [
+                  "न  na",
+                  "थ  tha",
+                  "त  ta",
+                  "ध  dha"
+                ],
+                "optionSlugs": [
+                  "na",
+                  "tha",
+                  "ta",
+                  "dha"
+                ],
+                "answerIndex": 3
+              }
+            },
+            {
+              "id": "a8c5f18d-9b09-5e19-948e-f2dc61561738",
+              "type": "recognise",
+              "sign": "na",
+              "payload": {
+                "options": [
+                  "थ  tha",
+                  "ध  dha",
+                  "न  na",
+                  "द  da"
+                ],
+                "optionSlugs": [
+                  "tha",
+                  "dha",
+                  "na",
+                  "da"
+                ],
+                "answerIndex": 2
+              }
+            },
+            {
+              "id": "6acc7270-f47a-564b-b98a-72688e125576",
+              "type": "pick_sign",
+              "sign": "dha",
+              "payload": {
+                "meaning": "ध  dha",
+                "optionSlugs": [
+                  "na",
+                  "dha",
+                  "da",
+                  "tha"
+                ],
+                "answerIndex": 1
+              }
+            },
+            {
+              "id": "407d2b04-06a7-5378-b39a-5eed1e0b131c",
+              "type": "pick_sign",
+              "sign": "na",
+              "payload": {
+                "meaning": "न  na",
+                "optionSlugs": [
+                  "tha",
+                  "da",
+                  "dha",
+                  "na"
+                ],
+                "answerIndex": 3
+              }
+            },
+            {
+              "id": "30a3d37d-488d-53c1-9cac-efc338928802",
+              "type": "match_pairs",
+              "sign": "na",
+              "payload": {
+                "words": [
+                  "न  na",
+                  "ध  dha"
+                ],
+                "optionSlugs": [
+                  "na",
+                  "dha"
+                ],
+                "videoOrder": [
+                  0,
+                  1
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "ea8ca255-6222-5889-9492-c967a4293efa",
+          "position": 3,
+          "title": "Review: त-वर्ग",
+          "kind": "review",
+          "xpReward": 10,
+          "minutes": 5,
+          "exercises": [
+            {
+              "id": "5a57b314-438f-5d59-b3e1-e9a151a0e962",
+              "type": "recognise",
+              "sign": "na",
+              "payload": {
+                "options": [
+                  "त  ta",
+                  "थ  tha",
+                  "न  na",
+                  "द  da"
+                ],
+                "optionSlugs": [
+                  "ta",
+                  "tha",
+                  "na",
+                  "da"
+                ],
+                "answerIndex": 2
+              }
+            },
+            {
+              "id": "ddffac1d-405d-5119-b20a-34efbb113f78",
+              "type": "recognise",
+              "sign": "dha",
+              "payload": {
+                "options": [
+                  "थ  tha",
+                  "ध  dha",
+                  "त  ta",
+                  "द  da"
+                ],
+                "optionSlugs": [
+                  "tha",
+                  "dha",
+                  "ta",
+                  "da"
+                ],
+                "answerIndex": 1
+              }
+            },
+            {
+              "id": "82d0cf83-5182-5807-b64c-c68eb645470d",
+              "type": "recognise",
+              "sign": "tha",
+              "payload": {
+                "options": [
+                  "ध  dha",
+                  "त  ta",
+                  "थ  tha",
+                  "द  da"
+                ],
+                "optionSlugs": [
+                  "dha",
+                  "ta",
+                  "tha",
+                  "da"
+                ],
+                "answerIndex": 2
+              }
+            },
+            {
+              "id": "f70901b6-7052-5d72-b079-86de50da5c38",
+              "type": "recognise",
+              "sign": "da",
+              "payload": {
+                "options": [
+                  "थ  tha",
+                  "द  da",
+                  "त  ta",
+                  "न  na"
+                ],
+                "optionSlugs": [
+                  "tha",
+                  "da",
+                  "ta",
+                  "na"
+                ],
+                "answerIndex": 1
+              }
+            },
+            {
+              "id": "04d82d0a-26fa-5381-b27a-795770475e41",
+              "type": "recognise",
+              "sign": "ta",
+              "payload": {
+                "options": [
+                  "ध  dha",
+                  "द  da",
+                  "न  na",
+                  "त  ta"
+                ],
+                "optionSlugs": [
+                  "dha",
+                  "da",
+                  "na",
+                  "ta"
+                ],
+                "answerIndex": 3
+              }
+            },
+            {
+              "id": "5e816414-bffd-55ff-8806-93fcdc3d4818",
+              "type": "pick_sign",
+              "sign": "da",
+              "payload": {
+                "meaning": "द  da",
+                "optionSlugs": [
+                  "dha",
+                  "ta",
+                  "da",
+                  "na"
+                ],
+                "answerIndex": 2
+              }
+            },
+            {
+              "id": "17337379-b3d3-5db3-93c1-a8faae590501",
+              "type": "pick_sign",
+              "sign": "ta",
+              "payload": {
+                "meaning": "त  ta",
+                "optionSlugs": [
+                  "da",
+                  "na",
+                  "tha",
+                  "ta"
+                ],
+                "answerIndex": 3
+              }
+            },
+            {
+              "id": "c831f618-12c5-5afc-b237-be6351ba6ee1",
+              "type": "pick_sign",
+              "sign": "na",
+              "payload": {
+                "meaning": "न  na",
+                "optionSlugs": [
+                  "ta",
+                  "dha",
+                  "tha",
+                  "na"
+                ],
+                "answerIndex": 3
+              }
+            },
+            {
+              "id": "313b7c6a-d8ce-5651-9953-68ddbaf11807",
+              "type": "pick_sign",
+              "sign": "dha",
+              "payload": {
+                "meaning": "ध  dha",
+                "optionSlugs": [
+                  "tha",
+                  "ta",
+                  "dha",
+                  "na"
+                ],
+                "answerIndex": 2
+              }
+            },
+            {
+              "id": "ac23cdca-fc81-57d1-9861-2ed5e1f3a2b5",
+              "type": "match_pairs",
+              "sign": "da",
+              "payload": {
+                "words": [
+                  "द  da",
+                  "थ  tha",
+                  "ध  dha"
+                ],
+                "optionSlugs": [
+                  "da",
+                  "tha",
+                  "dha"
+                ],
+                "videoOrder": [
+                  2,
+                  1,
+                  0
+                ]
+              }
+            },
+            {
+              "id": "10956602-43ab-52cc-bd10-2ee79764b176",
+              "type": "match_pairs",
+              "sign": "na",
+              "payload": {
+                "words": [
+                  "न  na",
+                  "त  ta"
+                ],
+                "optionSlugs": [
+                  "na",
+                  "ta"
+                ],
+                "videoOrder": [
+                  0,
+                  1
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "3dc307a1-8cf5-5189-9de5-8bdc2b645eec",
+      "position": 6,
+      "title": "प-वर्ग",
+      "subtitle": "प फ ब भ म",
+      "color": "mint",
+      "published": true,
+      "lessons": [
+        {
+          "id": "62c2041a-c629-5a1f-930e-f48b0fdf8e65",
+          "position": 1,
+          "title": "प फ ब",
+          "kind": "lesson",
+          "xpReward": 10,
+          "minutes": 5,
+          "exercises": [
+            {
+              "id": "f1dff379-ab14-59d1-a7e5-472730b98d88",
+              "type": "watch",
+              "sign": "pa",
+              "payload": {
+                "title": "प  pa",
+                "description": null,
+                "tip": "Watch the hand shape. Slow motion and the mirror button can help.",
+                "verified": false
+              }
+            },
+            {
+              "id": "763d42fc-7cd6-5e7b-99e6-210d897501d7",
+              "type": "watch",
+              "sign": "pha",
+              "payload": {
+                "title": "फ  pha",
+                "description": null,
+                "tip": "Watch the hand shape. Slow motion and the mirror button can help.",
+                "verified": false
+              }
+            },
+            {
+              "id": "ea5c6f4f-54fc-56d5-ad86-49455928d9f0",
+              "type": "watch",
+              "sign": "ba",
+              "payload": {
+                "title": "ब  ba",
+                "description": null,
+                "tip": "Watch the hand shape. Slow motion and the mirror button can help.",
+                "verified": false
+              }
+            },
+            {
+              "id": "5f53ed85-c70e-5988-a1b9-50763438526b",
+              "type": "recognise",
+              "sign": "ba",
+              "payload": {
+                "options": [
+                  "फ  pha",
+                  "प  pa",
+                  "ब  ba",
+                  "अ  a"
+                ],
+                "optionSlugs": [
+                  "pha",
+                  "pa",
+                  "ba",
+                  "a"
+                ],
+                "answerIndex": 2
+              }
+            },
+            {
+              "id": "26759c83-a3bb-56f2-98bf-a11636442f3f",
+              "type": "recognise",
+              "sign": "pa",
+              "payload": {
+                "options": [
+                  "ब  ba",
+                  "क  ka",
+                  "प  pa",
+                  "फ  pha"
+                ],
+                "optionSlugs": [
+                  "ba",
+                  "ka",
+                  "pa",
+                  "pha"
+                ],
+                "answerIndex": 2
+              }
+            },
+            {
+              "id": "661fa94d-5638-5fc6-8d3b-f2648a36c880",
+              "type": "recognise",
+              "sign": "pha",
+              "payload": {
+                "options": [
+                  "ब  ba",
+                  "प  pa",
+                  "फ  pha",
+                  "अ  a"
+                ],
+                "optionSlugs": [
+                  "ba",
+                  "pa",
+                  "pha",
+                  "a"
+                ],
+                "answerIndex": 2
+              }
+            },
+            {
+              "id": "f063595e-261e-5aa5-aeee-9f94efe9acad",
+              "type": "pick_sign",
+              "sign": "pa",
+              "payload": {
+                "meaning": "प  pa",
+                "optionSlugs": [
+                  "pha",
+                  "nna",
+                  "ba",
+                  "pa"
+                ],
+                "answerIndex": 3
+              }
+            },
+            {
+              "id": "2bb03b97-6f51-5e8d-b34a-86cb8c6590c7",
+              "type": "pick_sign",
+              "sign": "ba",
+              "payload": {
+                "meaning": "ब  ba",
+                "optionSlugs": [
+                  "e",
+                  "pha",
+                  "ba",
+                  "pa"
+                ],
+                "answerIndex": 2
+              }
+            },
+            {
+              "id": "d4ad80ef-f0c4-57ab-94df-62999c865e38",
+              "type": "pick_sign",
+              "sign": "pha",
+              "payload": {
+                "meaning": "फ  pha",
+                "optionSlugs": [
+                  "aa",
+                  "ba",
+                  "pa",
+                  "pha"
+                ],
+                "answerIndex": 3
+              }
+            },
+            {
+              "id": "8b0f7c27-6b9e-5561-83dc-48c50b112ec6",
+              "type": "match_pairs",
+              "sign": "pa",
+              "payload": {
+                "words": [
+                  "प  pa",
+                  "फ  pha",
+                  "ब  ba"
+                ],
+                "optionSlugs": [
+                  "pa",
+                  "pha",
+                  "ba"
+                ],
+                "videoOrder": [
+                  0,
+                  2,
+                  1
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "d5f57752-9e06-5b53-a0b9-e8adb7cf04dc",
+          "position": 2,
+          "title": "भ म",
+          "kind": "lesson",
+          "xpReward": 10,
+          "minutes": 5,
+          "exercises": [
+            {
+              "id": "2370134f-2f2e-59fd-b5b8-e84c4bcc586b",
+              "type": "watch",
+              "sign": "bha",
+              "payload": {
+                "title": "भ  bha",
+                "description": null,
+                "tip": "Watch the hand shape. Slow motion and the mirror button can help.",
+                "verified": false
+              }
+            },
+            {
+              "id": "fbf19b79-4479-5746-86a3-a89c6b1c5c83",
+              "type": "watch",
+              "sign": "ma",
+              "payload": {
+                "title": "म  ma",
+                "description": null,
+                "tip": "Watch the hand shape. Slow motion and the mirror button can help.",
+                "verified": false
+              }
+            },
+            {
+              "id": "6141db0a-1f80-50ab-868e-2b1b019da1fb",
+              "type": "recognise",
+              "sign": "ma",
+              "payload": {
+                "options": [
+                  "प  pa",
+                  "ब  ba",
+                  "म  ma",
+                  "भ  bha"
+                ],
+                "optionSlugs": [
+                  "pa",
+                  "ba",
+                  "ma",
+                  "bha"
+                ],
+                "answerIndex": 2
+              }
+            },
+            {
+              "id": "a1db202a-1bf6-5130-891e-8ae532330cef",
+              "type": "recognise",
+              "sign": "bha",
+              "payload": {
+                "options": [
+                  "भ  bha",
+                  "म  ma",
+                  "फ  pha",
+                  "प  pa"
+                ],
+                "optionSlugs": [
+                  "bha",
+                  "ma",
+                  "pha",
+                  "pa"
+                ],
+                "answerIndex": 0
+              }
+            },
+            {
+              "id": "beade42e-0018-5444-ad89-901bb9a8be8a",
+              "type": "pick_sign",
+              "sign": "bha",
+              "payload": {
+                "meaning": "भ  bha",
+                "optionSlugs": [
+                  "ba",
+                  "bha",
+                  "pha",
+                  "ma"
+                ],
+                "answerIndex": 1
+              }
+            },
+            {
+              "id": "74901173-04e7-516d-84b8-f069eaeaa8f8",
+              "type": "pick_sign",
+              "sign": "ma",
+              "payload": {
+                "meaning": "म  ma",
+                "optionSlugs": [
+                  "pa",
+                  "ma",
+                  "bha",
+                  "pha"
+                ],
+                "answerIndex": 1
+              }
+            },
+            {
+              "id": "bb9915a5-19d2-546a-9441-8d73fa8051b5",
+              "type": "match_pairs",
+              "sign": "bha",
+              "payload": {
+                "words": [
+                  "भ  bha",
+                  "म  ma"
+                ],
+                "optionSlugs": [
+                  "bha",
+                  "ma"
+                ],
+                "videoOrder": [
+                  0,
+                  1
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "c5f2f765-733f-5028-9a98-422d7e9addb8",
+          "position": 3,
+          "title": "Review: प-वर्ग",
+          "kind": "review",
+          "xpReward": 10,
+          "minutes": 5,
+          "exercises": [
+            {
+              "id": "83b7cd1e-409b-54b1-b3a9-42350e7a2931",
+              "type": "recognise",
+              "sign": "ma",
+              "payload": {
+                "options": [
+                  "भ  bha",
+                  "फ  pha",
+                  "ब  ba",
+                  "म  ma"
+                ],
+                "optionSlugs": [
+                  "bha",
+                  "pha",
+                  "ba",
+                  "ma"
+                ],
+                "answerIndex": 3
+              }
+            },
+            {
+              "id": "937ede64-5553-580e-9932-73ac563bb033",
+              "type": "recognise",
+              "sign": "pha",
+              "payload": {
+                "options": [
+                  "ब  ba",
+                  "फ  pha",
+                  "म  ma",
+                  "भ  bha"
+                ],
+                "optionSlugs": [
+                  "ba",
+                  "pha",
+                  "ma",
+                  "bha"
+                ],
+                "answerIndex": 1
+              }
+            },
+            {
+              "id": "1e4bea6a-82c0-568b-adc3-6109344eb4ab",
+              "type": "recognise",
+              "sign": "bha",
+              "payload": {
+                "options": [
+                  "प  pa",
+                  "भ  bha",
+                  "ब  ba",
+                  "फ  pha"
+                ],
+                "optionSlugs": [
+                  "pa",
+                  "bha",
+                  "ba",
+                  "pha"
+                ],
+                "answerIndex": 1
+              }
+            },
+            {
+              "id": "c844eff0-1650-5651-a806-a47c5e3a1f49",
+              "type": "recognise",
+              "sign": "ba",
+              "payload": {
+                "options": [
+                  "प  pa",
+                  "म  ma",
+                  "फ  pha",
+                  "ब  ba"
+                ],
+                "optionSlugs": [
+                  "pa",
+                  "ma",
+                  "pha",
+                  "ba"
+                ],
+                "answerIndex": 3
+              }
+            },
+            {
+              "id": "b3bd31a2-ade1-509f-87fd-97fc1fdb7bd0",
+              "type": "recognise",
+              "sign": "pa",
+              "payload": {
+                "options": [
+                  "फ  pha",
+                  "ब  ba",
+                  "प  pa",
+                  "भ  bha"
+                ],
+                "optionSlugs": [
+                  "pha",
+                  "ba",
+                  "pa",
+                  "bha"
+                ],
+                "answerIndex": 2
+              }
+            },
+            {
+              "id": "e3ea4adf-7147-5196-bcff-9a2b1fb21e70",
+              "type": "pick_sign",
+              "sign": "ma",
+              "payload": {
+                "meaning": "म  ma",
+                "optionSlugs": [
+                  "pa",
+                  "ma",
+                  "pha",
+                  "bha"
+                ],
+                "answerIndex": 1
+              }
+            },
+            {
+              "id": "440c44e3-0f0c-5367-91cf-708d5079cc7f",
+              "type": "pick_sign",
+              "sign": "ba",
+              "payload": {
+                "meaning": "ब  ba",
+                "optionSlugs": [
+                  "ba",
+                  "bha",
+                  "pa",
+                  "ma"
+                ],
+                "answerIndex": 0
+              }
+            },
+            {
+              "id": "096f2371-e45c-5df1-b9ab-3780e6c019e3",
+              "type": "pick_sign",
+              "sign": "bha",
+              "payload": {
+                "meaning": "भ  bha",
+                "optionSlugs": [
+                  "pha",
+                  "ba",
+                  "ma",
+                  "bha"
+                ],
+                "answerIndex": 3
+              }
+            },
+            {
+              "id": "82007ccc-e61c-5bc9-85f9-72d382d6fca4",
+              "type": "pick_sign",
+              "sign": "pha",
+              "payload": {
+                "meaning": "फ  pha",
+                "optionSlugs": [
+                  "ba",
+                  "pa",
+                  "pha",
+                  "ma"
+                ],
+                "answerIndex": 2
+              }
+            },
+            {
+              "id": "3628f554-c75b-540d-b1c5-774dd58ce41e",
+              "type": "match_pairs",
+              "sign": "pa",
+              "payload": {
+                "words": [
+                  "प  pa",
+                  "ब  ba",
+                  "भ  bha"
+                ],
+                "optionSlugs": [
+                  "pa",
+                  "ba",
+                  "bha"
+                ],
+                "videoOrder": [
+                  2,
+                  0,
+                  1
+                ]
+              }
+            },
+            {
+              "id": "9c826e1c-2514-5ca3-9616-60cc7d63e836",
+              "type": "match_pairs",
+              "sign": "pha",
+              "payload": {
+                "words": [
+                  "फ  pha",
+                  "म  ma"
+                ],
+                "optionSlugs": [
+                  "pha",
+                  "ma"
+                ],
+                "videoOrder": [
+                  0,
+                  1
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a6801cfd-110a-5a5b-a038-cbc1d044433f",
+      "position": 7,
+      "title": "य–व · श–ह",
+      "subtitle": "य र ल व श ष स ह",
+      "color": "lavender",
+      "published": true,
+      "lessons": [
+        {
+          "id": "e01865ba-646a-51e9-ae08-304c68e32e6f",
+          "position": 1,
+          "title": "य र ल व",
+          "kind": "lesson",
+          "xpReward": 10,
+          "minutes": 5,
+          "exercises": [
+            {
+              "id": "224a5fa2-c33e-5c74-8ce5-6e44f31047a8",
+              "type": "watch",
+              "sign": "ya",
+              "payload": {
+                "title": "य  ya",
+                "description": null,
+                "tip": "Watch the hand shape. Slow motion and the mirror button can help.",
+                "verified": false
+              }
+            },
+            {
+              "id": "f185caee-3550-535a-8ce4-ff71ba209e84",
+              "type": "watch",
+              "sign": "ra",
+              "payload": {
+                "title": "र  ra",
+                "description": null,
+                "tip": "Watch the hand shape. Slow motion and the mirror button can help.",
+                "verified": false
+              }
+            },
+            {
+              "id": "3eee4dfa-3f50-5546-8df2-c1a1570ca753",
+              "type": "watch",
+              "sign": "la",
+              "payload": {
+                "title": "ल  la",
+                "description": null,
+                "tip": "Watch the hand shape. Slow motion and the mirror button can help.",
+                "verified": false
+              }
+            },
+            {
+              "id": "4765ae00-8970-5bc7-aa8d-183d111ae835",
+              "type": "watch",
+              "sign": "va",
+              "payload": {
+                "title": "व  va",
+                "description": null,
+                "tip": "Watch the hand shape. Slow motion and the mirror button can help.",
+                "verified": false
+              }
+            },
+            {
+              "id": "136d6468-9114-5098-b4e1-cfe46158adf4",
+              "type": "recognise",
+              "sign": "ra",
+              "payload": {
+                "options": [
+                  "र  ra",
+                  "ल  la",
+                  "य  ya",
+                  "व  va"
+                ],
+                "optionSlugs": [
+                  "ra",
+                  "la",
+                  "ya",
+                  "va"
+                ],
+                "answerIndex": 0
+              }
+            },
+            {
+              "id": "a74c8c9a-dcc6-50bd-b3cf-f510cc2f1784",
+              "type": "recognise",
+              "sign": "la",
+              "payload": {
+                "options": [
+                  "र  ra",
+                  "य  ya",
+                  "ल  la",
+                  "व  va"
+                ],
+                "optionSlugs": [
+                  "ra",
+                  "ya",
+                  "la",
+                  "va"
+                ],
+                "answerIndex": 2
+              }
+            },
+            {
+              "id": "2ce6cd55-ebb3-58d8-8384-bfad85a97f38",
+              "type": "recognise",
+              "sign": "ya",
+              "payload": {
+                "options": [
+                  "व  va",
+                  "र  ra",
+                  "ल  la",
+                  "य  ya"
+                ],
+                "optionSlugs": [
+                  "va",
+                  "ra",
+                  "la",
+                  "ya"
+                ],
+                "answerIndex": 3
+              }
+            },
+            {
+              "id": "f3568bcf-e2d0-551a-891a-0cfebd54460b",
+              "type": "recognise",
+              "sign": "va",
+              "payload": {
+                "options": [
+                  "य  ya",
+                  "र  ra",
+                  "ल  la",
+                  "व  va"
+                ],
+                "optionSlugs": [
+                  "ya",
+                  "ra",
+                  "la",
+                  "va"
+                ],
+                "answerIndex": 3
+              }
+            },
+            {
+              "id": "3650f506-fe44-5e2c-9bfa-1d9b2bb89e49",
+              "type": "pick_sign",
+              "sign": "la",
+              "payload": {
+                "meaning": "ल  la",
+                "optionSlugs": [
+                  "ya",
+                  "va",
+                  "la",
+                  "ra"
+                ],
+                "answerIndex": 2
+              }
+            },
+            {
+              "id": "14cb3c52-92f1-58e4-8d63-76a3c4d4e174",
+              "type": "pick_sign",
+              "sign": "va",
+              "payload": {
+                "meaning": "व  va",
+                "optionSlugs": [
+                  "ya",
+                  "la",
+                  "va",
+                  "ra"
+                ],
+                "answerIndex": 2
+              }
+            },
+            {
+              "id": "0208acf0-c9ba-5f1a-9272-f1b1bc2ff7ff",
+              "type": "pick_sign",
+              "sign": "ya",
+              "payload": {
+                "meaning": "य  ya",
+                "optionSlugs": [
+                  "la",
+                  "ya",
+                  "va",
+                  "ra"
+                ],
+                "answerIndex": 1
+              }
+            },
+            {
+              "id": "16440cd4-bc57-5c62-bebc-dd40cddb6e67",
+              "type": "pick_sign",
+              "sign": "ra",
+              "payload": {
+                "meaning": "र  ra",
+                "optionSlugs": [
+                  "va",
+                  "ya",
+                  "ra",
+                  "la"
+                ],
+                "answerIndex": 2
+              }
+            },
+            {
+              "id": "641f337d-8e7a-5d3d-aa1d-0b7d92201f0a",
+              "type": "match_pairs",
+              "sign": "la",
+              "payload": {
+                "words": [
+                  "ल  la",
+                  "व  va",
+                  "र  ra"
+                ],
+                "optionSlugs": [
+                  "la",
+                  "va",
+                  "ra"
+                ],
+                "videoOrder": [
+                  1,
+                  2,
+                  0
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "2a479950-545d-5539-90df-3b9011f9024d",
+          "position": 2,
+          "title": "श ष स ह",
+          "kind": "lesson",
+          "xpReward": 10,
+          "minutes": 5,
+          "exercises": [
+            {
+              "id": "b8317a6a-e1f3-50c5-aada-9cc3e107e459",
+              "type": "watch",
+              "sign": "sha",
+              "payload": {
+                "title": "श  śa",
+                "description": null,
+                "tip": "Watch the hand shape. Slow motion and the mirror button can help.",
+                "verified": false
+              }
+            },
+            {
+              "id": "9b9f9b26-0955-532c-8016-2121b0d51bb5",
+              "type": "watch",
+              "sign": "ssa",
+              "payload": {
+                "title": "ष  ṣa",
+                "description": null,
+                "tip": "Watch the hand shape. Slow motion and the mirror button can help.",
+                "verified": false
+              }
+            },
+            {
+              "id": "0d3870b4-4076-554a-b05e-3f5fdedabca1",
+              "type": "watch",
+              "sign": "sa",
+              "payload": {
+                "title": "स  sa",
+                "description": null,
+                "tip": "Watch the hand shape. Slow motion and the mirror button can help.",
+                "verified": false
+              }
+            },
+            {
+              "id": "1b8db004-6f3a-5549-9fc5-c313ff3e8c5c",
+              "type": "watch",
+              "sign": "ha",
+              "payload": {
+                "title": "ह  ha",
+                "description": null,
+                "tip": "Watch the hand shape. Slow motion and the mirror button can help.",
+                "verified": false
+              }
+            },
+            {
+              "id": "99e70004-4dc0-56da-b925-c3c5acf95504",
+              "type": "recognise",
+              "sign": "sha",
+              "payload": {
+                "options": [
+                  "स  sa",
+                  "ष  ṣa",
+                  "श  śa",
+                  "ह  ha"
+                ],
+                "optionSlugs": [
+                  "sa",
+                  "ssa",
+                  "sha",
+                  "ha"
+                ],
+                "answerIndex": 2
+              }
+            },
+            {
+              "id": "bac862cc-a982-5c6f-a3de-168d59f3ef4e",
+              "type": "recognise",
+              "sign": "sa",
+              "payload": {
+                "options": [
+                  "श  śa",
+                  "स  sa",
+                  "ष  ṣa",
+                  "ह  ha"
+                ],
+                "optionSlugs": [
+                  "sha",
+                  "sa",
+                  "ssa",
+                  "ha"
+                ],
+                "answerIndex": 1
+              }
+            },
+            {
+              "id": "c370fc54-c85e-5a06-bb73-aaf163863947",
+              "type": "recognise",
+              "sign": "ha",
+              "payload": {
+                "options": [
+                  "स  sa",
+                  "ष  ṣa",
+                  "श  śa",
+                  "ह  ha"
+                ],
+                "optionSlugs": [
+                  "sa",
+                  "ssa",
+                  "sha",
+                  "ha"
+                ],
+                "answerIndex": 3
+              }
+            },
+            {
+              "id": "f94337ea-9e7d-5e0d-8018-d8dc1fe96075",
+              "type": "recognise",
+              "sign": "ssa",
+              "payload": {
+                "options": [
+                  "ष  ṣa",
+                  "स  sa",
+                  "श  śa",
+                  "ह  ha"
+                ],
+                "optionSlugs": [
+                  "ssa",
+                  "sa",
+                  "sha",
+                  "ha"
+                ],
+                "answerIndex": 0
+              }
+            },
+            {
+              "id": "80bffefc-7fe3-547d-af1f-9ce03b129e4e",
+              "type": "pick_sign",
+              "sign": "sa",
+              "payload": {
+                "meaning": "स  sa",
+                "optionSlugs": [
+                  "ha",
+                  "sha",
+                  "sa",
+                  "ssa"
+                ],
+                "answerIndex": 2
+              }
+            },
+            {
+              "id": "109d5d00-b79a-5495-8fd6-c96e69563f86",
+              "type": "pick_sign",
+              "sign": "ssa",
+              "payload": {
+                "meaning": "ष  ṣa",
+                "optionSlugs": [
+                  "sa",
+                  "ha",
+                  "ssa",
+                  "sha"
+                ],
+                "answerIndex": 2
+              }
+            },
+            {
+              "id": "e2095183-6b80-59f9-abe8-d64ada5d1a9e",
+              "type": "pick_sign",
+              "sign": "sha",
+              "payload": {
+                "meaning": "श  śa",
+                "optionSlugs": [
+                  "ssa",
+                  "ha",
+                  "sa",
+                  "sha"
+                ],
+                "answerIndex": 3
+              }
+            },
+            {
+              "id": "ba1a59b7-9212-5840-adc1-cef14e7ef2f5",
+              "type": "pick_sign",
+              "sign": "ha",
+              "payload": {
+                "meaning": "ह  ha",
+                "optionSlugs": [
+                  "ssa",
+                  "sha",
+                  "sa",
+                  "ha"
+                ],
+                "answerIndex": 3
+              }
+            },
+            {
+              "id": "e300f2c5-838e-509c-8d4e-ad0f71c30c8e",
+              "type": "match_pairs",
+              "sign": "sa",
+              "payload": {
+                "words": [
+                  "स  sa",
+                  "श  śa",
+                  "ह  ha"
+                ],
+                "optionSlugs": [
+                  "sa",
+                  "sha",
+                  "ha"
+                ],
+                "videoOrder": [
+                  0,
+                  1,
+                  2
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "0f5391bc-5f7e-5230-aa10-82a9206754d2",
+          "position": 3,
+          "title": "Review: य–व · श–ह",
+          "kind": "review",
+          "xpReward": 10,
+          "minutes": 5,
+          "exercises": [
+            {
+              "id": "10366c3c-868c-5047-b80c-00a9a2f07941",
+              "type": "recognise",
+              "sign": "ra",
+              "payload": {
+                "options": [
+                  "ह  ha",
+                  "व  va",
+                  "श  śa",
+                  "र  ra"
+                ],
+                "optionSlugs": [
+                  "ha",
+                  "va",
+                  "sha",
+                  "ra"
+                ],
+                "answerIndex": 3
+              }
+            },
+            {
+              "id": "06a4997c-6d38-57b1-84ae-eaa4537e09fd",
+              "type": "recognise",
+              "sign": "ya",
+              "payload": {
+                "options": [
+                  "स  sa",
+                  "य  ya",
+                  "र  ra",
+                  "ष  ṣa"
+                ],
+                "optionSlugs": [
+                  "sa",
+                  "ya",
+                  "ra",
+                  "ssa"
+                ],
+                "answerIndex": 1
+              }
+            },
+            {
+              "id": "59316b75-375d-57de-9f53-f6889c629b4c",
+              "type": "recognise",
+              "sign": "va",
+              "payload": {
+                "options": [
+                  "स  sa",
+                  "व  va",
+                  "ह  ha",
+                  "ष  ṣa"
+                ],
+                "optionSlugs": [
+                  "sa",
+                  "va",
+                  "ha",
+                  "ssa"
+                ],
+                "answerIndex": 1
+              }
+            },
+            {
+              "id": "ef7a665d-21fa-54c4-8a17-58bbcdc2d519",
+              "type": "recognise",
+              "sign": "sa",
+              "payload": {
+                "options": [
+                  "र  ra",
+                  "ह  ha",
+                  "स  sa",
+                  "य  ya"
+                ],
+                "optionSlugs": [
+                  "ra",
+                  "ha",
+                  "sa",
+                  "ya"
+                ],
+                "answerIndex": 2
+              }
+            },
+            {
+              "id": "4bc79673-cb97-520a-a3d2-e0d61679beef",
+              "type": "recognise",
+              "sign": "ha",
+              "payload": {
+                "options": [
+                  "स  sa",
+                  "व  va",
+                  "र  ra",
+                  "ह  ha"
+                ],
+                "optionSlugs": [
+                  "sa",
+                  "va",
+                  "ra",
+                  "ha"
+                ],
+                "answerIndex": 3
+              }
+            },
+            {
+              "id": "28776cdc-31ba-5b29-9b17-0aaa17a31577",
+              "type": "recognise",
+              "sign": "sha",
+              "payload": {
+                "options": [
+                  "ष  ṣa",
+                  "र  ra",
+                  "श  śa",
+                  "य  ya"
+                ],
+                "optionSlugs": [
+                  "ssa",
+                  "ra",
+                  "sha",
+                  "ya"
+                ],
+                "answerIndex": 2
+              }
+            },
+            {
+              "id": "1af37e14-828d-5da2-8d5d-c30e517fbf75",
+              "type": "recognise",
+              "sign": "la",
+              "payload": {
+                "options": [
+                  "स  sa",
+                  "व  va",
+                  "ल  la",
+                  "य  ya"
+                ],
+                "optionSlugs": [
+                  "sa",
+                  "va",
+                  "la",
+                  "ya"
+                ],
+                "answerIndex": 2
+              }
+            },
+            {
+              "id": "5d1df1fe-c301-5a67-9e0d-3e0964059e33",
+              "type": "recognise",
+              "sign": "ssa",
+              "payload": {
+                "options": [
+                  "ष  ṣa",
+                  "ल  la",
+                  "य  ya",
+                  "ह  ha"
+                ],
+                "optionSlugs": [
+                  "ssa",
+                  "la",
+                  "ya",
+                  "ha"
+                ],
+                "answerIndex": 0
+              }
+            },
+            {
+              "id": "b7bd90df-c08c-5b61-b237-7fdc7182c9cf",
+              "type": "pick_sign",
+              "sign": "ya",
+              "payload": {
+                "meaning": "य  ya",
+                "optionSlugs": [
+                  "va",
+                  "ya",
+                  "sha",
+                  "la"
+                ],
+                "answerIndex": 1
+              }
+            },
+            {
+              "id": "a995dbda-b4e1-5995-8a29-8371e306b1f0",
+              "type": "pick_sign",
+              "sign": "ha",
+              "payload": {
+                "meaning": "ह  ha",
+                "optionSlugs": [
+                  "ha",
+                  "ssa",
+                  "sha",
+                  "ya"
+                ],
+                "answerIndex": 0
+              }
+            },
+            {
+              "id": "0e72335b-77de-5654-b4c1-c9ec85c023e8",
+              "type": "pick_sign",
+              "sign": "ssa",
+              "payload": {
+                "meaning": "ष  ṣa",
+                "optionSlugs": [
+                  "la",
+                  "ssa",
+                  "va",
+                  "sa"
+                ],
+                "answerIndex": 1
+              }
+            },
+            {
+              "id": "648cf671-a63d-57d8-8e2b-107b6d50db41",
+              "type": "pick_sign",
+              "sign": "va",
+              "payload": {
+                "meaning": "व  va",
+                "optionSlugs": [
+                  "ya",
+                  "la",
+                  "ssa",
+                  "va"
+                ],
+                "answerIndex": 3
+              }
+            },
+            {
+              "id": "a990876b-2eb6-5c22-af27-cd1175ff65ac",
+              "type": "match_pairs",
+              "sign": "ra",
+              "payload": {
+                "words": [
+                  "र  ra",
+                  "ष  ṣa",
+                  "व  va"
+                ],
+                "optionSlugs": [
+                  "ra",
+                  "ssa",
+                  "va"
+                ],
+                "videoOrder": [
+                  2,
+                  0,
+                  1
+                ]
+              }
+            },
+            {
+              "id": "5fffaaea-2a72-5395-832f-bedd000a2f95",
+              "type": "match_pairs",
+              "sign": "sha",
+              "payload": {
+                "words": [
+                  "श  śa",
+                  "ल  la",
+                  "स  sa"
+                ],
+                "optionSlugs": [
+                  "sha",
+                  "la",
+                  "sa"
+                ],
+                "videoOrder": [
+                  0,
+                  2,
+                  1
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "04798652-50c1-5c6f-b1e4-aaea415e3909",
+      "position": 8,
+      "title": "Conjuncts",
+      "subtitle": "क्ष त्र ज्ञ",
+      "color": "lime",
+      "published": true,
+      "lessons": [
+        {
+          "id": "82cbf56b-0e66-5740-bc9c-cf416d9fd925",
+          "position": 1,
+          "title": "क्ष त्र ज्ञ",
+          "kind": "lesson",
+          "xpReward": 10,
+          "minutes": 5,
+          "exercises": [
+            {
+              "id": "51b9935b-95d6-5c53-bcc4-d59a3191b956",
+              "type": "watch",
+              "sign": "ksha",
+              "payload": {
+                "title": "क्ष  kṣa",
+                "description": null,
+                "tip": "Watch the hand shape. Slow motion and the mirror button can help.",
+                "verified": false
+              }
+            },
+            {
+              "id": "69e9d70a-bf1e-5b0d-b2c3-8f3606acc00e",
+              "type": "watch",
+              "sign": "tra",
+              "payload": {
+                "title": "त्र  tra",
+                "description": null,
+                "tip": "Watch the hand shape. Slow motion and the mirror button can help.",
+                "verified": false
+              }
+            },
+            {
+              "id": "f6b52927-c2fd-50a5-b038-77ecab58752e",
+              "type": "watch",
+              "sign": "gya",
+              "payload": {
+                "title": "ज्ञ  jña / gya",
+                "description": null,
+                "tip": "Watch the hand shape. Slow motion and the mirror button can help.",
+                "verified": false
+              }
+            },
+            {
+              "id": "1c54170f-2df5-545b-8c8b-7ba7c3ebb40e",
+              "type": "recognise",
+              "sign": "gya",
+              "payload": {
+                "options": [
+                  "त्र  tra",
+                  "क्ष  kṣa",
+                  "झ  jha",
+                  "ज्ञ  jña / gya"
+                ],
+                "optionSlugs": [
+                  "tra",
+                  "ksha",
+                  "jha",
+                  "gya"
+                ],
+                "answerIndex": 3
+              }
+            },
+            {
+              "id": "eca1741f-ce81-5adb-baeb-3057cc8a0710",
+              "type": "recognise",
+              "sign": "tra",
+              "payload": {
+                "options": [
+                  "ध  dha",
+                  "ज्ञ  jña / gya",
+                  "त्र  tra",
+                  "क्ष  kṣa"
+                ],
+                "optionSlugs": [
+                  "dha",
+                  "gya",
+                  "tra",
+                  "ksha"
+                ],
+                "answerIndex": 2
+              }
+            },
+            {
+              "id": "d79b4036-64cc-5713-b1e1-e390d8c51a10",
+              "type": "recognise",
+              "sign": "ksha",
+              "payload": {
+                "options": [
+                  "क्ष  kṣa",
+                  "उ  u",
+                  "ज्ञ  jña / gya",
+                  "त्र  tra"
+                ],
+                "optionSlugs": [
+                  "ksha",
+                  "u",
+                  "gya",
+                  "tra"
+                ],
+                "answerIndex": 0
+              }
+            },
+            {
+              "id": "a9bf0a72-9fb5-5343-9d25-b0bfb3657978",
+              "type": "pick_sign",
+              "sign": "ksha",
+              "payload": {
+                "meaning": "क्ष  kṣa",
+                "optionSlugs": [
+                  "la",
+                  "ksha",
+                  "gya",
+                  "tra"
+                ],
+                "answerIndex": 1
+              }
+            },
+            {
+              "id": "b83bbd69-71c6-51f5-a071-b1fd8597ad5b",
+              "type": "pick_sign",
+              "sign": "gya",
+              "payload": {
+                "meaning": "ज्ञ  jña / gya",
+                "optionSlugs": [
+                  "ksha",
+                  "ttha",
+                  "tra",
+                  "gya"
+                ],
+                "answerIndex": 3
+              }
+            },
+            {
+              "id": "f39c0c8b-1901-53b1-a7ef-f2d7139b6bd9",
+              "type": "pick_sign",
+              "sign": "tra",
+              "payload": {
+                "meaning": "त्र  tra",
+                "optionSlugs": [
+                  "gya",
+                  "tra",
+                  "ksha",
+                  "ii"
+                ],
+                "answerIndex": 1
+              }
+            },
+            {
+              "id": "dc2ae4ae-e1d7-57d0-9e61-98c44845f74c",
+              "type": "match_pairs",
+              "sign": "tra",
+              "payload": {
+                "words": [
+                  "त्र  tra",
+                  "ज्ञ  jña / gya",
+                  "क्ष  kṣa"
+                ],
+                "optionSlugs": [
+                  "tra",
+                  "gya",
+                  "ksha"
+                ],
+                "videoOrder": [
+                  0,
+                  1,
+                  2
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "e02802d8-b487-5c0a-abc9-e9fee2852865",
+          "position": 2,
+          "title": "Review: Conjuncts",
+          "kind": "review",
+          "xpReward": 10,
+          "minutes": 5,
+          "exercises": [
+            {
+              "id": "9cf6ca4e-3dfb-57b1-887a-ccc9687623c6",
+              "type": "recognise",
+              "sign": "gya",
+              "payload": {
+                "options": [
+                  "ज्ञ  jña / gya",
+                  "त्र  tra",
+                  "क्ष  kṣa",
+                  "क  ka"
+                ],
+                "optionSlugs": [
+                  "gya",
+                  "tra",
+                  "ksha",
+                  "ka"
+                ],
+                "answerIndex": 0
+              }
+            },
+            {
+              "id": "92745b99-c6f8-5d5f-9ce7-1b3eaafc09bb",
+              "type": "recognise",
+              "sign": "tra",
+              "payload": {
+                "options": [
+                  "त्र  tra",
+                  "क्ष  kṣa",
+                  "र  ra",
+                  "ज्ञ  jña / gya"
+                ],
+                "optionSlugs": [
+                  "tra",
+                  "ksha",
+                  "ra",
+                  "gya"
+                ],
+                "answerIndex": 0
+              }
+            },
+            {
+              "id": "28242206-8a3d-51d4-9975-8e9a608a3e6b",
+              "type": "recognise",
+              "sign": "ksha",
+              "payload": {
+                "options": [
+                  "क्ष  kṣa",
+                  "य  ya",
+                  "त्र  tra",
+                  "ज्ञ  jña / gya"
+                ],
+                "optionSlugs": [
+                  "ksha",
+                  "ya",
+                  "tra",
+                  "gya"
+                ],
+                "answerIndex": 0
+              }
+            },
+            {
+              "id": "2b7eabe7-1e52-538b-8617-452aa34035ea",
+              "type": "pick_sign",
+              "sign": "ksha",
+              "payload": {
+                "meaning": "क्ष  kṣa",
+                "optionSlugs": [
+                  "tra",
+                  "ksha",
+                  "gya",
+                  "ttha"
+                ],
+                "answerIndex": 1
+              }
+            },
+            {
+              "id": "b6a9d34b-6bb8-579e-888e-eb8fd8c724e0",
+              "type": "pick_sign",
+              "sign": "tra",
+              "payload": {
+                "meaning": "त्र  tra",
+                "optionSlugs": [
+                  "ksha",
+                  "gya",
+                  "a",
+                  "tra"
+                ],
+                "answerIndex": 3
+              }
+            },
+            {
+              "id": "7097d72c-1d88-5b20-af2e-3e8256070a23",
+              "type": "pick_sign",
+              "sign": "gya",
+              "payload": {
+                "meaning": "ज्ञ  jña / gya",
+                "optionSlugs": [
+                  "gya",
+                  "ksha",
+                  "tra",
+                  "ttha"
+                ],
+                "answerIndex": 0
+              }
+            },
+            {
+              "id": "36f83e3e-d14d-52b8-8a25-26cadbeeba25",
+              "type": "match_pairs",
+              "sign": "ksha",
+              "payload": {
+                "words": [
+                  "क्ष  kṣa",
+                  "त्र  tra",
+                  "ज्ञ  jña / gya"
+                ],
+                "optionSlugs": [
+                  "ksha",
+                  "tra",
+                  "gya"
+                ],
+                "videoOrder": [
+                  2,
+                  0,
+                  1
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

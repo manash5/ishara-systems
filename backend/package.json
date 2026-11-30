@@ -13,7 +13,9 @@
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
     "seed:content": "tsx src/seed/seed-content.cli.ts",
-    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js"
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js",
+    "content:curriculum": "tsx src/seed/build-curriculum.cli.ts",
+    "seed:curriculum": "tsx src/seed/seed-curriculum.cli.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.119.2",

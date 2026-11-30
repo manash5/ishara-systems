@@ -7,6 +7,8 @@ import { pingDb } from "./database/db";
 import { HttpException } from "./exceptions/http-exception";
 import { errorMiddleware } from "./middleware/error.middleware";
 import { notFoundMiddleware } from "./middleware/not-found.middleware";
+import { leaderboardRoute, lessonRoute, pathRoute, progressRoute } from "./routes/learning.route";
+import meRoute from "./routes/me.route";
 import signRoute from "./routes/sign.route";
 import { ApiResponseHelper } from "./utils/api-response";
 
@@ -39,6 +41,11 @@ app.get("/api/v1/health", async (_req: Request, res: Response) => {
 });
 
 // Feature routers are mounted here: app.use("/api/v1/<resource>", route);
+app.use("/api/v1/me", meRoute);
+app.use("/api/v1/path", pathRoute);
+app.use("/api/v1/lessons", lessonRoute);
+app.use("/api/v1/progress", progressRoute);
+app.use("/api/v1/leaderboard", leaderboardRoute);
 app.use("/api/v1/signs", signRoute);
 
 app.use(notFoundMiddleware);

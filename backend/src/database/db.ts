@@ -1,10 +1,14 @@
 import { sql } from "drizzle-orm";
+import type { PgDatabase, PgQueryResultHKT } from "drizzle-orm/pg-core";
 import { drizzle, type PostgresJsDatabase } from "drizzle-orm/postgres-js";
 import postgres from "postgres";
 import { env } from "../config/constant";
 import * as schema from "../models";
 
 export type Database = PostgresJsDatabase<typeof schema>;
+
+/** What repository methods run on: the pool or a transaction (`getDb().transaction(tx => …)`). */
+export type Executor = PgDatabase<PgQueryResultHKT, typeof schema>;
 
 let client: postgres.Sql | null = null;
 let db: Database | null = null;

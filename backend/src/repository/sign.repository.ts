@@ -1,5 +1,5 @@
 import { and, asc, count, eq, type SQL } from "drizzle-orm";
-import { getDb, type Database } from "../database/db";
+import { getDb, type Executor } from "../database/db";
 import { signs, type Sign } from "../models";
 import type { SignCategory, SignKind } from "../types/sign.types";
 
@@ -15,7 +15,7 @@ export interface ISignRepository {
 }
 
 export class SignPgRepository implements ISignRepository {
-  async findPublished(page: number, limit: number, filters: SignFilters, executor: Database = getDb()) {
+  async findPublished(page: number, limit: number, filters: SignFilters, executor: Executor = getDb()) {
     const conds: SQL[] = [eq(signs.isPublished, true)];
     if (filters.kind) conds.push(eq(signs.kind, filters.kind));
     if (filters.category) conds.push(eq(signs.category, filters.category));
@@ -32,7 +32,7 @@ export class SignPgRepository implements ISignRepository {
     return { data, total };
   }
 
-  async findPublishedBySlug(slug: string, executor: Database = getDb()) {
+  async findPublishedBySlug(slug: string, executor: Executor = getDb()) {
     const [row] = await executor
       .select()
       .from(signs)

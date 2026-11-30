@@ -8,6 +8,27 @@
       "when": 1795844969165,
       "tag": "0000_add_signs",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796015700866,
+      "tag": "0001_add_profiles_progress",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796016568499,
+      "tag": "0002_add_curriculum",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796016936172,
+      "tag": "0003_add_lesson_completions",
+      "breakpoints": true
     }
   ]
 }

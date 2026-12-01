@@ -1,0 +1,39 @@
+name,slug,confidence,signers,note
+BA,ba,high,S7 S8 S10 S11 S12,same spelling as S1
+BHA,bha,high,S7 S8 S10 S11 S12,same spelling as S1
+CHA,cha,high,S7 S8 S10 S11 S12,same spelling as S1
+CHHA,chha,high,S7 S8 S10 S11 S12,same spelling as S1
+GA,ga,high,S7 S8 S10 S11 S12,same spelling as S1
+GHA,gha,high,S7 S8 S10 S11 S12,same spelling as S1
+HA,ha,high,S7 S8 S10 S11 S12,same spelling as S1
+JA,ja,high,S7 S8 S10 S11 S12,same spelling as S1
+JHA,jha,high,S7 S8 S10 S11 S12,same spelling as S1
+KA,ka,high,S7 S8 S10 S11 S12,same spelling as S1
+KHA,kha,high,S7 S8 S10 S11 S12,same spelling as S1
+LA,la,high,S7 S8 S10 S11 S12,same spelling as S1
+MA,ma,high,S7 S8 S10 S11 S12,same spelling as S1
+PA,pa,high,S7 S8 S10 S11 S12,same spelling as S1
+RA,ra,high,S7 S8 S10 S11 S12,same spelling as S1
+YA,ya,high,S7 S8 S10 S11 S12,same spelling as S1
+WA,va,high,S7 S8 S10 S11 S12,S1 calls व 'WA'
+GYA,gya,high,S7 S8 S10 S11 S12,same spelling as S1
+TRA,tra,high,S7 S8 S10 S11 S12,same spelling as S1
+KSH,ksha,medium,S7 S8 S10 S11 S12,truncated KSHA
+NGA,nga,medium,S7 S8 S10 S11,S1 spelling for ङ
+ANGA,nga,medium,S12,S12 only; NGA is absent there
+NYA,nya,medium,S7 S8 S10 S11 S12,S1 calls ञ 'YAN'; could be ण
+TA,tta,medium,S7 S8 S10 S11 S12,S1 spelling for ट (retroflex)
+THA,ttha,medium,S7 S8 S10 S11 S12,S1 spelling for ठ (retroflex)
+DA,dda,medium,S7 S8 S10 S11 S12,S1 spelling for ड (retroflex)
+DHA,ddha,medium,S7 S8 S10 S11,S1 spelling for ढ (retroflex)
+NA,nna,medium,S7 S8 S10 S11 S12,S1 spelling for ण (retroflex)
+T,ta,low,S7 S8 S10 S11 S12,single letter: dental त or retroflex ट?
+D,da,low,S7 S8 S10 S11 S12,single letter: dental द or retroflex ड?
+N,na,low,S7 S8 S10 S11 S12,single letter: dental न or retroflex ण?
+DHHA,dha,medium,S7 S8 S10 S11 S12,HH = aspirated dental ध
+THH,tha,medium,S7 S8 S11 S12,HH = aspirated dental थ
+THHA,tha,medium,S10,S10 spelling of THH
+FA,pha,medium,S7 S8 S10 S11 S12,F is the usual Latin for फ
+SHA,sha,medium,S7 S8 S10 S11 S12,श (S1 'T_SHA')
+SHHA,ssa,low,S7 S8 S10 S11 S12,ष (S1 'M_SHA') or श?
+SA,sa,medium,S7 S8 S10 S11 S12,स (S1 'D_SHA')

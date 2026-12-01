@@ -7,6 +7,7 @@ refined crop pass corrects such cases. ``image`` mode = full detection on every 
 
 from __future__ import annotations
 
+from collections.abc import Iterator
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -130,3 +131,35 @@ def refine_poses(frames: list[np.ndarray], poses: list[Pose | None], model: Path
     obs = [None if p is None else HandObs(p, np.zeros((21, 3)), "", 0.0) for p in poses]
     out, refined = refine_obs(frames, obs, model)
     return [None if o is None else o.image for o in out], refined
+
+
+def detect_obs_stream(
+    frames: Iterator[np.ndarray], fps: float, model: Path, chunk: int = 16
+) -> Iterator[tuple[np.ndarray, HandObs | None]]:
+    """Streaming ``detect_hand_obs`` + ``refine_obs`` with bounded memory (long videos).
+
+    Yields ``(frame, observation)`` per frame, in order; only ``chunk`` frames are held at once. One VIDEO-mode
+    landmarker keeps tracking across chunks; the crop pass runs per chunk.
+    """
+    with vision.HandLandmarker.create_from_options(_options(model, "video")) as landmarker:
+        buf: list[np.ndarray] = []
+        first: list[HandObs | None] = []
+        i = 0
+
+        def flush() -> Iterator[tuple[np.ndarray, HandObs | None]]:
+            refined, _ = refine_obs(buf, first, model)
+            yield from zip(buf, refined, strict=True)
+            buf.clear()
+            first.clear()
+
+        for frame in frames:
+            h, w = frame.shape[:2]
+            image = mp.Image(image_format=mp.ImageFormat.SRGB, data=np.ascontiguousarray(frame))
+            hands = _observations(landmarker.detect_for_video(image, int(round(i * 1000 / fps))), w, h)
+            first.append(max(hands, key=lambda o: hand_area(o.image)) if hands else None)
+            buf.append(frame)
+            i += 1
+            if len(buf) >= chunk:
+                yield from flush()
+        if buf:
+            yield from flush()

@@ -1,0 +1,59 @@
+{
+ "chosen_weights": "float32",
+ "rule": "float16 only if every test-frame argmax and the per-clip accuracy equal the Keras model",
+ "test_signers": [
+  "S3",
+  "S11"
+ ],
+ "variants": {
+  "float32": {
+   "bytes": 81060,
+   "frames": 2454,
+   "argmax_agreement": 1.0,
+   "argmax_differences": 0,
+   "max_abs_prob_diff": 7.748603820800781e-07,
+   "keras": {
+    "clip_accuracy": 0.7411764705882353,
+    "frame_accuracy": 0.843520782396088,
+    "macro_f1": 0.7740663062095847
+   },
+   "tflite": {
+    "clip_accuracy": 0.7411764705882353,
+    "frame_accuracy": 0.843520782396088,
+    "macro_f1": 0.7740663062095847
+   },
+   "identical": true,
+   "latency_ms_per_frame": 0.0115
+  },
+  "float16": {
+   "bytes": 42632,
+   "frames": 2454,
+   "argmax_agreement": 0.9995925020374898,
+   "argmax_differences": 1,
+   "max_abs_prob_diff": 0.0007177889347076416,
+   "keras": {
+    "clip_accuracy": 0.7411764705882353,
+    "frame_accuracy": 0.843520782396088,
+    "macro_f1": 0.7740663062095847
+   },
+   "tflite": {
+    "clip_accuracy": 0.7411764705882353,
+    "frame_accuracy": 0.8439282803585982,
+    "macro_f1": 0.7743895019014125
+   },
+   "identical": false,
+   "latency_ms_per_frame": 0.0258
+  }
+ },
+ "input_shape": [
+  1,
+  63
+ ],
+ "output_shape": [
+  1,
+  50
+ ],
+ "fixture_top_label_mismatches": [],
+ "fixture_cases_checked": 25,
+ "latency_note": "mean of 2000 single-frame invokes on the development PC (CPU), not the phone"
+}

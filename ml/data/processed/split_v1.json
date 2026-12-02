@@ -1,0 +1,1442 @@
+{
+ "version": 1,
+ "landmark_spec_version": 1,
+ "dataset": {
+  "path": "data/processed/dataset_v1.parquet",
+  "sha256": "c41f143377239c49575cf1da29337230c37d74f6af88922619811e842101aa91",
+  "rows": 13396
+ },
+ "classes": [
+  "a",
+  "aa",
+  "i",
+  "ii",
+  "u",
+  "uu",
+  "ri",
+  "e",
+  "ai",
+  "o",
+  "au",
+  "am",
+  "ah",
+  "ka",
+  "kha",
+  "ga",
+  "gha",
+  "nga",
+  "cha",
+  "chha",
+  "ja",
+  "jha",
+  "nya",
+  "tta",
+  "ttha",
+  "dda",
+  "ddha",
+  "nna",
+  "ta",
+  "tha",
+  "da",
+  "dha",
+  "na",
+  "pa",
+  "pha",
+  "ba",
+  "bha",
+  "ma",
+  "ya",
+  "ra",
+  "la",
+  "va",
+  "sha",
+  "ssa",
+  "sa",
+  "ha",
+  "ksha",
+  "tra",
+  "gya",
+  "_other"
+ ],
+ "test_signers": [
+  "S3",
+  "S11"
+ ],
+ "train_pool_signers": [
+  "S1",
+  "S2",
+  "S7",
+  "S8",
+  "S10",
+  "S12"
+ ],
+ "validation": {
+  "method": "sklearn GroupKFold(n_splits=3) by signer",
+  "folds": [
+   {
+    "fold": 0,
+    "val_signers": [
+     "S2",
+     "S12"
+    ]
+   },
+   {
+    "fold": 1,
+    "val_signers": [
+     "S1",
+     "S7"
+    ]
+   },
+   {
+    "fold": 2,
+    "val_signers": [
+     "S8",
+     "S10"
+    ]
+   }
+  ]
+ },
+ "rules": {
+  "other": "transition frames > 0.2s from the hold, no clips with movement, capped at 2.0x mean letter class per partition",
+  "mirroring": "none (all NSL23 signers right-handed)",
+  "seed": 42
+ },
+ "excluded_sources": [
+  {
+   "signer": "S13",
+   "source": "NSL_Consonant_Part_3/S13_NSL_Consonant_Prepared/S13_NSL_All_Consonant.mov",
+   "reason": "long video skipped in ML2 (hold count never 36)"
+  },
+  {
+   "signer": "S14",
+   "source": "NSL_Consonant_Part_3/S14_NSL_Consonant_RealWorld/S14_NSL_Consonant.mov",
+   "reason": "long video skipped in ML2 (hold count never 36)"
+  },
+  {
+   "signer": "S14",
+   "source": "NSL_Vowel/S14_NSL_Vowel_Unprepared/S14_NSL_Vowel_Unprepared_all_phone.mov",
+   "reason": "long video skipped in ML2 (hold count never 13)"
+  },
+  {
+   "signer": "S3",
+   "source": "NSL_Consonant_Part_1/S3_NSL_Consonant_Prepared/S3_all_consonant_Phone_Camera.mov",
+   "reason": "long video skipped in ML2 (hold count never 36)"
+  },
+  {
+   "signer": "S3",
+   "source": "NSL_Consonant_Part_1/S3_NSL_Consonant_Prepared/S3_Consonant_Camera.MOV",
+   "reason": "order check failed (14% nearest)"
+  },
+  {
+   "signer": "S3",
+   "source": "NSL_Consonant_Part_1/S3_NSL_Consonant_Real_World/S3_all_Consonant_Real_World_1.MOV",
+   "reason": "order check failed (6%)"
+  },
+  {
+   "signer": "S3",
+   "source": "NSL_Consonant_Part_1/S3_NSL_Consonant_Real_World/S3_all_Consonant_RealWorld_2.mov",
+   "reason": "long video skipped in ML2 (hold count never 36)"
+  },
+  {
+   "signer": "S3",
+   "source": "NSL_Vowel/S3_NSL_Vowel_Prepared/S3_NSL_Vowel_Prepared_Phone_all_Cropped.MOV",
+   "reason": "order check failed (8%)"
+  },
+  {
+   "signer": "S3",
+   "source": "NSL_Vowel/S3_NSL_Vowel_Unprepared_RealWorld/S3_NSL_Vowel_Unprepared_Realworld_All.mov",
+   "reason": "long video skipped in ML2 (hold count never 13)"
+  },
+  {
+   "signer": "S4",
+   "source": "NSL_Consonant_Part_1/S4_NSL_Consonant_Prepared/S4_NSL_Consonant_Camera.MOV",
+   "reason": "long video skipped in ML2 (hold count never 36)"
+  },
+  {
+   "signer": "S4",
+   "source": "NSL_Consonant_Part_1/S4_NSL_Consonant_Prepared/S4_NSL_Consonant_Phone_camera_.mov",
+   "reason": "long video skipped in ML2 (hold count never 36)"
+  },
+  {
+   "signer": "S4",
+   "source": "NSL_Vowel/S4_NSL_Vowel_Prepared/S4_NSL_Vowel_Prepared_all_Camera.mov",
+   "reason": "long video skipped in ML2 (hold count never 13)"
+  },
+  {
+   "signer": "S4",
+   "source": "NSL_Vowel/S4_NSL_Vowel_Prepared/S4_NSL_vowel_Prepared_all_Phone_Cropped.mov",
+   "reason": "long video skipped in ML2 (hold count never 13)"
+  },
+  {
+   "signer": "S5",
+   "source": "NSL_Consonant_Part_1/S5_NSL_Consonant_Prepared/S5_NSL_Consonant_Camera.MOV",
+   "reason": "long video skipped in ML2 (hold count never 36)"
+  },
+  {
+   "signer": "S5",
+   "source": "NSL_Vowel/S5_NSL_Vowel_Prepared/S5_NSL_Vowel_Prepared_all_Camera.mov",
+   "reason": "long video skipped in ML2 (hold count never 13)"
+  },
+  {
+   "signer": "S6",
+   "source": "NSL_Consonant_Part_1/S6_NSL_Consonant_Prepared/S6_NSL_Consonant_Camera.MOV",
+   "reason": "long video skipped in ML2 (hold count never 36)"
+  },
+  {
+   "signer": "S6",
+   "source": "NSL_Consonant_Part_1/S6_NSL_Consonant_Prepared/S6_NSL_Consonant_PnoneCamera.mov",
+   "reason": "order check failed (17%)"
+  },
+  {
+   "signer": "S6",
+   "source": "NSL_Consonant_Part_1/S6_NSL_Consonant_RealWorld/S6_NSL_Consonant_Unprepared.mov",
+   "reason": "long video skipped in ML2 (hold count never 36)"
+  },
+  {
+   "signer": "S6",
+   "source": "NSL_Vowel/S6_NSL_Vowel_Prepared/S6_NSL_Vowel_Prepared_all_camera.mov",
+   "reason": "long video skipped in ML2 (hold count never 13)"
+  },
+  {
+   "signer": "S6",
+   "source": "NSL_Vowel/S6_NSL_Vowel_Prepared/S6_NSL_Vowel_Prepared_all_Phone.mov",
+   "reason": "long video skipped in ML2 (hold count never 13)"
+  },
+  {
+   "signer": "S6",
+   "source": "NSL_Vowel/S6_NSL_Vowel_Unprepared/S6_NSL_Vowel_All_Unprepared.mov",
+   "reason": "long video skipped in ML2 (hold count never 13)"
+  },
+  {
+   "signer": "S9",
+   "source": "NSL_Consonant_Part_2/S9_NSL_Consonant_Prepared/S9_NSL_ALL_Consonant.mov",
+   "reason": "order check failed (0%)"
+  }
+ ],
+ "dropped_invalid_frames": 0,
+ "counts": {
+  "train_pool": {
+   "_other": {
+    "frames": 429,
+    "clips": 179,
+    "signers": 6
+   },
+   "a": {
+    "frames": 86,
+    "clips": 8,
+    "signers": 2
+   },
+   "aa": {
+    "frames": 43,
+    "clips": 8,
+    "signers": 2
+   },
+   "ah": {
+    "frames": 47,
+    "clips": 8,
+    "signers": 2
+   },
+   "ai": {
+    "frames": 32,
+    "clips": 8,
+    "signers": 2
+   },
+   "am": {
+    "frames": 73,
+    "clips": 8,
+    "signers": 2
+   },
+   "au": {
+    "frames": 34,
+    "clips": 8,
+    "signers": 2
+   },
+   "ba": {
+    "frames": 347,
+    "clips": 12,
+    "signers": 6
+   },
+   "bha": {
+    "frames": 349,
+    "clips": 12,
+    "signers": 6
+   },
+   "cha": {
+    "frames": 160,
+    "clips": 12,
+    "signers": 6
+   },
+   "chha": {
+    "frames": 364,
+    "clips": 12,
+    "signers": 6
+   },
+   "da": {
+    "frames": 355,
+    "clips": 12,
+    "signers": 6
+   },
+   "dda": {
+    "frames": 347,
+    "clips": 12,
+    "signers": 6
+   },
+   "ddha": {
+    "frames": 226,
+    "clips": 11,
+    "signers": 5
+   },
+   "dha": {
+    "frames": 165,
+    "clips": 12,
+    "signers": 6
+   },
+   "e": {
+    "frames": 51,
+    "clips": 8,
+    "signers": 2
+   },
+   "ga": {
+    "frames": 357,
+    "clips": 12,
+    "signers": 6
+   },
+   "gha": {
+    "frames": 158,
+    "clips": 12,
+    "signers": 6
+   },
+   "gya": {
+    "frames": 209,
+    "clips": 12,
+    "signers": 6
+   },
+   "ha": {
+    "frames": 96,
+    "clips": 12,
+    "signers": 6
+   },
+   "i": {
+    "frames": 134,
+    "clips": 8,
+    "signers": 2
+   },
+   "ii": {
+    "frames": 92,
+    "clips": 8,
+    "signers": 2
+   },
+   "ja": {
+    "frames": 343,
+    "clips": 12,
+    "signers": 6
+   },
+   "jha": {
+    "frames": 330,
+    "clips": 12,
+    "signers": 6
+   },
+   "ka": {
+    "frames": 237,
+    "clips": 12,
+    "signers": 6
+   },
+   "kha": {
+    "frames": 384,
+    "clips": 12,
+    "signers": 6
+   },
+   "ksha": {
+    "frames": 279,
+    "clips": 12,
+    "signers": 6
+   },
+   "la": {
+    "frames": 133,
+    "clips": 12,
+    "signers": 6
+   },
+   "ma": {
+    "frames": 289,
+    "clips": 12,
+    "signers": 6
+   },
+   "na": {
+    "frames": 328,
+    "clips": 12,
+    "signers": 6
+   },
+   "nga": {
+    "frames": 183,
+    "clips": 12,
+    "signers": 6
+   },
+   "nna": {
+    "frames": 212,
+    "clips": 12,
+    "signers": 6
+   },
+   "nya": {
+    "frames": 265,
+    "clips": 12,
+    "signers": 6
+   },
+   "o": {
+    "frames": 36,
+    "clips": 8,
+    "signers": 2
+   },
+   "pa": {
+    "frames": 296,
+    "clips": 12,
+    "signers": 6
+   },
+   "pha": {
+    "frames": 78,
+    "clips": 12,
+    "signers": 6
+   },
+   "ra": {
+    "frames": 307,
+    "clips": 12,
+    "signers": 6
+   },
+   "ri": {
+    "frames": 122,
+    "clips": 8,
+    "signers": 2
+   },
+   "sa": {
+    "frames": 325,
+    "clips": 12,
+    "signers": 6
+   },
+   "sha": {
+    "frames": 365,
+    "clips": 12,
+    "signers": 6
+   },
+   "ssa": {
+    "frames": 260,
+    "clips": 12,
+    "signers": 6
+   },
+   "ta": {
+    "frames": 278,
+    "clips": 12,
+    "signers": 6
+   },
+   "tha": {
+    "frames": 290,
+    "clips": 12,
+    "signers": 6
+   },
+   "tra": {
+    "frames": 366,
+    "clips": 12,
+    "signers": 6
+   },
+   "tta": {
+    "frames": 221,
+    "clips": 12,
+    "signers": 6
+   },
+   "ttha": {
+    "frames": 313,
+    "clips": 12,
+    "signers": 6
+   },
+   "u": {
+    "frames": 32,
+    "clips": 8,
+    "signers": 2
+   },
+   "uu": {
+    "frames": 35,
+    "clips": 8,
+    "signers": 2
+   },
+   "va": {
+    "frames": 227,
+    "clips": 12,
+    "signers": 6
+   },
+   "ya": {
+    "frames": 254,
+    "clips": 12,
+    "signers": 6
+   }
+  },
+  "test": {
+   "_other": {
+    "frames": 96,
+    "clips": 27,
+    "signers": 2
+   },
+   "a": {
+    "frames": 11,
+    "clips": 1,
+    "signers": 1
+   },
+   "aa": {
+    "frames": 18,
+    "clips": 1,
+    "signers": 1
+   },
+   "ah": {
+    "frames": 12,
+    "clips": 1,
+    "signers": 1
+   },
+   "ai": {
+    "frames": 6,
+    "clips": 1,
+    "signers": 1
+   },
+   "am": {
+    "frames": 5,
+    "clips": 1,
+    "signers": 1
+   },
+   "au": {
+    "frames": 8,
+    "clips": 1,
+    "signers": 1
+   },
+   "ba": {
+    "frames": 79,
+    "clips": 2,
+    "signers": 2
+   },
+   "bha": {
+    "frames": 66,
+    "clips": 2,
+    "signers": 2
+   },
+   "cha": {
+    "frames": 64,
+    "clips": 2,
+    "signers": 2
+   },
+   "chha": {
+    "frames": 73,
+    "clips": 2,
+    "signers": 2
+   },
+   "da": {
+    "frames": 71,
+    "clips": 2,
+    "signers": 2
+   },
+   "dda": {
+    "frames": 54,
+    "clips": 2,
+    "signers": 2
+   },
+   "ddha": {
+    "frames": 43,
+    "clips": 2,
+    "signers": 2
+   },
+   "dha": {
+    "frames": 43,
+    "clips": 2,
+    "signers": 2
+   },
+   "e": {
+    "frames": 8,
+    "clips": 1,
+    "signers": 1
+   },
+   "ga": {
+    "frames": 74,
+    "clips": 2,
+    "signers": 2
+   },
+   "gha": {
+    "frames": 58,
+    "clips": 2,
+    "signers": 2
+   },
+   "gya": {
+    "frames": 65,
+    "clips": 2,
+    "signers": 2
+   },
+   "ha": {
+    "frames": 32,
+    "clips": 2,
+    "signers": 2
+   },
+   "i": {
+    "frames": 18,
+    "clips": 1,
+    "signers": 1
+   },
+   "ii": {
+    "frames": 15,
+    "clips": 1,
+    "signers": 1
+   },
+   "ja": {
+    "frames": 71,
+    "clips": 2,
+    "signers": 2
+   },
+   "jha": {
+    "frames": 76,
+    "clips": 2,
+    "signers": 2
+   },
+   "ka": {
+    "frames": 65,
+    "clips": 2,
+    "signers": 2
+   },
+   "kha": {
+    "frames": 61,
+    "clips": 2,
+    "signers": 2
+   },
+   "ksha": {
+    "frames": 37,
+    "clips": 2,
+    "signers": 2
+   },
+   "la": {
+    "frames": 32,
+    "clips": 2,
+    "signers": 2
+   },
+   "ma": {
+    "frames": 77,
+    "clips": 2,
+    "signers": 2
+   },
+   "na": {
+    "frames": 81,
+    "clips": 2,
+    "signers": 2
+   },
+   "nga": {
+    "frames": 53,
+    "clips": 2,
+    "signers": 2
+   },
+   "nna": {
+    "frames": 13,
+    "clips": 2,
+    "signers": 2
+   },
+   "nya": {
+    "frames": 70,
+    "clips": 2,
+    "signers": 2
+   },
+   "o": {
+    "frames": 7,
+    "clips": 1,
+    "signers": 1
+   },
+   "pa": {
+    "frames": 72,
+    "clips": 2,
+    "signers": 2
+   },
+   "pha": {
+    "frames": 35,
+    "clips": 2,
+    "signers": 2
+   },
+   "ra": {
+    "frames": 84,
+    "clips": 2,
+    "signers": 2
+   },
+   "ri": {
+    "frames": 15,
+    "clips": 1,
+    "signers": 1
+   },
+   "sa": {
+    "frames": 76,
+    "clips": 2,
+    "signers": 2
+   },
+   "sha": {
+    "frames": 77,
+    "clips": 2,
+    "signers": 2
+   },
+   "ssa": {
+    "frames": 75,
+    "clips": 2,
+    "signers": 2
+   },
+   "ta": {
+    "frames": 70,
+    "clips": 2,
+    "signers": 2
+   },
+   "tha": {
+    "frames": 59,
+    "clips": 2,
+    "signers": 2
+   },
+   "tra": {
+    "frames": 72,
+    "clips": 2,
+    "signers": 2
+   },
+   "tta": {
+    "frames": 65,
+    "clips": 2,
+    "signers": 2
+   },
+   "ttha": {
+    "frames": 70,
+    "clips": 2,
+    "signers": 2
+   },
+   "u": {
+    "frames": 5,
+    "clips": 1,
+    "signers": 1
+   },
+   "uu": {
+    "frames": 5,
+    "clips": 1,
+    "signers": 1
+   },
+   "va": {
+    "frames": 35,
+    "clips": 2,
+    "signers": 2
+   },
+   "ya": {
+    "frames": 77,
+    "clips": 2,
+    "signers": 2
+   }
+  },
+  "val_fold0": {
+   "_other": {
+    "frames": 144,
+    "clips": 73,
+    "signers": 2
+   },
+   "a": {
+    "frames": 55,
+    "clips": 4,
+    "signers": 1
+   },
+   "aa": {
+    "frames": 18,
+    "clips": 4,
+    "signers": 1
+   },
+   "ah": {
+    "frames": 21,
+    "clips": 4,
+    "signers": 1
+   },
+   "ai": {
+    "frames": 16,
+    "clips": 4,
+    "signers": 1
+   },
+   "am": {
+    "frames": 28,
+    "clips": 4,
+    "signers": 1
+   },
+   "au": {
+    "frames": 18,
+    "clips": 4,
+    "signers": 1
+   },
+   "ba": {
+    "frames": 151,
+    "clips": 5,
+    "signers": 2
+   },
+   "bha": {
+    "frames": 129,
+    "clips": 5,
+    "signers": 2
+   },
+   "cha": {
+    "frames": 53,
+    "clips": 5,
+    "signers": 2
+   },
+   "chha": {
+    "frames": 128,
+    "clips": 5,
+    "signers": 2
+   },
+   "da": {
+    "frames": 134,
+    "clips": 5,
+    "signers": 2
+   },
+   "dda": {
+    "frames": 137,
+    "clips": 5,
+    "signers": 2
+   },
+   "ddha": {
+    "frames": 40,
+    "clips": 4,
+    "signers": 1
+   },
+   "dha": {
+    "frames": 62,
+    "clips": 5,
+    "signers": 2
+   },
+   "e": {
+    "frames": 35,
+    "clips": 4,
+    "signers": 1
+   },
+   "ga": {
+    "frames": 118,
+    "clips": 5,
+    "signers": 2
+   },
+   "gha": {
+    "frames": 33,
+    "clips": 5,
+    "signers": 2
+   },
+   "gya": {
+    "frames": 93,
+    "clips": 5,
+    "signers": 2
+   },
+   "ha": {
+    "frames": 45,
+    "clips": 5,
+    "signers": 2
+   },
+   "i": {
+    "frames": 69,
+    "clips": 4,
+    "signers": 1
+   },
+   "ii": {
+    "frames": 37,
+    "clips": 4,
+    "signers": 1
+   },
+   "ja": {
+    "frames": 137,
+    "clips": 5,
+    "signers": 2
+   },
+   "jha": {
+    "frames": 122,
+    "clips": 5,
+    "signers": 2
+   },
+   "ka": {
+    "frames": 69,
+    "clips": 5,
+    "signers": 2
+   },
+   "kha": {
+    "frames": 157,
+    "clips": 5,
+    "signers": 2
+   },
+   "ksha": {
+    "frames": 82,
+    "clips": 5,
+    "signers": 2
+   },
+   "la": {
+    "frames": 67,
+    "clips": 5,
+    "signers": 2
+   },
+   "ma": {
+    "frames": 101,
+    "clips": 5,
+    "signers": 2
+   },
+   "na": {
+    "frames": 114,
+    "clips": 5,
+    "signers": 2
+   },
+   "nga": {
+    "frames": 47,
+    "clips": 5,
+    "signers": 2
+   },
+   "nna": {
+    "frames": 80,
+    "clips": 5,
+    "signers": 2
+   },
+   "nya": {
+    "frames": 112,
+    "clips": 5,
+    "signers": 2
+   },
+   "o": {
+    "frames": 20,
+    "clips": 4,
+    "signers": 1
+   },
+   "pa": {
+    "frames": 95,
+    "clips": 5,
+    "signers": 2
+   },
+   "pha": {
+    "frames": 37,
+    "clips": 5,
+    "signers": 2
+   },
+   "ra": {
+    "frames": 97,
+    "clips": 5,
+    "signers": 2
+   },
+   "ri": {
+    "frames": 57,
+    "clips": 4,
+    "signers": 1
+   },
+   "sa": {
+    "frames": 116,
+    "clips": 5,
+    "signers": 2
+   },
+   "sha": {
+    "frames": 119,
+    "clips": 5,
+    "signers": 2
+   },
+   "ssa": {
+    "frames": 71,
+    "clips": 5,
+    "signers": 2
+   },
+   "ta": {
+    "frames": 96,
+    "clips": 5,
+    "signers": 2
+   },
+   "tha": {
+    "frames": 103,
+    "clips": 5,
+    "signers": 2
+   },
+   "tra": {
+    "frames": 139,
+    "clips": 5,
+    "signers": 2
+   },
+   "tta": {
+    "frames": 114,
+    "clips": 5,
+    "signers": 2
+   },
+   "ttha": {
+    "frames": 101,
+    "clips": 5,
+    "signers": 2
+   },
+   "u": {
+    "frames": 16,
+    "clips": 4,
+    "signers": 1
+   },
+   "uu": {
+    "frames": 16,
+    "clips": 4,
+    "signers": 1
+   },
+   "va": {
+    "frames": 95,
+    "clips": 5,
+    "signers": 2
+   },
+   "ya": {
+    "frames": 66,
+    "clips": 5,
+    "signers": 2
+   }
+  },
+  "val_fold1": {
+   "_other": {
+    "frames": 143,
+    "clips": 74,
+    "signers": 2
+   },
+   "a": {
+    "frames": 31,
+    "clips": 4,
+    "signers": 1
+   },
+   "aa": {
+    "frames": 25,
+    "clips": 4,
+    "signers": 1
+   },
+   "ah": {
+    "frames": 26,
+    "clips": 4,
+    "signers": 1
+   },
+   "ai": {
+    "frames": 16,
+    "clips": 4,
+    "signers": 1
+   },
+   "am": {
+    "frames": 45,
+    "clips": 4,
+    "signers": 1
+   },
+   "au": {
+    "frames": 16,
+    "clips": 4,
+    "signers": 1
+   },
+   "ba": {
+    "frames": 103,
+    "clips": 5,
+    "signers": 2
+   },
+   "bha": {
+    "frames": 103,
+    "clips": 5,
+    "signers": 2
+   },
+   "cha": {
+    "frames": 52,
+    "clips": 5,
+    "signers": 2
+   },
+   "chha": {
+    "frames": 111,
+    "clips": 5,
+    "signers": 2
+   },
+   "da": {
+    "frames": 100,
+    "clips": 5,
+    "signers": 2
+   },
+   "dda": {
+    "frames": 105,
+    "clips": 5,
+    "signers": 2
+   },
+   "ddha": {
+    "frames": 78,
+    "clips": 5,
+    "signers": 2
+   },
+   "dha": {
+    "frames": 36,
+    "clips": 5,
+    "signers": 2
+   },
+   "e": {
+    "frames": 16,
+    "clips": 4,
+    "signers": 1
+   },
+   "ga": {
+    "frames": 113,
+    "clips": 5,
+    "signers": 2
+   },
+   "gha": {
+    "frames": 75,
+    "clips": 5,
+    "signers": 2
+   },
+   "gya": {
+    "frames": 53,
+    "clips": 5,
+    "signers": 2
+   },
+   "ha": {
+    "frames": 41,
+    "clips": 5,
+    "signers": 2
+   },
+   "i": {
+    "frames": 65,
+    "clips": 4,
+    "signers": 1
+   },
+   "ii": {
+    "frames": 55,
+    "clips": 4,
+    "signers": 1
+   },
+   "ja": {
+    "frames": 84,
+    "clips": 5,
+    "signers": 2
+   },
+   "jha": {
+    "frames": 87,
+    "clips": 5,
+    "signers": 2
+   },
+   "ka": {
+    "frames": 88,
+    "clips": 5,
+    "signers": 2
+   },
+   "kha": {
+    "frames": 113,
+    "clips": 5,
+    "signers": 2
+   },
+   "ksha": {
+    "frames": 86,
+    "clips": 5,
+    "signers": 2
+   },
+   "la": {
+    "frames": 33,
+    "clips": 5,
+    "signers": 2
+   },
+   "ma": {
+    "frames": 103,
+    "clips": 5,
+    "signers": 2
+   },
+   "na": {
+    "frames": 102,
+    "clips": 5,
+    "signers": 2
+   },
+   "nga": {
+    "frames": 49,
+    "clips": 5,
+    "signers": 2
+   },
+   "nna": {
+    "frames": 87,
+    "clips": 5,
+    "signers": 2
+   },
+   "nya": {
+    "frames": 68,
+    "clips": 5,
+    "signers": 2
+   },
+   "o": {
+    "frames": 16,
+    "clips": 4,
+    "signers": 1
+   },
+   "pa": {
+    "frames": 87,
+    "clips": 5,
+    "signers": 2
+   },
+   "pha": {
+    "frames": 27,
+    "clips": 5,
+    "signers": 2
+   },
+   "ra": {
+    "frames": 90,
+    "clips": 5,
+    "signers": 2
+   },
+   "ri": {
+    "frames": 65,
+    "clips": 4,
+    "signers": 1
+   },
+   "sa": {
+    "frames": 91,
+    "clips": 5,
+    "signers": 2
+   },
+   "sha": {
+    "frames": 125,
+    "clips": 5,
+    "signers": 2
+   },
+   "ssa": {
+    "frames": 110,
+    "clips": 5,
+    "signers": 2
+   },
+   "ta": {
+    "frames": 71,
+    "clips": 5,
+    "signers": 2
+   },
+   "tha": {
+    "frames": 71,
+    "clips": 5,
+    "signers": 2
+   },
+   "tra": {
+    "frames": 114,
+    "clips": 5,
+    "signers": 2
+   },
+   "tta": {
+    "frames": 74,
+    "clips": 5,
+    "signers": 2
+   },
+   "ttha": {
+    "frames": 99,
+    "clips": 5,
+    "signers": 2
+   },
+   "u": {
+    "frames": 16,
+    "clips": 4,
+    "signers": 1
+   },
+   "uu": {
+    "frames": 19,
+    "clips": 4,
+    "signers": 1
+   },
+   "va": {
+    "frames": 55,
+    "clips": 5,
+    "signers": 2
+   },
+   "ya": {
+    "frames": 81,
+    "clips": 5,
+    "signers": 2
+   }
+  },
+  "val_fold2": {
+   "_other": {
+    "frames": 142,
+    "clips": 32,
+    "signers": 2
+   },
+   "ba": {
+    "frames": 93,
+    "clips": 2,
+    "signers": 2
+   },
+   "bha": {
+    "frames": 117,
+    "clips": 2,
+    "signers": 2
+   },
+   "cha": {
+    "frames": 55,
+    "clips": 2,
+    "signers": 2
+   },
+   "chha": {
+    "frames": 125,
+    "clips": 2,
+    "signers": 2
+   },
+   "da": {
+    "frames": 121,
+    "clips": 2,
+    "signers": 2
+   },
+   "dda": {
+    "frames": 105,
+    "clips": 2,
+    "signers": 2
+   },
+   "ddha": {
+    "frames": 108,
+    "clips": 2,
+    "signers": 2
+   },
+   "dha": {
+    "frames": 67,
+    "clips": 2,
+    "signers": 2
+   },
+   "ga": {
+    "frames": 126,
+    "clips": 2,
+    "signers": 2
+   },
+   "gha": {
+    "frames": 50,
+    "clips": 2,
+    "signers": 2
+   },
+   "gya": {
+    "frames": 63,
+    "clips": 2,
+    "signers": 2
+   },
+   "ha": {
+    "frames": 10,
+    "clips": 2,
+    "signers": 2
+   },
+   "ja": {
+    "frames": 122,
+    "clips": 2,
+    "signers": 2
+   },
+   "jha": {
+    "frames": 121,
+    "clips": 2,
+    "signers": 2
+   },
+   "ka": {
+    "frames": 80,
+    "clips": 2,
+    "signers": 2
+   },
+   "kha": {
+    "frames": 114,
+    "clips": 2,
+    "signers": 2
+   },
+   "ksha": {
+    "frames": 111,
+    "clips": 2,
+    "signers": 2
+   },
+   "la": {
+    "frames": 33,
+    "clips": 2,
+    "signers": 2
+   },
+   "ma": {
+    "frames": 85,
+    "clips": 2,
+    "signers": 2
+   },
+   "na": {
+    "frames": 112,
+    "clips": 2,
+    "signers": 2
+   },
+   "nga": {
+    "frames": 87,
+    "clips": 2,
+    "signers": 2
+   },
+   "nna": {
+    "frames": 45,
+    "clips": 2,
+    "signers": 2
+   },
+   "nya": {
+    "frames": 85,
+    "clips": 2,
+    "signers": 2
+   },
+   "pa": {
+    "frames": 114,
+    "clips": 2,
+    "signers": 2
+   },
+   "pha": {
+    "frames": 14,
+    "clips": 2,
+    "signers": 2
+   },
+   "ra": {
+    "frames": 120,
+    "clips": 2,
+    "signers": 2
+   },
+   "sa": {
+    "frames": 118,
+    "clips": 2,
+    "signers": 2
+   },
+   "sha": {
+    "frames": 121,
+    "clips": 2,
+    "signers": 2
+   },
+   "ssa": {
+    "frames": 79,
+    "clips": 2,
+    "signers": 2
+   },
+   "ta": {
+    "frames": 111,
+    "clips": 2,
+    "signers": 2
+   },
+   "tha": {
+    "frames": 116,
+    "clips": 2,
+    "signers": 2
+   },
+   "tra": {
+    "frames": 113,
+    "clips": 2,
+    "signers": 2
+   },
+   "tta": {
+    "frames": 33,
+    "clips": 2,
+    "signers": 2
+   },
+   "ttha": {
+    "frames": 113,
+    "clips": 2,
+    "signers": 2
+   },
+   "va": {
+    "frames": 77,
+    "clips": 2,
+    "signers": 2
+   },
+   "ya": {
+    "frames": 107,
+    "clips": 2,
+    "signers": 2
+   }
+  }
+ },
+ "warnings": [
+  "a: only 2 training signer(s), 86 frames",
+  "a: 1 test clip(s), 11 test frames",
+  "aa: only 2 training signer(s), 43 frames",
+  "aa: 1 test clip(s), 18 test frames",
+  "i: only 2 training signer(s), 134 frames",
+  "i: 1 test clip(s), 18 test frames",
+  "ii: only 2 training signer(s), 92 frames",
+  "ii: 1 test clip(s), 15 test frames",
+  "u: only 2 training signer(s), 32 frames",
+  "u: 1 test clip(s), 5 test frames",
+  "uu: only 2 training signer(s), 35 frames",
+  "uu: 1 test clip(s), 5 test frames",
+  "ri: only 2 training signer(s), 122 frames",
+  "ri: 1 test clip(s), 15 test frames",
+  "e: only 2 training signer(s), 51 frames",
+  "e: 1 test clip(s), 8 test frames",
+  "ai: only 2 training signer(s), 32 frames",
+  "ai: 1 test clip(s), 6 test frames",
+  "o: only 2 training signer(s), 36 frames",
+  "o: 1 test clip(s), 7 test frames",
+  "au: only 2 training signer(s), 34 frames",
+  "au: 1 test clip(s), 8 test frames",
+  "am: only 2 training signer(s), 73 frames",
+  "am: 1 test clip(s), 5 test frames",
+  "ah: only 2 training signer(s), 47 frames",
+  "ah: 1 test clip(s), 12 test frames"
+ ]
+}

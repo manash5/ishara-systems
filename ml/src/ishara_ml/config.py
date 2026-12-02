@@ -36,7 +36,10 @@ KEYPOSE_LANDMARKS_DIR = PROCESSED_DIR / "keypose_landmarks"  # cached image + wo
 REPORTS_DIR = ML_ROOT / "reports"  # git-ignored: visual check sheets
 LANDMARKS_DIR = DATA_DIR / "landmarks"
 ARTIFACTS_DIR = ML_ROOT / "artifacts"  # git-ignored: .tflite, labels.json, metadata.json, templates
-PARITY_FIXTURE = REPO_ROOT / "shared" / "fixtures" / "landmark_parity.json"
+FIXTURES_DIR = ML_ROOT / "fixtures"  # versioned: shared with ishara-app (copied to its test/fixtures/)
+PARITY_FIXTURE = FIXTURES_DIR / "normaliser_v1.json"  # raw landmarks -> expected normaliser output (spec v1)
+DATASET_PATH = PROCESSED_DIR / "dataset_v1.parquet"  # normalised hold frames + _other, one row per frame
+SPLIT_PATH = PROCESSED_DIR / "split_v1.json"  # signer-independent test set + validation folds
 
 
 def set_seeds(seed: int = SEED) -> None:

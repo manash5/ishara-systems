@@ -1,0 +1,4961 @@
+{
+ "model_version": "v1",
+ "landmark_spec_version": 1,
+ "dataset_sha256": "c41f143377239c49575cf1da29337230c37d74f6af88922619811e842101aa91",
+ "classes": [
+  "a",
+  "aa",
+  "i",
+  "ii",
+  "u",
+  "uu",
+  "ri",
+  "e",
+  "ai",
+  "o",
+  "au",
+  "am",
+  "ah",
+  "ka",
+  "kha",
+  "ga",
+  "gha",
+  "nga",
+  "cha",
+  "chha",
+  "ja",
+  "jha",
+  "nya",
+  "tta",
+  "ttha",
+  "dda",
+  "ddha",
+  "nna",
+  "ta",
+  "tha",
+  "da",
+  "dha",
+  "na",
+  "pa",
+  "pha",
+  "ba",
+  "bha",
+  "ma",
+  "ya",
+  "ra",
+  "la",
+  "va",
+  "sha",
+  "ssa",
+  "sa",
+  "ha",
+  "ksha",
+  "tra",
+  "gya",
+  "_other"
+ ],
+ "split": {
+  "test_signers": [
+   "S3",
+   "S11"
+  ],
+  "train_pool_signers": [
+   "S1",
+   "S2",
+   "S7",
+   "S8",
+   "S10",
+   "S12"
+  ],
+  "folds": [
+   {
+    "fold": 0,
+    "val_signers": [
+     "S2",
+     "S12"
+    ]
+   },
+   {
+    "fold": 1,
+    "val_signers": [
+     "S1",
+     "S7"
+    ]
+   },
+   {
+    "fold": 2,
+    "val_signers": [
+     "S8",
+     "S10"
+    ]
+   }
+  ]
+ },
+ "hyperparameters": {
+  "rf": {
+   "n_estimators": 500,
+   "class_weight": "balanced_subsample",
+   "min_samples_leaf": 2
+  },
+  "mlp": {
+   "hidden": [
+    128,
+    64
+   ],
+   "dropout": 0.3,
+   "lr": 0.001,
+   "batch": 128,
+   "max_epochs": 300,
+   "patience": 20,
+   "final_epochs": 26,
+   "class_weights": "balanced",
+   "augmentation": {
+    "rotation_deg": 15.0,
+    "scale": 0.1,
+    "noise": 0.02
+   }
+  },
+  "seed": 42
+ },
+ "chosen_model": "mlp",
+ "chosen_on": "validation (out-of-fold) per-clip accuracy",
+ "cv_folds": [
+  {
+   "fold": 0,
+   "val_signers": [
+    "S2",
+    "S12"
+   ],
+   "mlp_best_epoch": 63,
+   "rf_clip_accuracy": 0.5194805194805194,
+   "rf_frame_accuracy": 0.6067331670822943,
+   "mlp_clip_accuracy": 0.8095238095238095,
+   "mlp_frame_accuracy": 0.8107231920199501,
+   "seconds": 108.2
+  },
+  {
+   "fold": 1,
+   "val_signers": [
+    "S1",
+    "S7"
+   ],
+   "mlp_best_epoch": 14,
+   "rf_clip_accuracy": 0.5560344827586207,
+   "rf_frame_accuracy": 0.5294117647058824,
+   "mlp_clip_accuracy": 0.7112068965517241,
+   "mlp_frame_accuracy": 0.6902529127593067,
+   "seconds": 46.1
+  },
+  {
+   "fold": 2,
+   "val_signers": [
+    "S8",
+    "S10"
+   ],
+   "mlp_best_epoch": 26,
+   "rf_clip_accuracy": 0.5277777777777778,
+   "rf_frame_accuracy": 0.5291532376208614,
+   "mlp_clip_accuracy": 0.7361111111111112,
+   "mlp_frame_accuracy": 0.7075886317023147,
+   "seconds": 61.7
+  }
+ ],
+ "validation": {
+  "rf": {
+   "clip_accuracy": 0.5364485981308411,
+   "clips": 535,
+   "frame_accuracy": 0.5576677024309998,
+   "frames": 10942,
+   "macro_f1": 0.5275070319796986,
+   "letters_only": {
+    "frame_accuracy_with_other": 0.5713878055740512,
+    "frame_accuracy_letters_argmax": 0.6276990392846952,
+    "frames": 10513
+   },
+   "by_group": {
+    "consonant": {
+     "clip_accuracy": 0.5591647331786543,
+     "clips": 431,
+     "frame_accuracy": 0.571575907590759,
+     "frames": 9696
+    },
+    "vowel": {
+     "clip_accuracy": 0.4423076923076923,
+     "clips": 104,
+     "frame_accuracy": 0.5691554467564259,
+     "frames": 817
+    }
+   },
+   "movement_letters": {
+    "letters": [
+     "aa",
+     "ah",
+     "ai",
+     "am",
+     "au",
+     "e",
+     "o",
+     "u",
+     "uu"
+    ],
+    "clip_accuracy": 0.2777777777777778,
+    "clips": 72,
+    "frame_accuracy": 0.29765013054830286,
+    "frames": 383,
+    "per_letter_clip_accuracy": {
+     "aa": 0.625,
+     "ah": 0.25,
+     "ai": 0.375,
+     "am": 0.25,
+     "au": 0.375,
+     "e": 0.25,
+     "o": 0.0,
+     "u": 0.375,
+     "uu": 0.0
+    }
+   },
+   "by_signer": {
+    "S1": {
+     "clip_accuracy": 0.5561224489795918,
+     "frame_accuracy": 0.559593023255814
+    },
+    "S2": {
+     "clip_accuracy": 0.5051020408163265,
+     "frame_accuracy": 0.5743769470404985
+    },
+    "S7": {
+     "clip_accuracy": 0.5555555555555556,
+     "frame_accuracy": 0.4865979381443299
+    },
+    "S8": {
+     "clip_accuracy": 0.4722222222222222,
+     "frame_accuracy": 0.475733972438586
+    },
+    "S10": {
+     "clip_accuracy": 0.5833333333333334,
+     "frame_accuracy": 0.5802752293577982
+    },
+    "S12": {
+     "clip_accuracy": 0.6,
+     "frame_accuracy": 0.6643550624133149
+    }
+   },
+   "per_class": {
+    "a": {
+     "precision": 0.5948,
+     "recall": 0.8023,
+     "f1": 0.6832,
+     "frames": 86,
+     "clip_accuracy": 0.75
+    },
+    "aa": {
+     "precision": 0.931,
+     "recall": 0.6279,
+     "f1": 0.75,
+     "frames": 43,
+     "clip_accuracy": 0.625
+    },
+    "i": {
+     "precision": 0.9926,
+     "recall": 1.0,
+     "f1": 0.9963,
+     "frames": 134,
+     "clip_accuracy": 1.0
+    },
+    "ii": {
+     "precision": 0.8378,
+     "recall": 0.6739,
+     "f1": 0.747,
+     "frames": 92,
+     "clip_accuracy": 0.75
+    },
+    "u": {
+     "precision": 0.1348,
+     "recall": 0.375,
+     "f1": 0.1983,
+     "frames": 32,
+     "clip_accuracy": 0.375
+    },
+    "uu": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "frames": 35,
+     "clip_accuracy": 0.0
+    },
+    "ri": {
+     "precision": 0.5772,
+     "recall": 0.7049,
+     "f1": 0.6347,
+     "frames": 122,
+     "clip_accuracy": 0.75
+    },
+    "e": {
+     "precision": 0.098,
+     "recall": 0.098,
+     "f1": 0.098,
+     "frames": 51,
+     "clip_accuracy": 0.25
+    },
+    "ai": {
+     "precision": 0.2759,
+     "recall": 0.5,
+     "f1": 0.3556,
+     "frames": 32,
+     "clip_accuracy": 0.375
+    },
+    "o": {
+     "precision": 0.0909,
+     "recall": 0.0556,
+     "f1": 0.069,
+     "frames": 36,
+     "clip_accuracy": 0.0
+    },
+    "au": {
+     "precision": 0.1867,
+     "recall": 0.4118,
+     "f1": 0.2569,
+     "frames": 34,
+     "clip_accuracy": 0.375
+    },
+    "am": {
+     "precision": 0.4545,
+     "recall": 0.274,
+     "f1": 0.3419,
+     "frames": 73,
+     "clip_accuracy": 0.25
+    },
+    "ah": {
+     "precision": 0.45,
+     "recall": 0.383,
+     "f1": 0.4138,
+     "frames": 47,
+     "clip_accuracy": 0.25
+    },
+    "ka": {
+     "precision": 0.318,
+     "recall": 0.3502,
+     "f1": 0.3333,
+     "frames": 237,
+     "clip_accuracy": 0.3333
+    },
+    "kha": {
+     "precision": 0.9204,
+     "recall": 0.4818,
+     "f1": 0.6325,
+     "frames": 384,
+     "clip_accuracy": 0.5
+    },
+    "ga": {
+     "precision": 0.5459,
+     "recall": 0.6667,
+     "f1": 0.6003,
+     "frames": 357,
+     "clip_accuracy": 0.5833
+    },
+    "gha": {
+     "precision": 0.8345,
+     "recall": 0.7342,
+     "f1": 0.7811,
+     "frames": 158,
+     "clip_accuracy": 0.4167
+    },
+    "nga": {
+     "precision": 0.9255,
+     "recall": 0.4754,
+     "f1": 0.6282,
+     "frames": 183,
+     "clip_accuracy": 0.8333
+    },
+    "cha": {
+     "precision": 0.8978,
+     "recall": 0.7688,
+     "f1": 0.8283,
+     "frames": 160,
+     "clip_accuracy": 0.75
+    },
+    "chha": {
+     "precision": 0.747,
+     "recall": 0.8599,
+     "f1": 0.7995,
+     "frames": 364,
+     "clip_accuracy": 0.9167
+    },
+    "ja": {
+     "precision": 0.8817,
+     "recall": 1.0,
+     "f1": 0.9372,
+     "frames": 343,
+     "clip_accuracy": 1.0
+    },
+    "jha": {
+     "precision": 0.9851,
+     "recall": 1.0,
+     "f1": 0.9925,
+     "frames": 330,
+     "clip_accuracy": 1.0
+    },
+    "nya": {
+     "precision": 0.169,
+     "recall": 0.1849,
+     "f1": 0.1766,
+     "frames": 265,
+     "clip_accuracy": 0.25
+    },
+    "tta": {
+     "precision": 0.637,
+     "recall": 0.3891,
+     "f1": 0.4831,
+     "frames": 221,
+     "clip_accuracy": 0.5
+    },
+    "ttha": {
+     "precision": 0.4233,
+     "recall": 0.4409,
+     "f1": 0.4319,
+     "frames": 313,
+     "clip_accuracy": 0.5833
+    },
+    "dda": {
+     "precision": 0.8455,
+     "recall": 0.804,
+     "f1": 0.8242,
+     "frames": 347,
+     "clip_accuracy": 0.8333
+    },
+    "ddha": {
+     "precision": 0.8657,
+     "recall": 0.5133,
+     "f1": 0.6444,
+     "frames": 226,
+     "clip_accuracy": 0.8182
+    },
+    "nna": {
+     "precision": 0.3452,
+     "recall": 0.3208,
+     "f1": 0.3325,
+     "frames": 212,
+     "clip_accuracy": 0.4167
+    },
+    "ta": {
+     "precision": 0.6081,
+     "recall": 0.6475,
+     "f1": 0.6272,
+     "frames": 278,
+     "clip_accuracy": 0.6667
+    },
+    "tha": {
+     "precision": 0.1909,
+     "recall": 0.231,
+     "f1": 0.209,
+     "frames": 290,
+     "clip_accuracy": 0.25
+    },
+    "da": {
+     "precision": 0.0603,
+     "recall": 0.0394,
+     "f1": 0.0477,
+     "frames": 355,
+     "clip_accuracy": 0.0833
+    },
+    "dha": {
+     "precision": 0.575,
+     "recall": 0.1394,
+     "f1": 0.2244,
+     "frames": 165,
+     "clip_accuracy": 0.3333
+    },
+    "na": {
+     "precision": 0.0583,
+     "recall": 0.061,
+     "f1": 0.0596,
+     "frames": 328,
+     "clip_accuracy": 0.1667
+    },
+    "pa": {
+     "precision": 0.7303,
+     "recall": 0.75,
+     "f1": 0.74,
+     "frames": 296,
+     "clip_accuracy": 0.5833
+    },
+    "pha": {
+     "precision": 0.7619,
+     "recall": 0.4103,
+     "f1": 0.5333,
+     "frames": 78,
+     "clip_accuracy": 0.4167
+    },
+    "ba": {
+     "precision": 0.7806,
+     "recall": 0.7896,
+     "f1": 0.7851,
+     "frames": 347,
+     "clip_accuracy": 0.75
+    },
+    "bha": {
+     "precision": 0.7801,
+     "recall": 0.7421,
+     "f1": 0.7606,
+     "frames": 349,
+     "clip_accuracy": 0.6667
+    },
+    "ma": {
+     "precision": 0.9693,
+     "recall": 0.8754,
+     "f1": 0.92,
+     "frames": 289,
+     "clip_accuracy": 0.6667
+    },
+    "ya": {
+     "precision": 0.5613,
+     "recall": 0.4685,
+     "f1": 0.5107,
+     "frames": 254,
+     "clip_accuracy": 0.3333
+    },
+    "ra": {
+     "precision": 0.5201,
+     "recall": 0.8013,
+     "f1": 0.6308,
+     "frames": 307,
+     "clip_accuracy": 0.6667
+    },
+    "la": {
+     "precision": 0.6949,
+     "recall": 0.3083,
+     "f1": 0.4271,
+     "frames": 133,
+     "clip_accuracy": 0.25
+    },
+    "va": {
+     "precision": 0.8898,
+     "recall": 0.4978,
+     "f1": 0.6384,
+     "frames": 227,
+     "clip_accuracy": 0.75
+    },
+    "sha": {
+     "precision": 0.9443,
+     "recall": 0.8356,
+     "f1": 0.8866,
+     "frames": 365,
+     "clip_accuracy": 0.9167
+    },
+    "ssa": {
+     "precision": 0.9333,
+     "recall": 0.5923,
+     "f1": 0.7247,
+     "frames": 260,
+     "clip_accuracy": 0.6667
+    },
+    "sa": {
+     "precision": 0.7569,
+     "recall": 0.5077,
+     "f1": 0.6077,
+     "frames": 325,
+     "clip_accuracy": 0.4167
+    },
+    "ha": {
+     "precision": 0.5862,
+     "recall": 0.1771,
+     "f1": 0.272,
+     "frames": 96,
+     "clip_accuracy": 0.0833
+    },
+    "ksha": {
+     "precision": 0.2137,
+     "recall": 0.1004,
+     "f1": 0.1366,
+     "frames": 279,
+     "clip_accuracy": 0.0833
+    },
+    "tra": {
+     "precision": 0.7081,
+     "recall": 0.8087,
+     "f1": 0.7551,
+     "frames": 366,
+     "clip_accuracy": 0.9167
+    },
+    "gya": {
+     "precision": 0.8377,
+     "recall": 0.7656,
+     "f1": 0.8,
+     "frames": 209,
+     "clip_accuracy": 0.75
+    },
+    "_other": {
+     "precision": 0.0718,
+     "recall": 0.2214,
+     "f1": 0.1084,
+     "frames": 429,
+     "clip_accuracy": null
+    }
+   },
+   "confused_pairs": [
+    {
+     "true": "nna",
+     "pred": "na",
+     "frames": 135,
+     "share": 0.637
+    },
+    {
+     "true": "da",
+     "pred": "tha",
+     "frames": 120,
+     "share": 0.338
+    },
+    {
+     "true": "dha",
+     "pred": "_other",
+     "frames": 108,
+     "share": 0.655
+    },
+    {
+     "true": "na",
+     "pred": "nna",
+     "frames": 96,
+     "share": 0.293
+    },
+    {
+     "true": "la",
+     "pred": "_other",
+     "frames": 92,
+     "share": 0.692
+    },
+    {
+     "true": "ya",
+     "pred": "_other",
+     "frames": 91,
+     "share": 0.358
+    },
+    {
+     "true": "nga",
+     "pred": "_other",
+     "frames": 87,
+     "share": 0.475
+    },
+    {
+     "true": "bha",
+     "pred": "ra",
+     "frames": 86,
+     "share": 0.246
+    },
+    {
+     "true": "ka",
+     "pred": "_other",
+     "frames": 85,
+     "share": 0.359
+    },
+    {
+     "true": "ksha",
+     "pred": "nya",
+     "frames": 85,
+     "share": 0.305
+    }
+   ],
+   "wrong_clips": [
+    {
+     "signer": "S1",
+     "label": "da",
+     "pred": "ttha",
+     "frames": 11
+    },
+    {
+     "signer": "S1",
+     "label": "sa",
+     "pred": "ba",
+     "frames": 12
+    },
+    {
+     "signer": "S1",
+     "label": "gha",
+     "pred": "u",
+     "frames": 4
+    },
+    {
+     "signer": "S1",
+     "label": "ha",
+     "pred": "_other",
+     "frames": 4
+    },
+    {
+     "signer": "S1",
+     "label": "ka",
+     "pred": "nya",
+     "frames": 16
+    },
+    {
+     "signer": "S1",
+     "label": "kha",
+     "pred": "tra",
+     "frames": 14
+    },
+    {
+     "signer": "S1",
+     "label": "ksha",
+     "pred": "nya",
+     "frames": 12
+    },
+    {
+     "signer": "S1",
+     "label": "la",
+     "pred": "_other",
+     "frames": 4
+    },
+    {
+     "signer": "S1",
+     "label": "pa",
+     "pred": "_other",
+     "frames": 13
+    },
+    {
+     "signer": "S1",
+     "label": "tha",
+     "pred": "da",
+     "frames": 12
+    },
+    {
+     "signer": "S1",
+     "label": "ya",
+     "pred": "chha",
+     "frames": 10
+    },
+    {
+     "signer": "S1",
+     "label": "nya",
+     "pred": "ga",
+     "frames": 13
+    },
+    {
+     "signer": "S1",
+     "label": "da",
+     "pred": "ttha",
+     "frames": 11
+    },
+    {
+     "signer": "S1",
+     "label": "dha",
+     "pred": "gha",
+     "frames": 4
+    },
+    {
+     "signer": "S1",
+     "label": "sa",
+     "pred": "ba",
+     "frames": 13
+    },
+    {
+     "signer": "S1",
+     "label": "gha",
+     "pred": "u",
+     "frames": 5
+    },
+    {
+     "signer": "S1",
+     "label": "ha",
+     "pred": "_other",
+     "frames": 4
+    },
+    {
+     "signer": "S1",
+     "label": "ka",
+     "pred": "nya",
+     "frames": 24
+    },
+    {
+     "signer": "S1",
+     "label": "kha",
+     "pred": "tra",
+     "frames": 14
+    },
+    {
+     "signer": "S1",
+     "label": "ksha",
+     "pred": "nya",
+     "frames": 11
+    },
+    {
+     "signer": "S1",
+     "label": "la",
+     "pred": "_other",
+     "frames": 4
+    },
+    {
+     "signer": "S1",
+     "label": "pa",
+     "pred": "_other",
+     "frames": 13
+    },
+    {
+     "signer": "S1",
+     "label": "ra",
+     "pred": "bha",
+     "frames": 13
+    },
+    {
+     "signer": "S1",
+     "label": "tha",
+     "pred": "da",
+     "frames": 11
+    },
+    {
+     "signer": "S1",
+     "label": "ya",
+     "pred": "chha",
+     "frames": 10
+    },
+    {
+     "signer": "S1",
+     "label": "nya",
+     "pred": "ga",
+     "frames": 13
+    },
+    {
+     "signer": "S1",
+     "label": "sa",
+     "pred": "sha",
+     "frames": 11
+    },
+    {
+     "signer": "S1",
+     "label": "ga",
+     "pred": "da",
+     "frames": 11
+    },
+    {
+     "signer": "S1",
+     "label": "ha",
+     "pred": "u",
+     "frames": 4
+    },
+    {
+     "signer": "S1",
+     "label": "ka",
+     "pred": "nya",
+     "frames": 17
+    },
+    {
+     "signer": "S1",
+     "label": "kha",
+     "pred": "nya",
+     "frames": 15
+    },
+    {
+     "signer": "S1",
+     "label": "ksha",
+     "pred": "nya",
+     "frames": 4
+    },
+    {
+     "signer": "S1",
+     "label": "la",
+     "pred": "_other",
+     "frames": 4
+    },
+    {
+     "signer": "S1",
+     "label": "na",
+     "pred": "_other",
+     "frames": 18
+    },
+    {
+     "signer": "S1",
+     "label": "ra",
+     "pred": "bha",
+     "frames": 18
+    },
+    {
+     "signer": "S1",
+     "label": "ta",
+     "pred": "_other",
+     "frames": 9
+    },
+    {
+     "signer": "S1",
+     "label": "ttha",
+     "pred": "_other",
+     "frames": 15
+    },
+    {
+     "signer": "S1",
+     "label": "tha",
+     "pred": "da",
+     "frames": 17
+    },
+    {
+     "signer": "S1",
+     "label": "ya",
+     "pred": "chha",
+     "frames": 8
+    },
+    {
+     "signer": "S1",
+     "label": "dda",
+     "pred": "_other",
+     "frames": 18
+    },
+    {
+     "signer": "S1",
+     "label": "da",
+     "pred": "_other",
+     "frames": 6
+    },
+    {
+     "signer": "S1",
+     "label": "dha",
+     "pred": "da",
+     "frames": 17
+    },
+    {
+     "signer": "S1",
+     "label": "sa",
+     "pred": "ba",
+     "frames": 10
+    },
+    {
+     "signer": "S1",
+     "label": "ga",
+     "pred": "da",
+     "frames": 10
+    },
+    {
+     "signer": "S1",
+     "label": "ha",
+     "pred": "_other",
+     "frames": 12
+    },
+    {
+     "signer": "S1",
+     "label": "kha",
+     "pred": "nya",
+     "frames": 17
+    },
+    {
+     "signer": "S1",
+     "label": "ksha",
+     "pred": "nya",
+     "frames": 6
+    },
+    {
+     "signer": "S1",
+     "label": "la",
+     "pred": "_other",
+     "frames": 14
+    },
+    {
+     "signer": "S1",
+     "label": "nna",
+     "pred": "na",
+     "frames": 9
+    },
+    {
+     "signer": "S1",
+     "label": "na",
+     "pred": "_other",
+     "frames": 13
+    },
+    {
+     "signer": "S1",
+     "label": "pa",
+     "pred": "ri",
+     "frames": 5
+    },
+    {
+     "signer": "S1",
+     "label": "ra",
+     "pred": "bha",
+     "frames": 17
+    },
+    {
+     "signer": "S1",
+     "label": "ta",
+     "pred": "_other",
+     "frames": 10
+    },
+    {
+     "signer": "S1",
+     "label": "ttha",
+     "pred": "da",
+     "frames": 10
+    },
+    {
+     "signer": "S1",
+     "label": "tha",
+     "pred": "da",
+     "frames": 17
+    },
+    {
+     "signer": "S1",
+     "label": "ya",
+     "pred": "chha",
+     "frames": 7
+    },
+    {
+     "signer": "S1",
+     "label": "am",
+     "pred": "ah",
+     "frames": 5
+    },
+    {
+     "signer": "S1",
+     "label": "o",
+     "pred": "au",
+     "frames": 4
+    },
+    {
+     "signer": "S1",
+     "label": "ri",
+     "pred": "tta",
+     "frames": 14
+    },
+    {
+     "signer": "S1",
+     "label": "u",
+     "pred": "gha",
+     "frames": 4
+    },
+    {
+     "signer": "S1",
+     "label": "uu",
+     "pred": "e",
+     "frames": 4
+    },
+    {
+     "signer": "S1",
+     "label": "aa",
+     "pred": "sa",
+     "frames": 11
+    },
+    {
+     "signer": "S1",
+     "label": "ai",
+     "pred": "e",
+     "frames": 4
+    },
+    {
+     "signer": "S1",
+     "label": "am",
+     "pred": "ah",
+     "frames": 15
+    },
+    {
+     "signer": "S1",
+     "label": "au",
+     "pred": "e",
+     "frames": 4
+    },
+    {
+     "signer": "S1",
+     "label": "o",
+     "pred": "e",
+     "frames": 4
+    },
+    {
+     "signer": "S1",
+     "label": "ri",
+     "pred": "tta",
+     "frames": 14
+    },
+    {
+     "signer": "S1",
+     "label": "u",
+     "pred": "gha",
+     "frames": 4
+    },
+    {
+     "signer": "S1",
+     "label": "uu",
+     "pred": "e",
+     "frames": 4
+    },
+    {
+     "signer": "S1",
+     "label": "a",
+     "pred": "gya",
+     "frames": 8
+    },
+    {
+     "signer": "S1",
+     "label": "ah",
+     "pred": "bha",
+     "frames": 4
+    },
+    {
+     "signer": "S1",
+     "label": "am",
+     "pred": "sa",
+     "frames": 17
+    },
+    {
+     "signer": "S1",
+     "label": "au",
+     "pred": "a",
+     "frames": 4
+    },
+    {
+     "signer": "S1",
+     "label": "e",
+     "pred": "na",
+     "frames": 4
+    },
+    {
+     "signer": "S1",
+     "label": "ii",
+     "pred": "_other",
+     "frames": 11
+    },
+    {
+     "signer": "S1",
+     "label": "o",
+     "pred": "au",
+     "frames": 4
+    },
+    {
+     "signer": "S1",
+     "label": "u",
+     "pred": "_other",
+     "frames": 4
+    },
+    {
+     "signer": "S1",
+     "label": "uu",
+     "pred": "u",
+     "frames": 4
+    },
+    {
+     "signer": "S1",
+     "label": "a",
+     "pred": "gya",
+     "frames": 6
+    },
+    {
+     "signer": "S1",
+     "label": "ah",
+     "pred": "bha",
+     "frames": 4
+    },
+    {
+     "signer": "S1",
+     "label": "ai",
+     "pred": "e",
+     "frames": 4
+    },
+    {
+     "signer": "S1",
+     "label": "am",
+     "pred": "sa",
+     "frames": 8
+    },
+    {
+     "signer": "S1",
+     "label": "au",
+     "pred": "a",
+     "frames": 4
+    },
+    {
+     "signer": "S1",
+     "label": "e",
+     "pred": "na",
+     "frames": 4
+    },
+    {
+     "signer": "S1",
+     "label": "ii",
+     "pred": "_other",
+     "frames": 8
+    },
+    {
+     "signer": "S1",
+     "label": "o",
+     "pred": "_other",
+     "frames": 4
+    },
+    {
+     "signer": "S1",
+     "label": "uu",
+     "pred": "_other",
+     "frames": 7
+    },
+    {
+     "signer": "S2",
+     "label": "bha",
+     "pred": "ra",
+     "frames": 23
+    },
+    {
+     "signer": "S2",
+     "label": "da",
+     "pred": "tha",
+     "frames": 20
+    },
+    {
+     "signer": "S2",
+     "label": "dha",
+     "pred": "_other",
+     "frames": 4
+    },
+    {
+     "signer": "S2",
+     "label": "gha",
+     "pred": "u",
+     "frames": 5
+    },
+    {
+     "signer": "S2",
+     "label": "gya",
+     "pred": "a",
+     "frames": 15
+    },
+    {
+     "signer": "S2",
+     "label": "ha",
+     "pred": "u",
+     "frames": 5
+    },
+    {
+     "signer": "S2",
+     "label": "ksha",
+     "pred": "ka",
+     "frames": 10
+    },
+    {
+     "signer": "S2",
+     "label": "la",
+     "pred": "_other",
+     "frames": 4
+    },
+    {
+     "signer": "S2",
+     "label": "ma",
+     "pred": "ba",
+     "frames": 15
+    },
+    {
+     "signer": "S2",
+     "label": "ssa",
+     "pred": "tra",
+     "frames": 9
+    },
+    {
+     "signer": "S2",
+     "label": "nna",
+     "pred": "na",
+     "frames": 18
+    },
+    {
+     "signer": "S2",
+     "label": "na",
+     "pred": "e",
+     "frames": 9
+    },
+    {
+     "signer": "S2",
+     "label": "pa",
+     "pred": "_other",
+     "frames": 21
+    },
+    {
+     "signer": "S2",
+     "label": "pha",
+     "pred": "_other",
+     "frames": 4
+    },
+    {
+     "signer": "S2",
+     "label": "ra",
+     "pred": "bha",
+     "frames": 17
+    },
+    {
+     "signer": "S2",
+     "label": "tha",
+     "pred": "ka",
+     "frames": 6
+    },
+    {
+     "signer": "S2",
+     "label": "ya",
+     "pred": "_other",
+     "frames": 5
+    },
+    {
+     "signer": "S2",
+     "label": "nya",
+     "pred": "ksha",
+     "frames": 20
+    },
+    {
+     "signer": "S2",
+     "label": "ya",
+     "pred": "ii",
+     "frames": 9
+    },
+    {
+     "signer": "S2",
+     "label": "ba",
+     "pred": "chha",
+     "frames": 28
+    },
+    {
+     "signer": "S2",
+     "label": "da",
+     "pred": "tha",
+     "frames": 21
+    },
+    {
+     "signer": "S2",
+     "label": "dha",
+     "pred": "_other",
+     "frames": 12
+    },
+    {
+     "signer": "S2",
+     "label": "gha",
+     "pred": "u",
+     "frames": 6
+    },
+    {
+     "signer": "S2",
+     "label": "gya",
+     "pred": "a",
+     "frames": 25
+    },
+    {
+     "signer": "S2",
+     "label": "ha",
+     "pred": "u",
+     "frames": 7
+    },
+    {
+     "signer": "S2",
+     "label": "ksha",
+     "pred": "ka",
+     "frames": 17
+    },
+    {
+     "signer": "S2",
+     "label": "la",
+     "pred": "_other",
+     "frames": 8
+    },
+    {
+     "signer": "S2",
+     "label": "ma",
+     "pred": "ba",
+     "frames": 14
+    },
+    {
+     "signer": "S2",
+     "label": "ssa",
+     "pred": "tra",
+     "frames": 8
+    },
+    {
+     "signer": "S2",
+     "label": "nna",
+     "pred": "na",
+     "frames": 19
+    },
+    {
+     "signer": "S2",
+     "label": "na",
+     "pred": "e",
+     "frames": 17
+    },
+    {
+     "signer": "S2",
+     "label": "pa",
+     "pred": "_other",
+     "frames": 20
+    },
+    {
+     "signer": "S2",
+     "label": "pha",
+     "pred": "_other",
+     "frames": 4
+    },
+    {
+     "signer": "S2",
+     "label": "nya",
+     "pred": "ksha",
+     "frames": 22
+    },
+    {
+     "signer": "S2",
+     "label": "ba",
+     "pred": "chha",
+     "frames": 9
+    },
+    {
+     "signer": "S2",
+     "label": "bha",
+     "pred": "ra",
+     "frames": 15
+    },
+    {
+     "signer": "S2",
+     "label": "cha",
+     "pred": "_other",
+     "frames": 8
+    },
+    {
+     "signer": "S2",
+     "label": "da",
+     "pred": "tha",
+     "frames": 21
+    },
+    {
+     "signer": "S2",
+     "label": "dha",
+     "pred": "_other",
+     "frames": 17
+    },
+    {
+     "signer": "S2",
+     "label": "sa",
+     "pred": "ja",
+     "frames": 18
+    },
+    {
+     "signer": "S2",
+     "label": "ga",
+     "pred": "nya",
+     "frames": 4
+    },
+    {
+     "signer": "S2",
+     "label": "gha",
+     "pred": "u",
+     "frames": 11
+    },
+    {
+     "signer": "S2",
+     "label": "ha",
+     "pred": "u",
+     "frames": 9
+    },
+    {
+     "signer": "S2",
+     "label": "ka",
+     "pred": "_other",
+     "frames": 4
+    },
+    {
+     "signer": "S2",
+     "label": "ksha",
+     "pred": "ka",
+     "frames": 14
+    },
+    {
+     "signer": "S2",
+     "label": "la",
+     "pred": "_other",
+     "frames": 9
+    },
+    {
+     "signer": "S2",
+     "label": "ma",
+     "pred": "ba",
+     "frames": 4
+    },
+    {
+     "signer": "S2",
+     "label": "nna",
+     "pred": "na",
+     "frames": 15
+    },
+    {
+     "signer": "S2",
+     "label": "na",
+     "pred": "nna",
+     "frames": 18
+    },
+    {
+     "signer": "S2",
+     "label": "pha",
+     "pred": "_other",
+     "frames": 8
+    },
+    {
+     "signer": "S2",
+     "label": "tta",
+     "pred": "ri",
+     "frames": 9
+    },
+    {
+     "signer": "S2",
+     "label": "nya",
+     "pred": "ksha",
+     "frames": 15
+    },
+    {
+     "signer": "S2",
+     "label": "ba",
+     "pred": "chha",
+     "frames": 17
+    },
+    {
+     "signer": "S2",
+     "label": "bha",
+     "pred": "ra",
+     "frames": 16
+    },
+    {
+     "signer": "S2",
+     "label": "cha",
+     "pred": "_other",
+     "frames": 20
+    },
+    {
+     "signer": "S2",
+     "label": "da",
+     "pred": "tha",
+     "frames": 21
+    },
+    {
+     "signer": "S2",
+     "label": "dha",
+     "pred": "_other",
+     "frames": 18
+    },
+    {
+     "signer": "S2",
+     "label": "sa",
+     "pred": "_other",
+     "frames": 18
+    },
+    {
+     "signer": "S2",
+     "label": "ga",
+     "pred": "nya",
+     "frames": 13
+    },
+    {
+     "signer": "S2",
+     "label": "gha",
+     "pred": "u",
+     "frames": 7
+    },
+    {
+     "signer": "S2",
+     "label": "ha",
+     "pred": "u",
+     "frames": 13
+    },
+    {
+     "signer": "S2",
+     "label": "ka",
+     "pred": "ssa",
+     "frames": 4
+    },
+    {
+     "signer": "S2",
+     "label": "ksha",
+     "pred": "ka",
+     "frames": 14
+    },
+    {
+     "signer": "S2",
+     "label": "la",
+     "pred": "_other",
+     "frames": 11
+    },
+    {
+     "signer": "S2",
+     "label": "ma",
+     "pred": "ba",
+     "frames": 8
+    },
+    {
+     "signer": "S2",
+     "label": "nna",
+     "pred": "na",
+     "frames": 15
+    },
+    {
+     "signer": "S2",
+     "label": "na",
+     "pred": "nna",
+     "frames": 18
+    },
+    {
+     "signer": "S2",
+     "label": "pha",
+     "pred": "_other",
+     "frames": 6
+    },
+    {
+     "signer": "S2",
+     "label": "tta",
+     "pred": "da",
+     "frames": 10
+    },
+    {
+     "signer": "S2",
+     "label": "nya",
+     "pred": "ksha",
+     "frames": 15
+    },
+    {
+     "signer": "S2",
+     "label": "ah",
+     "pred": "am",
+     "frames": 6
+    },
+    {
+     "signer": "S2",
+     "label": "ai",
+     "pred": "ga",
+     "frames": 4
+    },
+    {
+     "signer": "S2",
+     "label": "au",
+     "pred": "ta",
+     "frames": 4
+    },
+    {
+     "signer": "S2",
+     "label": "e",
+     "pred": "ga",
+     "frames": 10
+    },
+    {
+     "signer": "S2",
+     "label": "o",
+     "pred": "ta",
+     "frames": 4
+    },
+    {
+     "signer": "S2",
+     "label": "uu",
+     "pred": "_other",
+     "frames": 4
+    },
+    {
+     "signer": "S2",
+     "label": "ah",
+     "pred": "sa",
+     "frames": 5
+    },
+    {
+     "signer": "S2",
+     "label": "au",
+     "pred": "_other",
+     "frames": 4
+    },
+    {
+     "signer": "S2",
+     "label": "e",
+     "pred": "uu",
+     "frames": 4
+    },
+    {
+     "signer": "S2",
+     "label": "o",
+     "pred": "_other",
+     "frames": 4
+    },
+    {
+     "signer": "S2",
+     "label": "uu",
+     "pred": "_other",
+     "frames": 4
+    },
+    {
+     "signer": "S2",
+     "label": "aa",
+     "pred": "sa",
+     "frames": 4
+    },
+    {
+     "signer": "S2",
+     "label": "ah",
+     "pred": "am",
+     "frames": 6
+    },
+    {
+     "signer": "S2",
+     "label": "ai",
+     "pred": "_other",
+     "frames": 4
+    },
+    {
+     "signer": "S2",
+     "label": "am",
+     "pred": "sa",
+     "frames": 5
+    },
+    {
+     "signer": "S2",
+     "label": "e",
+     "pred": "ga",
+     "frames": 11
+    },
+    {
+     "signer": "S2",
+     "label": "o",
+     "pred": "_other",
+     "frames": 4
+    },
+    {
+     "signer": "S2",
+     "label": "u",
+     "pred": "_other",
+     "frames": 4
+    },
+    {
+     "signer": "S2",
+     "label": "uu",
+     "pred": "_other",
+     "frames": 4
+    },
+    {
+     "signer": "S2",
+     "label": "aa",
+     "pred": "sa",
+     "frames": 5
+    },
+    {
+     "signer": "S2",
+     "label": "ah",
+     "pred": "bha",
+     "frames": 4
+    },
+    {
+     "signer": "S2",
+     "label": "ai",
+     "pred": "u",
+     "frames": 4
+    },
+    {
+     "signer": "S2",
+     "label": "am",
+     "pred": "sa",
+     "frames": 5
+    },
+    {
+     "signer": "S2",
+     "label": "e",
+     "pred": "ga",
+     "frames": 10
+    },
+    {
+     "signer": "S2",
+     "label": "o",
+     "pred": "ta",
+     "frames": 8
+    },
+    {
+     "signer": "S2",
+     "label": "u",
+     "pred": "ai",
+     "frames": 4
+    },
+    {
+     "signer": "S2",
+     "label": "uu",
+     "pred": "_other",
+     "frames": 4
+    },
+    {
+     "signer": "S7",
+     "label": "bha",
+     "pred": "ra",
+     "frames": 52
+    },
+    {
+     "signer": "S7",
+     "label": "chha",
+     "pred": "_other",
+     "frames": 51
+    },
+    {
+     "signer": "S7",
+     "label": "da",
+     "pred": "ttha",
+     "frames": 55
+    },
+    {
+     "signer": "S7",
+     "label": "dda",
+     "pred": "_other",
+     "frames": 53
+    },
+    {
+     "signer": "S7",
+     "label": "pha",
+     "pred": "_other",
+     "frames": 11
+    },
+    {
+     "signer": "S7",
+     "label": "ga",
+     "pred": "nya",
+     "frames": 54
+    },
+    {
+     "signer": "S7",
+     "label": "ka",
+     "pred": "_other",
+     "frames": 7
+    },
+    {
+     "signer": "S7",
+     "label": "ksha",
+     "pred": "nya",
+     "frames": 53
+    },
+    {
+     "signer": "S7",
+     "label": "na",
+     "pred": "ta",
+     "frames": 62
+    },
+    {
+     "signer": "S7",
+     "label": "nna",
+     "pred": "na",
+     "frames": 45
+    },
+    {
+     "signer": "S7",
+     "label": "sa",
+     "pred": "dda",
+     "frames": 45
+    },
+    {
+     "signer": "S7",
+     "label": "ta",
+     "pred": "o",
+     "frames": 24
+    },
+    {
+     "signer": "S7",
+     "label": "tta",
+     "pred": "tha",
+     "frames": 30
+    },
+    {
+     "signer": "S7",
+     "label": "ttha",
+     "pred": "tha",
+     "frames": 52
+    },
+    {
+     "signer": "S7",
+     "label": "tha",
+     "pred": "pa",
+     "frames": 14
+    },
+    {
+     "signer": "S7",
+     "label": "ya",
+     "pred": "_other",
+     "frames": 46
+    },
+    {
+     "signer": "S8",
+     "label": "da",
+     "pred": "ra",
+     "frames": 62
+    },
+    {
+     "signer": "S8",
+     "label": "ddha",
+     "pred": "na",
+     "frames": 55
+    },
+    {
+     "signer": "S8",
+     "label": "dha",
+     "pred": "_other",
+     "frames": 58
+    },
+    {
+     "signer": "S8",
+     "label": "pha",
+     "pred": "_other",
+     "frames": 9
+    },
+    {
+     "signer": "S8",
+     "label": "ha",
+     "pred": "_other",
+     "frames": 4
+    },
+    {
+     "signer": "S8",
+     "label": "ka",
+     "pred": "_other",
+     "frames": 24
+    },
+    {
+     "signer": "S8",
+     "label": "kha",
+     "pred": "ga",
+     "frames": 58
+    },
+    {
+     "signer": "S8",
+     "label": "ksha",
+     "pred": "_other",
+     "frames": 55
+    },
+    {
+     "signer": "S8",
+     "label": "na",
+     "pred": "_other",
+     "frames": 53
+    },
+    {
+     "signer": "S8",
+     "label": "nga",
+     "pred": "_other",
+     "frames": 32
+    },
+    {
+     "signer": "S8",
+     "label": "nya",
+     "pred": "tha",
+     "frames": 31
+    },
+    {
+     "signer": "S8",
+     "label": "sha",
+     "pred": "ra",
+     "frames": 61
+    },
+    {
+     "signer": "S8",
+     "label": "ta",
+     "pred": "au",
+     "frames": 55
+    },
+    {
+     "signer": "S8",
+     "label": "tta",
+     "pred": "_other",
+     "frames": 14
+    },
+    {
+     "signer": "S8",
+     "label": "ttha",
+     "pred": "na",
+     "frames": 65
+    },
+    {
+     "signer": "S8",
+     "label": "tha",
+     "pred": "ttha",
+     "frames": 63
+    },
+    {
+     "signer": "S8",
+     "label": "tra",
+     "pred": "_other",
+     "frames": 54
+    },
+    {
+     "signer": "S8",
+     "label": "va",
+     "pred": "ya",
+     "frames": 22
+    },
+    {
+     "signer": "S8",
+     "label": "ya",
+     "pred": "_other",
+     "frames": 49
+    },
+    {
+     "signer": "S10",
+     "label": "da",
+     "pred": "tha",
+     "frames": 59
+    },
+    {
+     "signer": "S10",
+     "label": "ddha",
+     "pred": "_other",
+     "frames": 53
+    },
+    {
+     "signer": "S10",
+     "label": "pha",
+     "pred": "_other",
+     "frames": 5
+    },
+    {
+     "signer": "S10",
+     "label": "ha",
+     "pred": "_other",
+     "frames": 6
+    },
+    {
+     "signer": "S10",
+     "label": "ka",
+     "pred": "_other",
+     "frames": 56
+    },
+    {
+     "signer": "S10",
+     "label": "kha",
+     "pred": "da",
+     "frames": 56
+    },
+    {
+     "signer": "S10",
+     "label": "ksha",
+     "pred": "pa",
+     "frames": 56
+    },
+    {
+     "signer": "S10",
+     "label": "na",
+     "pred": "nna",
+     "frames": 59
+    },
+    {
+     "signer": "S10",
+     "label": "nna",
+     "pred": "_other",
+     "frames": 4
+    },
+    {
+     "signer": "S10",
+     "label": "nga",
+     "pred": "_other",
+     "frames": 55
+    },
+    {
+     "signer": "S10",
+     "label": "nya",
+     "pred": "ga",
+     "frames": 54
+    },
+    {
+     "signer": "S10",
+     "label": "ssa",
+     "pred": "ka",
+     "frames": 59
+    },
+    {
+     "signer": "S10",
+     "label": "tta",
+     "pred": "ttha",
+     "frames": 19
+    },
+    {
+     "signer": "S10",
+     "label": "tha",
+     "pred": "na",
+     "frames": 53
+    },
+    {
+     "signer": "S10",
+     "label": "va",
+     "pred": "ya",
+     "frames": 55
+    },
+    {
+     "signer": "S12",
+     "label": "cha",
+     "pred": "_other",
+     "frames": 11
+    },
+    {
+     "signer": "S12",
+     "label": "da",
+     "pred": "tra",
+     "frames": 51
+    },
+    {
+     "signer": "S12",
+     "label": "dha",
+     "pred": "_other",
+     "frames": 11
+    },
+    {
+     "signer": "S12",
+     "label": "gha",
+     "pred": "ha",
+     "frames": 4
+    },
+    {
+     "signer": "S12",
+     "label": "gya",
+     "pred": "nna",
+     "frames": 10
+    },
+    {
+     "signer": "S12",
+     "label": "ha",
+     "pred": "_other",
+     "frames": 11
+    },
+    {
+     "signer": "S12",
+     "label": "la",
+     "pred": "_other",
+     "frames": 35
+    },
+    {
+     "signer": "S12",
+     "label": "na",
+     "pred": "tha",
+     "frames": 52
+    },
+    {
+     "signer": "S12",
+     "label": "nya",
+     "pred": "ka",
+     "frames": 40
+    },
+    {
+     "signer": "S12",
+     "label": "ssa",
+     "pred": "_other",
+     "frames": 30
+    },
+    {
+     "signer": "S12",
+     "label": "tta",
+     "pred": "pa",
+     "frames": 53
+    },
+    {
+     "signer": "S12",
+     "label": "ttha",
+     "pred": "ta",
+     "frames": 32
+    },
+    {
+     "signer": "S12",
+     "label": "tha",
+     "pred": "_other",
+     "frames": 50
+    },
+    {
+     "signer": "S12",
+     "label": "va",
+     "pred": "ri",
+     "frames": 37
+    }
+   ]
+  },
+  "mlp": {
+   "clip_accuracy": 0.7570093457943925,
+   "clips": 535,
+   "frame_accuracy": 0.7398099067812101,
+   "frames": 10942,
+   "macro_f1": 0.7069376945882501,
+   "letters_only": {
+    "frame_accuracy_with_other": 0.768477123561305,
+    "frame_accuracy_letters_argmax": 0.7777037953010558,
+    "frames": 10513
+   },
+   "by_group": {
+    "consonant": {
+     "clip_accuracy": 0.7795823665893271,
+     "clips": 431,
+     "frame_accuracy": 0.7679455445544554,
+     "frames": 9696
+    },
+    "vowel": {
+     "clip_accuracy": 0.6634615384615384,
+     "clips": 104,
+     "frame_accuracy": 0.7747858017135862,
+     "frames": 817
+    }
+   },
+   "movement_letters": {
+    "letters": [
+     "aa",
+     "ah",
+     "ai",
+     "am",
+     "au",
+     "e",
+     "o",
+     "u",
+     "uu"
+    ],
+    "clip_accuracy": 0.5555555555555556,
+    "clips": 72,
+    "frame_accuracy": 0.587467362924282,
+    "frames": 383,
+    "per_letter_clip_accuracy": {
+     "aa": 0.875,
+     "ah": 0.875,
+     "ai": 0.875,
+     "am": 0.25,
+     "au": 0.375,
+     "e": 0.625,
+     "o": 0.375,
+     "u": 0.5,
+     "uu": 0.25
+    }
+   },
+   "by_signer": {
+    "S1": {
+     "clip_accuracy": 0.7091836734693877,
+     "frame_accuracy": 0.7059108527131783
+    },
+    "S2": {
+     "clip_accuracy": 0.8163265306122449,
+     "frame_accuracy": 0.8271028037383178
+    },
+    "S7": {
+     "clip_accuracy": 0.7222222222222222,
+     "frame_accuracy": 0.668041237113402
+    },
+    "S8": {
+     "clip_accuracy": 0.6944444444444444,
+     "frame_accuracy": 0.6812462552426602
+    },
+    "S10": {
+     "clip_accuracy": 0.7777777777777778,
+     "frame_accuracy": 0.7327981651376146
+    },
+    "S12": {
+     "clip_accuracy": 0.7714285714285715,
+     "frame_accuracy": 0.7815533980582524
+    }
+   },
+   "per_class": {
+    "a": {
+     "precision": 0.6161,
+     "recall": 0.8023,
+     "f1": 0.697,
+     "frames": 86,
+     "clip_accuracy": 0.75
+    },
+    "aa": {
+     "precision": 0.3095,
+     "recall": 0.907,
+     "f1": 0.4615,
+     "frames": 43,
+     "clip_accuracy": 0.875
+    },
+    "i": {
+     "precision": 0.7882,
+     "recall": 1.0,
+     "f1": 0.8816,
+     "frames": 134,
+     "clip_accuracy": 1.0
+    },
+    "ii": {
+     "precision": 0.92,
+     "recall": 1.0,
+     "f1": 0.9583,
+     "frames": 92,
+     "clip_accuracy": 1.0
+    },
+    "u": {
+     "precision": 0.5833,
+     "recall": 0.4375,
+     "f1": 0.5,
+     "frames": 32,
+     "clip_accuracy": 0.5
+    },
+    "uu": {
+     "precision": 0.9,
+     "recall": 0.2571,
+     "f1": 0.4,
+     "frames": 35,
+     "clip_accuracy": 0.25
+    },
+    "ri": {
+     "precision": 0.8496,
+     "recall": 0.9262,
+     "f1": 0.8863,
+     "frames": 122,
+     "clip_accuracy": 0.875
+    },
+    "e": {
+     "precision": 0.2247,
+     "recall": 0.7843,
+     "f1": 0.3493,
+     "frames": 51,
+     "clip_accuracy": 0.625
+    },
+    "ai": {
+     "precision": 0.8,
+     "recall": 0.875,
+     "f1": 0.8358,
+     "frames": 32,
+     "clip_accuracy": 0.875
+    },
+    "o": {
+     "precision": 0.5862,
+     "recall": 0.4722,
+     "f1": 0.5231,
+     "frames": 36,
+     "clip_accuracy": 0.375
+    },
+    "au": {
+     "precision": 1.0,
+     "recall": 0.4412,
+     "f1": 0.6122,
+     "frames": 34,
+     "clip_accuracy": 0.375
+    },
+    "am": {
+     "precision": 0.2,
+     "recall": 0.274,
+     "f1": 0.2312,
+     "frames": 73,
+     "clip_accuracy": 0.25
+    },
+    "ah": {
+     "precision": 0.6615,
+     "recall": 0.9149,
+     "f1": 0.7679,
+     "frames": 47,
+     "clip_accuracy": 0.875
+    },
+    "ka": {
+     "precision": 0.7955,
+     "recall": 0.7384,
+     "f1": 0.7659,
+     "frames": 237,
+     "clip_accuracy": 0.6667
+    },
+    "kha": {
+     "precision": 0.8416,
+     "recall": 0.7057,
+     "f1": 0.7677,
+     "frames": 384,
+     "clip_accuracy": 0.75
+    },
+    "ga": {
+     "precision": 0.5488,
+     "recall": 0.7087,
+     "f1": 0.6186,
+     "frames": 357,
+     "clip_accuracy": 0.5
+    },
+    "gha": {
+     "precision": 0.7485,
+     "recall": 0.8101,
+     "f1": 0.7781,
+     "frames": 158,
+     "clip_accuracy": 0.5833
+    },
+    "nga": {
+     "precision": 0.7922,
+     "recall": 1.0,
+     "f1": 0.8841,
+     "frames": 183,
+     "clip_accuracy": 1.0
+    },
+    "cha": {
+     "precision": 0.8882,
+     "recall": 0.9437,
+     "f1": 0.9152,
+     "frames": 160,
+     "clip_accuracy": 0.9167
+    },
+    "chha": {
+     "precision": 0.8235,
+     "recall": 1.0,
+     "f1": 0.9032,
+     "frames": 364,
+     "clip_accuracy": 1.0
+    },
+    "ja": {
+     "precision": 0.9554,
+     "recall": 1.0,
+     "f1": 0.9772,
+     "frames": 343,
+     "clip_accuracy": 1.0
+    },
+    "jha": {
+     "precision": 0.8967,
+     "recall": 0.8939,
+     "f1": 0.8953,
+     "frames": 330,
+     "clip_accuracy": 0.9167
+    },
+    "nya": {
+     "precision": 0.6773,
+     "recall": 0.6415,
+     "f1": 0.6589,
+     "frames": 265,
+     "clip_accuracy": 0.8333
+    },
+    "tta": {
+     "precision": 0.6795,
+     "recall": 0.7964,
+     "f1": 0.7333,
+     "frames": 221,
+     "clip_accuracy": 0.8333
+    },
+    "ttha": {
+     "precision": 0.6467,
+     "recall": 0.3099,
+     "f1": 0.419,
+     "frames": 313,
+     "clip_accuracy": 0.4167
+    },
+    "dda": {
+     "precision": 0.9802,
+     "recall": 1.0,
+     "f1": 0.99,
+     "frames": 347,
+     "clip_accuracy": 1.0
+    },
+    "ddha": {
+     "precision": 0.9558,
+     "recall": 0.7655,
+     "f1": 0.8501,
+     "frames": 226,
+     "clip_accuracy": 0.9091
+    },
+    "nna": {
+     "precision": 0.4735,
+     "recall": 0.5896,
+     "f1": 0.5252,
+     "frames": 212,
+     "clip_accuracy": 0.75
+    },
+    "ta": {
+     "precision": 0.9553,
+     "recall": 1.0,
+     "f1": 0.9772,
+     "frames": 278,
+     "clip_accuracy": 1.0
+    },
+    "tha": {
+     "precision": 0.6192,
+     "recall": 0.7793,
+     "f1": 0.6901,
+     "frames": 290,
+     "clip_accuracy": 0.6667
+    },
+    "da": {
+     "precision": 0.6066,
+     "recall": 0.5211,
+     "f1": 0.5606,
+     "frames": 355,
+     "clip_accuracy": 0.5
+    },
+    "dha": {
+     "precision": 0.75,
+     "recall": 0.3818,
+     "f1": 0.506,
+     "frames": 165,
+     "clip_accuracy": 0.5
+    },
+    "na": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "frames": 328,
+     "clip_accuracy": 0.0
+    },
+    "pa": {
+     "precision": 0.9561,
+     "recall": 0.9561,
+     "f1": 0.9561,
+     "frames": 296,
+     "clip_accuracy": 0.9167
+    },
+    "pha": {
+     "precision": 0.7091,
+     "recall": 1.0,
+     "f1": 0.8298,
+     "frames": 78,
+     "clip_accuracy": 1.0
+    },
+    "ba": {
+     "precision": 0.9198,
+     "recall": 0.9914,
+     "f1": 0.9542,
+     "frames": 347,
+     "clip_accuracy": 1.0
+    },
+    "bha": {
+     "precision": 0.7704,
+     "recall": 1.0,
+     "f1": 0.8703,
+     "frames": 349,
+     "clip_accuracy": 1.0
+    },
+    "ma": {
+     "precision": 0.9731,
+     "recall": 1.0,
+     "f1": 0.9863,
+     "frames": 289,
+     "clip_accuracy": 1.0
+    },
+    "ya": {
+     "precision": 0.5307,
+     "recall": 0.5787,
+     "f1": 0.5537,
+     "frames": 254,
+     "clip_accuracy": 0.4167
+    },
+    "ra": {
+     "precision": 0.9907,
+     "recall": 0.6906,
+     "f1": 0.8138,
+     "frames": 307,
+     "clip_accuracy": 0.5833
+    },
+    "la": {
+     "precision": 0.8012,
+     "recall": 1.0,
+     "f1": 0.8896,
+     "frames": 133,
+     "clip_accuracy": 1.0
+    },
+    "va": {
+     "precision": 0.6457,
+     "recall": 0.4978,
+     "f1": 0.5622,
+     "frames": 227,
+     "clip_accuracy": 0.75
+    },
+    "sha": {
+     "precision": 0.9865,
+     "recall": 1.0,
+     "f1": 0.9932,
+     "frames": 365,
+     "clip_accuracy": 1.0
+    },
+    "ssa": {
+     "precision": 0.7519,
+     "recall": 0.7692,
+     "f1": 0.7605,
+     "frames": 260,
+     "clip_accuracy": 0.9167
+    },
+    "sa": {
+     "precision": 0.8421,
+     "recall": 0.5415,
+     "f1": 0.6592,
+     "frames": 325,
+     "clip_accuracy": 0.5
+    },
+    "ha": {
+     "precision": 0.5068,
+     "recall": 0.7812,
+     "f1": 0.6148,
+     "frames": 96,
+     "clip_accuracy": 0.75
+    },
+    "ksha": {
+     "precision": 0.8367,
+     "recall": 0.7527,
+     "f1": 0.7925,
+     "frames": 279,
+     "clip_accuracy": 0.75
+    },
+    "tra": {
+     "precision": 0.6369,
+     "recall": 0.8197,
+     "f1": 0.7168,
+     "frames": 366,
+     "clip_accuracy": 0.9167
+    },
+    "gya": {
+     "precision": 0.8366,
+     "recall": 0.8086,
+     "f1": 0.8224,
+     "frames": 209,
+     "clip_accuracy": 0.8333
+    },
+    "_other": {
+     "precision": 0.0838,
+     "recall": 0.0373,
+     "f1": 0.0516,
+     "frames": 429,
+     "clip_accuracy": null
+    }
+   },
+   "confused_pairs": [
+    {
+     "true": "na",
+     "pred": "nna",
+     "frames": 125,
+     "share": 0.381
+    },
+    {
+     "true": "na",
+     "pred": "e",
+     "frames": 124,
+     "share": 0.378
+    },
+    {
+     "true": "da",
+     "pred": "tra",
+     "frames": 118,
+     "share": 0.332
+    },
+    {
+     "true": "ra",
+     "pred": "bha",
+     "frames": 89,
+     "share": 0.29
+    },
+    {
+     "true": "kha",
+     "pred": "ga",
+     "frames": 84,
+     "share": 0.219
+    },
+    {
+     "true": "va",
+     "pred": "ya",
+     "frames": 77,
+     "share": 0.339
+    },
+    {
+     "true": "ttha",
+     "pred": "tha",
+     "frames": 68,
+     "share": 0.217
+    },
+    {
+     "true": "dha",
+     "pred": "_other",
+     "frames": 65,
+     "share": 0.394
+    },
+    {
+     "true": "ttha",
+     "pred": "na",
+     "frames": 65,
+     "share": 0.208
+    },
+    {
+     "true": "ya",
+     "pred": "chha",
+     "frames": 61,
+     "share": 0.24
+    }
+   ],
+   "wrong_clips": [
+    {
+     "signer": "S1",
+     "label": "dha",
+     "pred": "ha",
+     "frames": 4
+    },
+    {
+     "signer": "S1",
+     "label": "sa",
+     "pred": "ba",
+     "frames": 12
+    },
+    {
+     "signer": "S1",
+     "label": "gha",
+     "pred": "ha",
+     "frames": 4
+    },
+    {
+     "signer": "S1",
+     "label": "kha",
+     "pred": "nya",
+     "frames": 14
+    },
+    {
+     "signer": "S1",
+     "label": "na",
+     "pred": "nna",
+     "frames": 4
+    },
+    {
+     "signer": "S1",
+     "label": "ttha",
+     "pred": "tta",
+     "frames": 15
+    },
+    {
+     "signer": "S1",
+     "label": "tha",
+     "pred": "ttha",
+     "frames": 12
+    },
+    {
+     "signer": "S1",
+     "label": "ya",
+     "pred": "chha",
+     "frames": 10
+    },
+    {
+     "signer": "S1",
+     "label": "dha",
+     "pred": "ha",
+     "frames": 4
+    },
+    {
+     "signer": "S1",
+     "label": "sa",
+     "pred": "ba",
+     "frames": 13
+    },
+    {
+     "signer": "S1",
+     "label": "gha",
+     "pred": "ha",
+     "frames": 5
+    },
+    {
+     "signer": "S1",
+     "label": "kha",
+     "pred": "nya",
+     "frames": 14
+    },
+    {
+     "signer": "S1",
+     "label": "na",
+     "pred": "nna",
+     "frames": 5
+    },
+    {
+     "signer": "S1",
+     "label": "ttha",
+     "pred": "tta",
+     "frames": 7
+    },
+    {
+     "signer": "S1",
+     "label": "tha",
+     "pred": "ttha",
+     "frames": 11
+    },
+    {
+     "signer": "S1",
+     "label": "ya",
+     "pred": "chha",
+     "frames": 10
+    },
+    {
+     "signer": "S1",
+     "label": "da",
+     "pred": "i",
+     "frames": 17
+    },
+    {
+     "signer": "S1",
+     "label": "dha",
+     "pred": "ha",
+     "frames": 6
+    },
+    {
+     "signer": "S1",
+     "label": "sa",
+     "pred": "jha",
+     "frames": 11
+    },
+    {
+     "signer": "S1",
+     "label": "ga",
+     "pred": "da",
+     "frames": 11
+    },
+    {
+     "signer": "S1",
+     "label": "ka",
+     "pred": "sa",
+     "frames": 17
+    },
+    {
+     "signer": "S1",
+     "label": "ksha",
+     "pred": "ja",
+     "frames": 4
+    },
+    {
+     "signer": "S1",
+     "label": "na",
+     "pred": "nna",
+     "frames": 18
+    },
+    {
+     "signer": "S1",
+     "label": "ra",
+     "pred": "bha",
+     "frames": 18
+    },
+    {
+     "signer": "S1",
+     "label": "tha",
+     "pred": "da",
+     "frames": 17
+    },
+    {
+     "signer": "S1",
+     "label": "ya",
+     "pred": "chha",
+     "frames": 8
+    },
+    {
+     "signer": "S1",
+     "label": "da",
+     "pred": "ha",
+     "frames": 6
+    },
+    {
+     "signer": "S1",
+     "label": "dha",
+     "pred": "i",
+     "frames": 17
+    },
+    {
+     "signer": "S1",
+     "label": "sa",
+     "pred": "jha",
+     "frames": 10
+    },
+    {
+     "signer": "S1",
+     "label": "ga",
+     "pred": "da",
+     "frames": 10
+    },
+    {
+     "signer": "S1",
+     "label": "ka",
+     "pred": "sa",
+     "frames": 24
+    },
+    {
+     "signer": "S1",
+     "label": "ksha",
+     "pred": "ja",
+     "frames": 6
+    },
+    {
+     "signer": "S1",
+     "label": "na",
+     "pred": "nna",
+     "frames": 13
+    },
+    {
+     "signer": "S1",
+     "label": "ra",
+     "pred": "bha",
+     "frames": 17
+    },
+    {
+     "signer": "S1",
+     "label": "ttha",
+     "pred": "tta",
+     "frames": 10
+    },
+    {
+     "signer": "S1",
+     "label": "tha",
+     "pred": "da",
+     "frames": 17
+    },
+    {
+     "signer": "S1",
+     "label": "ya",
+     "pred": "chha",
+     "frames": 7
+    },
+    {
+     "signer": "S1",
+     "label": "am",
+     "pred": "aa",
+     "frames": 5
+    },
+    {
+     "signer": "S1",
+     "label": "u",
+     "pred": "gha",
+     "frames": 4
+    },
+    {
+     "signer": "S1",
+     "label": "uu",
+     "pred": "e",
+     "frames": 4
+    },
+    {
+     "signer": "S1",
+     "label": "am",
+     "pred": "ah",
+     "frames": 15
+    },
+    {
+     "signer": "S1",
+     "label": "au",
+     "pred": "va",
+     "frames": 4
+    },
+    {
+     "signer": "S1",
+     "label": "e",
+     "pred": "ai",
+     "frames": 4
+    },
+    {
+     "signer": "S1",
+     "label": "o",
+     "pred": "va",
+     "frames": 4
+    },
+    {
+     "signer": "S1",
+     "label": "ri",
+     "pred": "chha",
+     "frames": 14
+    },
+    {
+     "signer": "S1",
+     "label": "u",
+     "pred": "gha",
+     "frames": 4
+    },
+    {
+     "signer": "S1",
+     "label": "uu",
+     "pred": "la",
+     "frames": 4
+    },
+    {
+     "signer": "S1",
+     "label": "a",
+     "pred": "gya",
+     "frames": 8
+    },
+    {
+     "signer": "S1",
+     "label": "aa",
+     "pred": "i",
+     "frames": 4
+    },
+    {
+     "signer": "S1",
+     "label": "am",
+     "pred": "aa",
+     "frames": 17
+    },
+    {
+     "signer": "S1",
+     "label": "au",
+     "pred": "e",
+     "frames": 4
+    },
+    {
+     "signer": "S1",
+     "label": "e",
+     "pred": "na",
+     "frames": 4
+    },
+    {
+     "signer": "S1",
+     "label": "a",
+     "pred": "gya",
+     "frames": 6
+    },
+    {
+     "signer": "S1",
+     "label": "am",
+     "pred": "aa",
+     "frames": 8
+    },
+    {
+     "signer": "S1",
+     "label": "au",
+     "pred": "e",
+     "frames": 4
+    },
+    {
+     "signer": "S1",
+     "label": "e",
+     "pred": "na",
+     "frames": 4
+    },
+    {
+     "signer": "S1",
+     "label": "o",
+     "pred": "va",
+     "frames": 4
+    },
+    {
+     "signer": "S2",
+     "label": "gya",
+     "pred": "a",
+     "frames": 15
+    },
+    {
+     "signer": "S2",
+     "label": "na",
+     "pred": "e",
+     "frames": 9
+    },
+    {
+     "signer": "S2",
+     "label": "pa",
+     "pred": "ksha",
+     "frames": 21
+    },
+    {
+     "signer": "S2",
+     "label": "ra",
+     "pred": "bha",
+     "frames": 17
+    },
+    {
+     "signer": "S2",
+     "label": "gya",
+     "pred": "a",
+     "frames": 25
+    },
+    {
+     "signer": "S2",
+     "label": "na",
+     "pred": "e",
+     "frames": 17
+    },
+    {
+     "signer": "S2",
+     "label": "ra",
+     "pred": "bha",
+     "frames": 11
+    },
+    {
+     "signer": "S2",
+     "label": "da",
+     "pred": "tra",
+     "frames": 21
+    },
+    {
+     "signer": "S2",
+     "label": "ga",
+     "pred": "nya",
+     "frames": 4
+    },
+    {
+     "signer": "S2",
+     "label": "gha",
+     "pred": "ha",
+     "frames": 11
+    },
+    {
+     "signer": "S2",
+     "label": "ka",
+     "pred": "e",
+     "frames": 4
+    },
+    {
+     "signer": "S2",
+     "label": "nna",
+     "pred": "na",
+     "frames": 15
+    },
+    {
+     "signer": "S2",
+     "label": "na",
+     "pred": "e",
+     "frames": 18
+    },
+    {
+     "signer": "S2",
+     "label": "ya",
+     "pred": "chha",
+     "frames": 13
+    },
+    {
+     "signer": "S2",
+     "label": "da",
+     "pred": "tra",
+     "frames": 21
+    },
+    {
+     "signer": "S2",
+     "label": "ga",
+     "pred": "kha",
+     "frames": 13
+    },
+    {
+     "signer": "S2",
+     "label": "gha",
+     "pred": "ha",
+     "frames": 7
+    },
+    {
+     "signer": "S2",
+     "label": "nna",
+     "pred": "na",
+     "frames": 15
+    },
+    {
+     "signer": "S2",
+     "label": "na",
+     "pred": "e",
+     "frames": 18
+    },
+    {
+     "signer": "S2",
+     "label": "tta",
+     "pred": "ri",
+     "frames": 10
+    },
+    {
+     "signer": "S2",
+     "label": "ya",
+     "pred": "chha",
+     "frames": 13
+    },
+    {
+     "signer": "S2",
+     "label": "ai",
+     "pred": "da",
+     "frames": 4
+    },
+    {
+     "signer": "S2",
+     "label": "au",
+     "pred": "o",
+     "frames": 4
+    },
+    {
+     "signer": "S2",
+     "label": "o",
+     "pred": "ta",
+     "frames": 4
+    },
+    {
+     "signer": "S2",
+     "label": "uu",
+     "pred": "ttha",
+     "frames": 4
+    },
+    {
+     "signer": "S2",
+     "label": "au",
+     "pred": "_other",
+     "frames": 4
+    },
+    {
+     "signer": "S2",
+     "label": "o",
+     "pred": "_other",
+     "frames": 4
+    },
+    {
+     "signer": "S2",
+     "label": "uu",
+     "pred": "ttha",
+     "frames": 4
+    },
+    {
+     "signer": "S2",
+     "label": "am",
+     "pred": "aa",
+     "frames": 5
+    },
+    {
+     "signer": "S2",
+     "label": "o",
+     "pred": "_other",
+     "frames": 4
+    },
+    {
+     "signer": "S2",
+     "label": "u",
+     "pred": "ttha",
+     "frames": 4
+    },
+    {
+     "signer": "S2",
+     "label": "uu",
+     "pred": "dha",
+     "frames": 4
+    },
+    {
+     "signer": "S2",
+     "label": "ah",
+     "pred": "bha",
+     "frames": 4
+    },
+    {
+     "signer": "S2",
+     "label": "am",
+     "pred": "aa",
+     "frames": 5
+    },
+    {
+     "signer": "S2",
+     "label": "u",
+     "pred": "ai",
+     "frames": 4
+    },
+    {
+     "signer": "S2",
+     "label": "uu",
+     "pred": "dha",
+     "frames": 4
+    },
+    {
+     "signer": "S7",
+     "label": "da",
+     "pred": "tra",
+     "frames": 55
+    },
+    {
+     "signer": "S7",
+     "label": "dha",
+     "pred": "ha",
+     "frames": 5
+    },
+    {
+     "signer": "S7",
+     "label": "ga",
+     "pred": "ka",
+     "frames": 54
+    },
+    {
+     "signer": "S7",
+     "label": "ka",
+     "pred": "ksha",
+     "frames": 7
+    },
+    {
+     "signer": "S7",
+     "label": "na",
+     "pred": "e",
+     "frames": 62
+    },
+    {
+     "signer": "S7",
+     "label": "nna",
+     "pred": "ssa",
+     "frames": 45
+    },
+    {
+     "signer": "S7",
+     "label": "ra",
+     "pred": "bha",
+     "frames": 26
+    },
+    {
+     "signer": "S7",
+     "label": "sa",
+     "pred": "am",
+     "frames": 45
+    },
+    {
+     "signer": "S7",
+     "label": "ttha",
+     "pred": "tra",
+     "frames": 52
+    },
+    {
+     "signer": "S7",
+     "label": "ya",
+     "pred": "va",
+     "frames": 46
+    },
+    {
+     "signer": "S8",
+     "label": "ddha",
+     "pred": "nga",
+     "frames": 55
+    },
+    {
+     "signer": "S8",
+     "label": "dha",
+     "pred": "_other",
+     "frames": 58
+    },
+    {
+     "signer": "S8",
+     "label": "ha",
+     "pred": "la",
+     "frames": 4
+    },
+    {
+     "signer": "S8",
+     "label": "jha",
+     "pred": "am",
+     "frames": 62
+    },
+    {
+     "signer": "S8",
+     "label": "ksha",
+     "pred": "_other",
+     "frames": 55
+    },
+    {
+     "signer": "S8",
+     "label": "na",
+     "pred": "nna",
+     "frames": 53
+    },
+    {
+     "signer": "S8",
+     "label": "nya",
+     "pred": "tha",
+     "frames": 31
+    },
+    {
+     "signer": "S8",
+     "label": "tta",
+     "pred": "tha",
+     "frames": 14
+    },
+    {
+     "signer": "S8",
+     "label": "ttha",
+     "pred": "na",
+     "frames": 65
+    },
+    {
+     "signer": "S8",
+     "label": "tra",
+     "pred": "da",
+     "frames": 54
+    },
+    {
+     "signer": "S8",
+     "label": "va",
+     "pred": "ya",
+     "frames": 22
+    },
+    {
+     "signer": "S10",
+     "label": "ha",
+     "pred": "_other",
+     "frames": 6
+    },
+    {
+     "signer": "S10",
+     "label": "kha",
+     "pred": "ga",
+     "frames": 56
+    },
+    {
+     "signer": "S10",
+     "label": "na",
+     "pred": "nna",
+     "frames": 59
+    },
+    {
+     "signer": "S10",
+     "label": "nya",
+     "pred": "ga",
+     "frames": 54
+    },
+    {
+     "signer": "S10",
+     "label": "sa",
+     "pred": "aa",
+     "frames": 58
+    },
+    {
+     "signer": "S10",
+     "label": "ssa",
+     "pred": "na",
+     "frames": 59
+    },
+    {
+     "signer": "S10",
+     "label": "ttha",
+     "pred": "tha",
+     "frames": 48
+    },
+    {
+     "signer": "S10",
+     "label": "va",
+     "pred": "ya",
+     "frames": 55
+    },
+    {
+     "signer": "S12",
+     "label": "cha",
+     "pred": "_other",
+     "frames": 11
+    },
+    {
+     "signer": "S12",
+     "label": "da",
+     "pred": "nya",
+     "frames": 51
+    },
+    {
+     "signer": "S12",
+     "label": "ga",
+     "pred": "kha",
+     "frames": 56
+    },
+    {
+     "signer": "S12",
+     "label": "gha",
+     "pred": "u",
+     "frames": 4
+    },
+    {
+     "signer": "S12",
+     "label": "ha",
+     "pred": "gha",
+     "frames": 11
+    },
+    {
+     "signer": "S12",
+     "label": "na",
+     "pred": "ga",
+     "frames": 52
+    },
+    {
+     "signer": "S12",
+     "label": "ttha",
+     "pred": "tha",
+     "frames": 32
+    },
+    {
+     "signer": "S12",
+     "label": "va",
+     "pred": "tta",
+     "frames": 37
+    }
+   ]
+  }
+ },
+ "test": {
+  "rf": {
+   "clip_accuracy": 0.49411764705882355,
+   "clips": 85,
+   "frame_accuracy": 0.5,
+   "frames": 2454,
+   "macro_f1": 0.4410549347327216,
+   "letters_only": {
+    "frame_accuracy_with_other": 0.5,
+    "frame_accuracy_letters_argmax": 0.6149279050042409,
+    "frames": 2358
+   },
+   "by_group": {
+    "consonant": {
+     "clip_accuracy": 0.4722222222222222,
+     "clips": 72,
+     "frame_accuracy": 0.49573033707865166,
+     "frames": 2225
+    },
+    "vowel": {
+     "clip_accuracy": 0.6153846153846154,
+     "clips": 13,
+     "frame_accuracy": 0.5714285714285714,
+     "frames": 133
+    }
+   },
+   "movement_letters": {
+    "letters": [
+     "aa",
+     "ah",
+     "ai",
+     "am",
+     "au",
+     "e",
+     "o",
+     "u",
+     "uu"
+    ],
+    "clip_accuracy": 0.4444444444444444,
+    "clips": 9,
+    "frame_accuracy": 0.35135135135135137,
+    "frames": 74,
+    "per_letter_clip_accuracy": {
+     "aa": 1.0,
+     "ah": 0.0,
+     "ai": 1.0,
+     "am": 0.0,
+     "au": 0.0,
+     "e": 0.0,
+     "o": 1.0,
+     "u": 1.0,
+     "uu": 0.0
+    }
+   },
+   "by_signer": {
+    "S3": {
+     "clip_accuracy": 0.4897959183673469,
+     "frame_accuracy": 0.47619047619047616
+    },
+    "S11": {
+     "clip_accuracy": 0.5,
+     "frame_accuracy": 0.5049164208456244
+    }
+   },
+   "per_class": {
+    "a": {
+     "precision": 1.0,
+     "recall": 0.6364,
+     "f1": 0.7778,
+     "frames": 11,
+     "clip_accuracy": 1.0
+    },
+    "aa": {
+     "precision": 0.4783,
+     "recall": 0.6111,
+     "f1": 0.5366,
+     "frames": 18,
+     "clip_accuracy": 1.0
+    },
+    "i": {
+     "precision": 1.0,
+     "recall": 0.7222,
+     "f1": 0.8387,
+     "frames": 18,
+     "clip_accuracy": 1.0
+    },
+    "ii": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "frames": 15,
+     "clip_accuracy": 1.0
+    },
+    "u": {
+     "precision": 0.3333,
+     "recall": 1.0,
+     "f1": 0.5,
+     "frames": 5,
+     "clip_accuracy": 1.0
+    },
+    "uu": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "frames": 5,
+     "clip_accuracy": 0.0
+    },
+    "ri": {
+     "precision": 0.4286,
+     "recall": 1.0,
+     "f1": 0.6,
+     "frames": 15,
+     "clip_accuracy": 1.0
+    },
+    "e": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "frames": 8,
+     "clip_accuracy": 0.0
+    },
+    "ai": {
+     "precision": 0.75,
+     "recall": 0.5,
+     "f1": 0.6,
+     "frames": 6,
+     "clip_accuracy": 1.0
+    },
+    "o": {
+     "precision": 0.4667,
+     "recall": 1.0,
+     "f1": 0.6364,
+     "frames": 7,
+     "clip_accuracy": 1.0
+    },
+    "au": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "frames": 8,
+     "clip_accuracy": 0.0
+    },
+    "am": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "frames": 5,
+     "clip_accuracy": 0.0
+    },
+    "ah": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "frames": 12,
+     "clip_accuracy": 0.0
+    },
+    "ka": {
+     "precision": 0.125,
+     "recall": 0.0154,
+     "f1": 0.0274,
+     "frames": 65,
+     "clip_accuracy": 0.0
+    },
+    "kha": {
+     "precision": 0.9032,
+     "recall": 0.918,
+     "f1": 0.9106,
+     "frames": 61,
+     "clip_accuracy": 0.5
+    },
+    "ga": {
+     "precision": 0.8974,
+     "recall": 0.9459,
+     "f1": 0.9211,
+     "frames": 74,
+     "clip_accuracy": 0.5
+    },
+    "gha": {
+     "precision": 0.6517,
+     "recall": 1.0,
+     "f1": 0.7891,
+     "frames": 58,
+     "clip_accuracy": 1.0
+    },
+    "nga": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "frames": 53,
+     "clip_accuracy": 0.0
+    },
+    "cha": {
+     "precision": 0.9385,
+     "recall": 0.9531,
+     "f1": 0.9457,
+     "frames": 64,
+     "clip_accuracy": 1.0
+    },
+    "chha": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "frames": 73,
+     "clip_accuracy": 0.0
+    },
+    "ja": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "frames": 71,
+     "clip_accuracy": 0.0
+    },
+    "jha": {
+     "precision": 1.0,
+     "recall": 0.6974,
+     "f1": 0.8217,
+     "frames": 76,
+     "clip_accuracy": 0.5
+    },
+    "nya": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "frames": 70,
+     "clip_accuracy": 0.0
+    },
+    "tta": {
+     "precision": 0.5495,
+     "recall": 0.9385,
+     "f1": 0.6932,
+     "frames": 65,
+     "clip_accuracy": 0.5
+    },
+    "ttha": {
+     "precision": 0.3333,
+     "recall": 0.0143,
+     "f1": 0.0274,
+     "frames": 70,
+     "clip_accuracy": 0.0
+    },
+    "dda": {
+     "precision": 0.806,
+     "recall": 1.0,
+     "f1": 0.8926,
+     "frames": 54,
+     "clip_accuracy": 1.0
+    },
+    "ddha": {
+     "precision": 0.86,
+     "recall": 1.0,
+     "f1": 0.9247,
+     "frames": 43,
+     "clip_accuracy": 1.0
+    },
+    "nna": {
+     "precision": 1.0,
+     "recall": 0.0769,
+     "f1": 0.1429,
+     "frames": 13,
+     "clip_accuracy": 0.0
+    },
+    "ta": {
+     "precision": 1.0,
+     "recall": 0.8,
+     "f1": 0.8889,
+     "frames": 70,
+     "clip_accuracy": 1.0
+    },
+    "tha": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "frames": 59,
+     "clip_accuracy": 0.0
+    },
+    "da": {
+     "precision": 1.0,
+     "recall": 0.0423,
+     "f1": 0.0811,
+     "frames": 71,
+     "clip_accuracy": 0.5
+    },
+    "dha": {
+     "precision": 0.3,
+     "recall": 0.0698,
+     "f1": 0.1132,
+     "frames": 43,
+     "clip_accuracy": 0.5
+    },
+    "na": {
+     "precision": 0.875,
+     "recall": 0.1728,
+     "f1": 0.2887,
+     "frames": 81,
+     "clip_accuracy": 0.5
+    },
+    "pa": {
+     "precision": 0.9508,
+     "recall": 0.8056,
+     "f1": 0.8722,
+     "frames": 72,
+     "clip_accuracy": 1.0
+    },
+    "pha": {
+     "precision": 0.9429,
+     "recall": 0.9429,
+     "f1": 0.9429,
+     "frames": 35,
+     "clip_accuracy": 1.0
+    },
+    "ba": {
+     "precision": 0.6667,
+     "recall": 0.0253,
+     "f1": 0.0488,
+     "frames": 79,
+     "clip_accuracy": 0.0
+    },
+    "bha": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "frames": 66,
+     "clip_accuracy": 0.0
+    },
+    "ma": {
+     "precision": 1.0,
+     "recall": 0.9091,
+     "f1": 0.9524,
+     "frames": 77,
+     "clip_accuracy": 0.5
+    },
+    "ya": {
+     "precision": 0.2626,
+     "recall": 0.9481,
+     "f1": 0.4113,
+     "frames": 77,
+     "clip_accuracy": 0.5
+    },
+    "ra": {
+     "precision": 0.557,
+     "recall": 0.9881,
+     "f1": 0.7124,
+     "frames": 84,
+     "clip_accuracy": 1.0
+    },
+    "la": {
+     "precision": 0.8667,
+     "recall": 0.4062,
+     "f1": 0.5532,
+     "frames": 32,
+     "clip_accuracy": 0.5
+    },
+    "va": {
+     "precision": 1.0,
+     "recall": 0.5429,
+     "f1": 0.7037,
+     "frames": 35,
+     "clip_accuracy": 1.0
+    },
+    "sha": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "frames": 77,
+     "clip_accuracy": 1.0
+    },
+    "ssa": {
+     "precision": 0.3383,
+     "recall": 0.9067,
+     "f1": 0.4928,
+     "frames": 75,
+     "clip_accuracy": 0.5
+    },
+    "sa": {
+     "precision": 0.0494,
+     "recall": 0.0526,
+     "f1": 0.051,
+     "frames": 76,
+     "clip_accuracy": 0.5
+    },
+    "ha": {
+     "precision": 1.0,
+     "recall": 0.0938,
+     "f1": 0.1714,
+     "frames": 32,
+     "clip_accuracy": 0.0
+    },
+    "ksha": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "frames": 37,
+     "clip_accuracy": 0.0
+    },
+    "tra": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "frames": 72,
+     "clip_accuracy": 0.0
+    },
+    "gya": {
+     "precision": 0.9848,
+     "recall": 1.0,
+     "f1": 0.9924,
+     "frames": 65,
+     "clip_accuracy": 1.0
+    },
+    "_other": {
+     "precision": 0.1179,
+     "recall": 0.5,
+     "f1": 0.1909,
+     "frames": 96,
+     "clip_accuracy": null
+    }
+   },
+   "confused_pairs": [
+    {
+     "true": "chha",
+     "pred": "ya",
+     "frames": 73,
+     "share": 1.0
+    },
+    {
+     "true": "nya",
+     "pred": "_other",
+     "frames": 70,
+     "share": 1.0
+    },
+    {
+     "true": "tra",
+     "pred": "ssa",
+     "frames": 68,
+     "share": 0.944
+    },
+    {
+     "true": "ja",
+     "pred": "sa",
+     "frames": 67,
+     "share": 0.944
+    },
+    {
+     "true": "da",
+     "pred": "tha",
+     "frames": 67,
+     "share": 0.944
+    },
+    {
+     "true": "na",
+     "pred": "_other",
+     "frames": 67,
+     "share": 0.827
+    },
+    {
+     "true": "ttha",
+     "pred": "tha",
+     "frames": 66,
+     "share": 0.943
+    },
+    {
+     "true": "ba",
+     "pred": "ya",
+     "frames": 65,
+     "share": 0.823
+    },
+    {
+     "true": "ka",
+     "pred": "ssa",
+     "frames": 64,
+     "share": 0.985
+    },
+    {
+     "true": "sa",
+     "pred": "ya",
+     "frames": 64,
+     "share": 0.842
+    }
+   ],
+   "wrong_clips": [
+    {
+     "signer": "S3",
+     "label": "ba",
+     "pred": "chha",
+     "frames": 12
+    },
+    {
+     "signer": "S3",
+     "label": "bha",
+     "pred": "tha",
+     "frames": 10
+    },
+    {
+     "signer": "S3",
+     "label": "chha",
+     "pred": "ya",
+     "frames": 6
+    },
+    {
+     "signer": "S3",
+     "label": "ga",
+     "pred": "_other",
+     "frames": 4
+    },
+    {
+     "signer": "S3",
+     "label": "ha",
+     "pred": "dha",
+     "frames": 9
+    },
+    {
+     "signer": "S3",
+     "label": "ja",
+     "pred": "ksha",
+     "frames": 4
+    },
+    {
+     "signer": "S3",
+     "label": "jha",
+     "pred": "_other",
+     "frames": 10
+    },
+    {
+     "signer": "S3",
+     "label": "ka",
+     "pred": "ssa",
+     "frames": 4
+    },
+    {
+     "signer": "S3",
+     "label": "kha",
+     "pred": "ka",
+     "frames": 5
+    },
+    {
+     "signer": "S3",
+     "label": "ksha",
+     "pred": "_other",
+     "frames": 4
+    },
+    {
+     "signer": "S3",
+     "label": "ma",
+     "pred": "o",
+     "frames": 7
+    },
+    {
+     "signer": "S3",
+     "label": "ssa",
+     "pred": "_other",
+     "frames": 7
+    },
+    {
+     "signer": "S3",
+     "label": "nna",
+     "pred": "_other",
+     "frames": 4
+    },
+    {
+     "signer": "S3",
+     "label": "nga",
+     "pred": "_other",
+     "frames": 6
+    },
+    {
+     "signer": "S3",
+     "label": "tta",
+     "pred": "ri",
+     "frames": 4
+    },
+    {
+     "signer": "S3",
+     "label": "ttha",
+     "pred": "_other",
+     "frames": 4
+    },
+    {
+     "signer": "S3",
+     "label": "tha",
+     "pred": "_other",
+     "frames": 9
+    },
+    {
+     "signer": "S3",
+     "label": "tra",
+     "pred": "_other",
+     "frames": 4
+    },
+    {
+     "signer": "S3",
+     "label": "ya",
+     "pred": "o",
+     "frames": 4
+    },
+    {
+     "signer": "S3",
+     "label": "nya",
+     "pred": "_other",
+     "frames": 4
+    },
+    {
+     "signer": "S3",
+     "label": "au",
+     "pred": "aa",
+     "frames": 8
+    },
+    {
+     "signer": "S3",
+     "label": "am",
+     "pred": "ra",
+     "frames": 5
+    },
+    {
+     "signer": "S3",
+     "label": "ah",
+     "pred": "bha",
+     "frames": 12
+    },
+    {
+     "signer": "S3",
+     "label": "uu",
+     "pred": "u",
+     "frames": 5
+    },
+    {
+     "signer": "S3",
+     "label": "e",
+     "pred": "ga",
+     "frames": 8
+    },
+    {
+     "signer": "S11",
+     "label": "ba",
+     "pred": "ya",
+     "frames": 67
+    },
+    {
+     "signer": "S11",
+     "label": "bha",
+     "pred": "ra",
+     "frames": 56
+    },
+    {
+     "signer": "S11",
+     "label": "chha",
+     "pred": "ya",
+     "frames": 67
+    },
+    {
+     "signer": "S11",
+     "label": "da",
+     "pred": "tha",
+     "frames": 67
+    },
+    {
+     "signer": "S11",
+     "label": "dha",
+     "pred": "_other",
+     "frames": 38
+    },
+    {
+     "signer": "S11",
+     "label": "ha",
+     "pred": "gha",
+     "frames": 23
+    },
+    {
+     "signer": "S11",
+     "label": "ja",
+     "pred": "sa",
+     "frames": 67
+    },
+    {
+     "signer": "S11",
+     "label": "ka",
+     "pred": "ssa",
+     "frames": 61
+    },
+    {
+     "signer": "S11",
+     "label": "ksha",
+     "pred": "_other",
+     "frames": 33
+    },
+    {
+     "signer": "S11",
+     "label": "la",
+     "pred": "_other",
+     "frames": 19
+    },
+    {
+     "signer": "S11",
+     "label": "na",
+     "pred": "_other",
+     "frames": 67
+    },
+    {
+     "signer": "S11",
+     "label": "nna",
+     "pred": "_other",
+     "frames": 9
+    },
+    {
+     "signer": "S11",
+     "label": "nga",
+     "pred": "_other",
+     "frames": 47
+    },
+    {
+     "signer": "S11",
+     "label": "nya",
+     "pred": "_other",
+     "frames": 66
+    },
+    {
+     "signer": "S11",
+     "label": "sa",
+     "pred": "ya",
+     "frames": 68
+    },
+    {
+     "signer": "S11",
+     "label": "ttha",
+     "pred": "tha",
+     "frames": 66
+    },
+    {
+     "signer": "S11",
+     "label": "tha",
+     "pred": "tta",
+     "frames": 50
+    },
+    {
+     "signer": "S11",
+     "label": "tra",
+     "pred": "ssa",
+     "frames": 68
+    }
+   ]
+  },
+  "mlp": {
+   "clip_accuracy": 0.7411764705882353,
+   "clips": 85,
+   "frame_accuracy": 0.843520782396088,
+   "frames": 2454,
+   "macro_f1": 0.7740663062095847,
+   "letters_only": {
+    "frame_accuracy_with_other": 0.8774385072094996,
+    "frame_accuracy_letters_argmax": 0.8960983884648007,
+    "frames": 2358
+   },
+   "by_group": {
+    "consonant": {
+     "clip_accuracy": 0.7638888888888888,
+     "clips": 72,
+     "frame_accuracy": 0.8921348314606742,
+     "frames": 2225
+    },
+    "vowel": {
+     "clip_accuracy": 0.6153846153846154,
+     "clips": 13,
+     "frame_accuracy": 0.631578947368421,
+     "frames": 133
+    }
+   },
+   "movement_letters": {
+    "letters": [
+     "aa",
+     "ah",
+     "ai",
+     "am",
+     "au",
+     "e",
+     "o",
+     "u",
+     "uu"
+    ],
+    "clip_accuracy": 0.4444444444444444,
+    "clips": 9,
+    "frame_accuracy": 0.36486486486486486,
+    "frames": 74,
+    "per_letter_clip_accuracy": {
+     "aa": 0.0,
+     "ah": 0.0,
+     "ai": 1.0,
+     "am": 0.0,
+     "au": 0.0,
+     "e": 0.0,
+     "o": 1.0,
+     "u": 1.0,
+     "uu": 1.0
+    }
+   },
+   "by_signer": {
+    "S3": {
+     "clip_accuracy": 0.6122448979591837,
+     "frame_accuracy": 0.5452380952380952
+    },
+    "S11": {
+     "clip_accuracy": 0.9166666666666666,
+     "frame_accuracy": 0.9051130776794494
+    }
+   },
+   "per_class": {
+    "a": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "frames": 11,
+     "clip_accuracy": 1.0
+    },
+    "aa": {
+     "precision": 0.4286,
+     "recall": 0.3333,
+     "f1": 0.375,
+     "frames": 18,
+     "clip_accuracy": 0.0
+    },
+    "i": {
+     "precision": 1.0,
+     "recall": 0.8889,
+     "f1": 0.9412,
+     "frames": 18,
+     "clip_accuracy": 1.0
+    },
+    "ii": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "frames": 15,
+     "clip_accuracy": 1.0
+    },
+    "u": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "frames": 5,
+     "clip_accuracy": 1.0
+    },
+    "uu": {
+     "precision": 0.8333,
+     "recall": 1.0,
+     "f1": 0.9091,
+     "frames": 5,
+     "clip_accuracy": 1.0
+    },
+    "ri": {
+     "precision": 0.7143,
+     "recall": 1.0,
+     "f1": 0.8333,
+     "frames": 15,
+     "clip_accuracy": 1.0
+    },
+    "e": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "frames": 8,
+     "clip_accuracy": 0.0
+    },
+    "ai": {
+     "precision": 0.8,
+     "recall": 0.6667,
+     "f1": 0.7273,
+     "frames": 6,
+     "clip_accuracy": 1.0
+    },
+    "o": {
+     "precision": 0.875,
+     "recall": 1.0,
+     "f1": 0.9333,
+     "frames": 7,
+     "clip_accuracy": 1.0
+    },
+    "au": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "frames": 8,
+     "clip_accuracy": 0.0
+    },
+    "am": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "frames": 5,
+     "clip_accuracy": 0.0
+    },
+    "ah": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "frames": 12,
+     "clip_accuracy": 0.0
+    },
+    "ka": {
+     "precision": 0.9265,
+     "recall": 0.9692,
+     "f1": 0.9474,
+     "frames": 65,
+     "clip_accuracy": 1.0
+    },
+    "kha": {
+     "precision": 0.8889,
+     "recall": 0.918,
+     "f1": 0.9032,
+     "frames": 61,
+     "clip_accuracy": 0.5
+    },
+    "ga": {
+     "precision": 0.8659,
+     "recall": 0.9595,
+     "f1": 0.9103,
+     "frames": 74,
+     "clip_accuracy": 0.5
+    },
+    "gha": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "frames": 58,
+     "clip_accuracy": 1.0
+    },
+    "nga": {
+     "precision": 0.8548,
+     "recall": 1.0,
+     "f1": 0.9217,
+     "frames": 53,
+     "clip_accuracy": 1.0
+    },
+    "cha": {
+     "precision": 0.9844,
+     "recall": 0.9844,
+     "f1": 0.9844,
+     "frames": 64,
+     "clip_accuracy": 1.0
+    },
+    "chha": {
+     "precision": 0.9125,
+     "recall": 1.0,
+     "f1": 0.9542,
+     "frames": 73,
+     "clip_accuracy": 1.0
+    },
+    "ja": {
+     "precision": 0.9342,
+     "recall": 1.0,
+     "f1": 0.966,
+     "frames": 71,
+     "clip_accuracy": 1.0
+    },
+    "jha": {
+     "precision": 0.95,
+     "recall": 1.0,
+     "f1": 0.9744,
+     "frames": 76,
+     "clip_accuracy": 1.0
+    },
+    "nya": {
+     "precision": 0.9706,
+     "recall": 0.9429,
+     "f1": 0.9565,
+     "frames": 70,
+     "clip_accuracy": 0.5
+    },
+    "tta": {
+     "precision": 0.9683,
+     "recall": 0.9385,
+     "f1": 0.9531,
+     "frames": 65,
+     "clip_accuracy": 0.5
+    },
+    "ttha": {
+     "precision": 0.5641,
+     "recall": 0.9429,
+     "f1": 0.7059,
+     "frames": 70,
+     "clip_accuracy": 0.5
+    },
+    "dda": {
+     "precision": 0.9474,
+     "recall": 1.0,
+     "f1": 0.973,
+     "frames": 54,
+     "clip_accuracy": 1.0
+    },
+    "ddha": {
+     "precision": 0.8776,
+     "recall": 1.0,
+     "f1": 0.9348,
+     "frames": 43,
+     "clip_accuracy": 1.0
+    },
+    "nna": {
+     "precision": 0.5789,
+     "recall": 0.8462,
+     "f1": 0.6875,
+     "frames": 13,
+     "clip_accuracy": 1.0
+    },
+    "ta": {
+     "precision": 0.9859,
+     "recall": 1.0,
+     "f1": 0.9929,
+     "frames": 70,
+     "clip_accuracy": 1.0
+    },
+    "tha": {
+     "precision": 1.0,
+     "recall": 0.2542,
+     "f1": 0.4054,
+     "frames": 59,
+     "clip_accuracy": 0.0
+    },
+    "da": {
+     "precision": 0.9467,
+     "recall": 1.0,
+     "f1": 0.9726,
+     "frames": 71,
+     "clip_accuracy": 1.0
+    },
+    "dha": {
+     "precision": 0.7037,
+     "recall": 0.8837,
+     "f1": 0.7835,
+     "frames": 43,
+     "clip_accuracy": 0.5
+    },
+    "na": {
+     "precision": 0.9529,
+     "recall": 1.0,
+     "f1": 0.9759,
+     "frames": 81,
+     "clip_accuracy": 1.0
+    },
+    "pa": {
+     "precision": 0.9231,
+     "recall": 1.0,
+     "f1": 0.96,
+     "frames": 72,
+     "clip_accuracy": 1.0
+    },
+    "pha": {
+     "precision": 0.9459,
+     "recall": 1.0,
+     "f1": 0.9722,
+     "frames": 35,
+     "clip_accuracy": 1.0
+    },
+    "ba": {
+     "precision": 1.0,
+     "recall": 0.9494,
+     "f1": 0.974,
+     "frames": 79,
+     "clip_accuracy": 1.0
+    },
+    "bha": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "frames": 66,
+     "clip_accuracy": 0.0
+    },
+    "ma": {
+     "precision": 1.0,
+     "recall": 0.9091,
+     "f1": 0.9524,
+     "frames": 77,
+     "clip_accuracy": 0.5
+    },
+    "ya": {
+     "precision": 0.9605,
+     "recall": 0.9481,
+     "f1": 0.9542,
+     "frames": 77,
+     "clip_accuracy": 0.5
+    },
+    "ra": {
+     "precision": 0.518,
+     "recall": 0.8571,
+     "f1": 0.6457,
+     "frames": 84,
+     "clip_accuracy": 0.5
+    },
+    "la": {
+     "precision": 0.7442,
+     "recall": 1.0,
+     "f1": 0.8533,
+     "frames": 32,
+     "clip_accuracy": 1.0
+    },
+    "va": {
+     "precision": 0.7234,
+     "recall": 0.9714,
+     "f1": 0.8293,
+     "frames": 35,
+     "clip_accuracy": 1.0
+    },
+    "sha": {
+     "precision": 1.0,
+     "recall": 0.974,
+     "f1": 0.9868,
+     "frames": 77,
+     "clip_accuracy": 1.0
+    },
+    "ssa": {
+     "precision": 0.9259,
+     "recall": 1.0,
+     "f1": 0.9615,
+     "frames": 75,
+     "clip_accuracy": 1.0
+    },
+    "sa": {
+     "precision": 0.9091,
+     "recall": 0.2632,
+     "f1": 0.4082,
+     "frames": 76,
+     "clip_accuracy": 0.0
+    },
+    "ha": {
+     "precision": 0.65,
+     "recall": 0.8125,
+     "f1": 0.7222,
+     "frames": 32,
+     "clip_accuracy": 1.0
+    },
+    "ksha": {
+     "precision": 0.8919,
+     "recall": 0.8919,
+     "f1": 0.8919,
+     "frames": 37,
+     "clip_accuracy": 0.5
+    },
+    "tra": {
+     "precision": 0.9855,
+     "recall": 0.9444,
+     "f1": 0.9645,
+     "frames": 72,
+     "clip_accuracy": 0.5
+    },
+    "gya": {
+     "precision": 0.9848,
+     "recall": 1.0,
+     "f1": 0.9924,
+     "frames": 65,
+     "clip_accuracy": 1.0
+    },
+    "_other": {
+     "precision": 0.0161,
+     "recall": 0.0104,
+     "f1": 0.0127,
+     "frames": 96,
+     "clip_accuracy": null
+    }
+   },
+   "confused_pairs": [
+    {
+     "true": "bha",
+     "pred": "ra",
+     "frames": 66,
+     "share": 1.0
+    },
+    {
+     "true": "sa",
+     "pred": "_other",
+     "frames": 48,
+     "share": 0.632
+    },
+    {
+     "true": "tha",
+     "pred": "ttha",
+     "frames": 36,
+     "share": 0.61
+    },
+    {
+     "true": "ah",
+     "pred": "bha",
+     "frames": 12,
+     "share": 1.0
+    },
+    {
+     "true": "ra",
+     "pred": "ttha",
+     "frames": 12,
+     "share": 0.143
+    },
+    {
+     "true": "aa",
+     "pred": "am",
+     "frames": 10,
+     "share": 0.556
+    },
+    {
+     "true": "au",
+     "pred": "aa",
+     "frames": 8,
+     "share": 1.0
+    },
+    {
+     "true": "sa",
+     "pred": "va",
+     "frames": 8,
+     "share": 0.105
+    },
+    {
+     "true": "e",
+     "pred": "ga",
+     "frames": 7,
+     "share": 0.875
+    },
+    {
+     "true": "ma",
+     "pred": "_other",
+     "frames": 7,
+     "share": 0.091
+    }
+   ],
+   "wrong_clips": [
+    {
+     "signer": "S3",
+     "label": "bha",
+     "pred": "ra",
+     "frames": 10
+    },
+    {
+     "signer": "S3",
+     "label": "dha",
+     "pred": "ha",
+     "frames": 5
+    },
+    {
+     "signer": "S3",
+     "label": "sa",
+     "pred": "va",
+     "frames": 8
+    },
+    {
+     "signer": "S3",
+     "label": "ga",
+     "pred": "pa",
+     "frames": 4
+    },
+    {
+     "signer": "S3",
+     "label": "kha",
+     "pred": "ka",
+     "frames": 5
+    },
+    {
+     "signer": "S3",
+     "label": "ksha",
+     "pred": "o",
+     "frames": 4
+    },
+    {
+     "signer": "S3",
+     "label": "ma",
+     "pred": "_other",
+     "frames": 7
+    },
+    {
+     "signer": "S3",
+     "label": "ra",
+     "pred": "ttha",
+     "frames": 17
+    },
+    {
+     "signer": "S3",
+     "label": "tta",
+     "pred": "ri",
+     "frames": 4
+    },
+    {
+     "signer": "S3",
+     "label": "ttha",
+     "pred": "tta",
+     "frames": 4
+    },
+    {
+     "signer": "S3",
+     "label": "tha",
+     "pred": "dha",
+     "frames": 9
+    },
+    {
+     "signer": "S3",
+     "label": "tra",
+     "pred": "dda",
+     "frames": 4
+    },
+    {
+     "signer": "S3",
+     "label": "ya",
+     "pred": "_other",
+     "frames": 4
+    },
+    {
+     "signer": "S3",
+     "label": "nya",
+     "pred": "jha",
+     "frames": 4
+    },
+    {
+     "signer": "S3",
+     "label": "aa",
+     "pred": "am",
+     "frames": 18
+    },
+    {
+     "signer": "S3",
+     "label": "au",
+     "pred": "aa",
+     "frames": 8
+    },
+    {
+     "signer": "S3",
+     "label": "am",
+     "pred": "bha",
+     "frames": 5
+    },
+    {
+     "signer": "S3",
+     "label": "ah",
+     "pred": "bha",
+     "frames": 12
+    },
+    {
+     "signer": "S3",
+     "label": "e",
+     "pred": "ga",
+     "frames": 8
+    },
+    {
+     "signer": "S11",
+     "label": "bha",
+     "pred": "ra",
+     "frames": 56
+    },
+    {
+     "signer": "S11",
+     "label": "sa",
+     "pred": "_other",
+     "frames": 68
+    },
+    {
+     "signer": "S11",
+     "label": "tha",
+     "pred": "ttha",
+     "frames": 50
+    }
+   ]
+  }
+ },
+ "threshold": {
+  "chosen": 0.85,
+  "meets_rule": true,
+  "rule": "lowest t with wrong-letter accepts < 5% on validation, smoothed over 8 frames",
+  "validation_table": [
+   {
+    "threshold": 0.3,
+    "true_accept": 0.7642918291638924,
+    "wrong_accept": 0.22966550904770608,
+    "reject": 0.03405307714258537
+   },
+   {
+    "threshold": 0.35,
+    "true_accept": 0.7562066013507086,
+    "wrong_accept": 0.20727472125753976,
+    "reject": 0.06458670217825549
+   },
+   {
+    "threshold": 0.4,
+    "true_accept": 0.7440311994673262,
+    "wrong_accept": 0.18789983549625297,
+    "reject": 0.09578616950442309
+   },
+   {
+    "threshold": 0.45,
+    "true_accept": 0.7249120136973272,
+    "wrong_accept": 0.16468652897093766,
+    "reject": 0.13801959478740608
+   },
+   {
+    "threshold": 0.5,
+    "true_accept": 0.7112146865785218,
+    "wrong_accept": 0.14339243282763664,
+    "reject": 0.17273851422048891
+   },
+   {
+    "threshold": 0.55,
+    "true_accept": 0.6902882145914582,
+    "wrong_accept": 0.12675927618351307,
+    "reject": 0.20964520117949206
+   },
+   {
+    "threshold": 0.6,
+    "true_accept": 0.6552839341767336,
+    "wrong_accept": 0.11323341253884116,
+    "reject": 0.2561590411871017
+   },
+   {
+    "threshold": 0.65,
+    "true_accept": 0.611148102349472,
+    "wrong_accept": 0.10153536830561141,
+    "reject": 0.3111385903167507
+   },
+   {
+    "threshold": 0.7,
+    "true_accept": 0.5594977646723105,
+    "wrong_accept": 0.08014988119173826,
+    "reject": 0.38038618852848854
+   },
+   {
+    "threshold": 0.75,
+    "true_accept": 0.519166745933606,
+    "wrong_accept": 0.06945713763480169,
+    "reject": 0.42908779606201847
+   },
+   {
+    "threshold": 0.8,
+    "true_accept": 0.468087130219728,
+    "wrong_accept": 0.05803326631328825,
+    "reject": 0.4901550461333587
+   },
+   {
+    "threshold": 0.85,
+    "true_accept": 0.4221440121754019,
+    "wrong_accept": 0.045421312374337414,
+    "reject": 0.547322362788928
+   },
+   {
+    "threshold": 0.9,
+    "true_accept": 0.3540378578902311,
+    "wrong_accept": 0.02823980990678121,
+    "reject": 0.6307428897555407
+   },
+   {
+    "threshold": 0.95,
+    "true_accept": 0.27489774564824504,
+    "wrong_accept": 0.011880826174373972,
+    "reject": 0.7221535242081233
+   }
+  ],
+  "validation_table_other_model": [
+   {
+    "threshold": 0.3,
+    "true_accept": 0.49595738609340817,
+    "wrong_accept": 0.15463352220800586,
+    "reject": 0.36564253781033007
+   },
+   {
+    "threshold": 0.35,
+    "true_accept": 0.45905069913440505,
+    "wrong_accept": 0.09431548163041492,
+    "reject": 0.4622847902596785
+   },
+   {
+    "threshold": 0.4,
+    "true_accept": 0.41168077618187005,
+    "wrong_accept": 0.05976969475415829,
+    "reject": 0.5408541805383811
+   },
+   {
+    "threshold": 0.45,
+    "true_accept": 0.35660610672500714,
+    "wrong_accept": 0.03948089928715043,
+    "reject": 0.6145724341291734
+   },
+   {
+    "threshold": 0.5,
+    "true_accept": 0.3101873870446114,
+    "wrong_accept": 0.025223907877901665,
+    "reject": 0.6736421573290212
+   },
+   {
+    "threshold": 0.55,
+    "true_accept": 0.27251973746789687,
+    "wrong_accept": 0.01964905867300311,
+    "reject": 0.7153999809759346
+   },
+   {
+    "threshold": 0.6,
+    "true_accept": 0.2180157899743175,
+    "wrong_accept": 0.01617620179126302,
+    "reject": 0.7717112146865786
+   },
+   {
+    "threshold": 0.65,
+    "true_accept": 0.18443831446780176,
+    "wrong_accept": 0.013982818497532443,
+    "reject": 0.8068106154285171
+   },
+   {
+    "threshold": 0.7,
+    "true_accept": 0.15885094644725578,
+    "wrong_accept": 0.007402668616340705,
+    "reject": 0.8381052030818986
+   },
+   {
+    "threshold": 0.75,
+    "true_accept": 0.1236564253781033,
+    "wrong_accept": 0.003655638822884299,
+    "reject": 0.875963093313041
+   },
+   {
+    "threshold": 0.8,
+    "true_accept": 0.0798059545324836,
+    "wrong_accept": 0.0025589471760190095,
+    "reject": 0.9201940454675164
+   },
+   {
+    "threshold": 0.85,
+    "true_accept": 0.046038238371539995,
+    "wrong_accept": 0.0016450374702979345,
+    "reject": 0.95396176162846
+   },
+   {
+    "threshold": 0.9,
+    "true_accept": 0.011794920574526776,
+    "wrong_accept": 0.0011880826174373972,
+    "reject": 0.9882050794254732
+   },
+   {
+    "threshold": 0.95,
+    "true_accept": 0.0009512032721392562,
+    "wrong_accept": 0.0,
+    "reject": 0.9990487967278607
+   }
+  ],
+  "test_at_chosen": {
+   "threshold": 0.85,
+   "true_accept": 0.6098388464800678,
+   "wrong_accept": 0.015484922575387123,
+   "reject": 0.38761662425784565
+  }
+ },
+ "runtime_s": 264.6
+}

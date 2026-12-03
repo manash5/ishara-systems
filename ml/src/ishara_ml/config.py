@@ -38,6 +38,7 @@ LANDMARKS_DIR = DATA_DIR / "landmarks"
 ARTIFACTS_DIR = ML_ROOT / "artifacts"  # git-ignored: .tflite, labels.json, metadata.json, templates
 FIXTURES_DIR = ML_ROOT / "fixtures"  # versioned: shared with ishara-app (copied to its test/fixtures/)
 PARITY_FIXTURE = FIXTURES_DIR / "normaliser_v1.json"  # raw landmarks -> expected normaliser output (spec v1)
+MOTION_FIXTURE = FIXTURES_DIR / "motion_v1.json"  # raw landmark sequences -> expected motion features (motion.py)
 DATASET_PATH = PROCESSED_DIR / "dataset_v1.parquet"  # normalised hold frames + _other, one row per frame
 SPLIT_PATH = PROCESSED_DIR / "split_v1.json"  # signer-independent test set + validation folds
 

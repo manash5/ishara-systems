@@ -1,0 +1,163 @@
+{
+  "path_weight": 0.0,
+  "z_weight": 0.0,
+  "weights": {
+    "0.0/0.0": 0.6829,
+    "0.5/0.0": 0.5854,
+    "1.0/0.0": 0.5854,
+    "2.0/0.0": 0.561,
+    "0.0/1.0": 0.6341,
+    "0.5/1.0": 0.6585,
+    "1.0/1.0": 0.6341,
+    "2.0/1.0": 0.561
+  },
+  "per_signer": "S1 72 %, S2 61 %, S3 80 %",
+  "accuracy": 0.6829,
+  "takes": 41,
+  "letters": {
+    "aa": {
+      "thresholds": {
+        "correct": 0.8647,
+        "almost": 2.0611
+      },
+      "takes": 5,
+      "signers": 3,
+      "right_correct": 0.4,
+      "right_almost_or_better": 1.0,
+      "right_correct_without_motion_check": 0.4,
+      "held_still_correct": 0.0,
+      "held_still_within_correct_distance": 0.4,
+      "other_letters_correct": 0.027777777777777776,
+      "median_right": 0.9533199902173087,
+      "median_other": 3.2574338097360136
+    },
+    "ah": {
+      "thresholds": {
+        "correct": 0.8091,
+        "almost": 1.9772
+      },
+      "takes": 5,
+      "signers": 3,
+      "right_correct": 0.8,
+      "right_almost_or_better": 1.0,
+      "right_correct_without_motion_check": 0.8,
+      "held_still_correct": 0.0,
+      "held_still_within_correct_distance": 0.6,
+      "other_letters_correct": 0.0,
+      "median_right": 0.7125988964602605,
+      "median_other": 3.145311544257546
+    },
+    "ai": {
+      "thresholds": {
+        "correct": 2.0598,
+        "almost": 2.6904
+      },
+      "takes": 5,
+      "signers": 3,
+      "right_correct": 0.2,
+      "right_almost_or_better": 0.8,
+      "right_correct_without_motion_check": 0.4,
+      "held_still_correct": 0.0,
+      "held_still_within_correct_distance": 0.6,
+      "other_letters_correct": 0.05555555555555555,
+      "median_right": 2.584530030321131,
+      "median_other": 3.3209317764854447
+    },
+    "am": {
+      "thresholds": {
+        "correct": 0.8239,
+        "almost": 2.088
+      },
+      "takes": 4,
+      "signers": 2,
+      "right_correct": 0.5,
+      "right_almost_or_better": 1.0,
+      "right_correct_without_motion_check": 0.75,
+      "held_still_correct": 0.0,
+      "held_still_within_correct_distance": 0.75,
+      "other_letters_correct": 0.0,
+      "median_right": 0.7368772061751709,
+      "median_other": 3.3519976154240196
+    },
+    "au": {
+      "thresholds": {
+        "correct": 1.1999,
+        "almost": 2.1207
+      },
+      "takes": 5,
+      "signers": 3,
+      "right_correct": 0.0,
+      "right_almost_or_better": 0.6,
+      "right_correct_without_motion_check": 0.0,
+      "held_still_correct": 0.0,
+      "held_still_within_correct_distance": 0.0,
+      "other_letters_correct": 0.05555555555555555,
+      "median_right": 1.7498863541878527,
+      "median_other": 3.0416406473718394
+    },
+    "e": {
+      "thresholds": {
+        "correct": 2.0479,
+        "almost": 2.5541
+      },
+      "takes": 5,
+      "signers": 3,
+      "right_correct": 0.6,
+      "right_almost_or_better": 0.8,
+      "right_correct_without_motion_check": 0.8,
+      "held_still_correct": 0.0,
+      "held_still_within_correct_distance": 0.8,
+      "other_letters_correct": 0.027777777777777776,
+      "median_right": 1.5918310186347189,
+      "median_other": 3.0603036784135202
+    },
+    "o": {
+      "thresholds": {
+        "correct": 2.0243,
+        "almost": 2.5082
+      },
+      "takes": 4,
+      "signers": 2,
+      "right_correct": 0.25,
+      "right_almost_or_better": 0.75,
+      "right_correct_without_motion_check": 0.75,
+      "held_still_correct": 0.0,
+      "held_still_within_correct_distance": 0.5,
+      "other_letters_correct": 0.0,
+      "median_right": 1.369983336258998,
+      "median_other": 2.9921387511647044
+    },
+    "u": {
+      "thresholds": {
+        "correct": 2.7309,
+        "almost": 3.8205
+      },
+      "takes": 4,
+      "signers": 2,
+      "right_correct": 0.75,
+      "right_almost_or_better": 0.75,
+      "right_correct_without_motion_check": 0.75,
+      "held_still_correct": 0.0,
+      "held_still_within_correct_distance": 0.25,
+      "other_letters_correct": 0.05405405405405406,
+      "median_right": 1.673485366392702,
+      "median_other": 4.910076231291581
+    },
+    "uu": {
+      "thresholds": {
+        "correct": 2.743,
+        "almost": 3.6219
+      },
+      "takes": 4,
+      "signers": 2,
+      "right_correct": 0.0,
+      "right_almost_or_better": 0.5,
+      "right_correct_without_motion_check": 0.0,
+      "held_still_correct": 0.0,
+      "held_still_within_correct_distance": 0.0,
+      "other_letters_correct": 0.05405405405405406,
+      "median_right": 3.8889792968341483,
+      "median_other": 4.500858664660626
+    }
+  }
+}

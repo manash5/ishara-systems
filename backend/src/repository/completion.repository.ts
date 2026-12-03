@@ -1,14 +1,25 @@
-import { and, countDistinct, desc, eq, gte, inArray, sql, sum } from "drizzle-orm";
+import { and, countDistinct, desc, eq, gte, inArray, isNull, sql, sum } from "drizzle-orm";
 import { getDb, type Executor } from "../database/db";
 import {
   dailyActivity,
   lessonCompletions,
   lessonExercises,
+  lessons,
   profiles,
   xpEvents,
   type LessonCompletion,
   type NewLessonCompletion,
 } from "../models";
+
+export interface RecentCompletionRow {
+  lessonId: string;
+  lessonTitle: string;
+  completedAt: Date;
+  xpAwarded: number;
+  mistakes: number;
+  accuracy: number;
+  durationSeconds: number;
+}
 
 export interface WeeklyXpRow {
   userId: string;
@@ -28,9 +39,11 @@ export interface ICompletionRepository {
   addDailyActivity(userId: string, day: string, xp: number, executor?: Executor): Promise<void>;
   /** Distinct signs taught as new in the lessons the learner completed. */
   countSignsLearned(userId: string): Promise<number>;
-  /** XP per learner earned since [from] (every profile, including 0 XP), most XP first. */
+  /** XP per learner earned since [from] (every active profile, including 0 XP; suspended ones are left out). */
   weeklyXp(from: Date): Promise<WeeklyXpRow[]>;
   deleteForUser(userId: string, executor?: Executor): Promise<void>;
+  /** The learner's latest completions with lesson titles (admin user detail). */
+  recentForUser(userId: string, limit: number): Promise<RecentCompletionRow[]>;
 }
 
 export class CompletionPgRepository implements ICompletionRepository {
@@ -106,11 +119,30 @@ export class CompletionPgRepository implements ICompletionRepository {
       })
       .from(profiles)
       .leftJoin(earned, eq(earned.userId, profiles.id))
+      .where(isNull(profiles.disabledAt))
       .orderBy(desc(sql`coalesce(${earned.xp}, 0)`), profiles.displayName);
     return rows.map((r) => ({ ...r, xp: Number(r.xp) }));
   }
 
   async deleteForUser(userId: string, executor: Executor = getDb()) {
     await executor.delete(lessonCompletions).where(eq(lessonCompletions.userId, userId));
+  }
+
+  async recentForUser(userId: string, limit: number) {
+    return getDb()
+      .select({
+        lessonId: lessonCompletions.lessonId,
+        lessonTitle: lessons.title,
+        completedAt: lessonCompletions.completedAt,
+        xpAwarded: lessonCompletions.xpAwarded,
+        mistakes: lessonCompletions.mistakes,
+        accuracy: lessonCompletions.accuracy,
+        durationSeconds: lessonCompletions.durationSeconds,
+      })
+      .from(lessonCompletions)
+      .innerJoin(lessons, eq(lessons.id, lessonCompletions.lessonId))
+      .where(eq(lessonCompletions.userId, userId))
+      .orderBy(desc(lessonCompletions.completedAt))
+      .limit(limit);
   }
 }

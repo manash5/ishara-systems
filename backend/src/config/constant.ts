@@ -11,9 +11,19 @@ const EnvSchema = z
     DATABASE_URL: z.url("DATABASE_URL must be a valid Postgres connection URL"),
     SUPABASE_URL: z.url("SUPABASE_URL must be a valid URL"),
     SUPABASE_SECRET_KEY: z.string().min(1, "SUPABASE_SECRET_KEY is required"),
+    /** Used for the auth calls the API makes for learners; falls back to the secret key. */
+    SUPABASE_PUBLISHABLE_KEY: z.string().min(1).optional(),
+    /** Only for projects still signing access tokens with the legacy HS256 secret (else JWKS is used). */
+    SUPABASE_JWT_SECRET: z.string().min(1).optional(),
+    /** Comma-separated allowed origins (the admin portal, e.g. http://localhost:5173). Unset = any. */
     CORS_ORIGIN: z.string().min(1).optional(),
-    // Until real auth exists every learner request is the one demo learner ("dev").
-    AUTH_MODE: z.enum(["dev"]).default("dev"),
+    /**
+     * "supabase": every protected request needs a Supabase access token of a live session (default).
+     * "dev": every request acts for one shared demo learner (offline development only).
+     */
+    AUTH_MODE: z.enum(["dev", "supabase"]).default("supabase"),
+    /** Requests per minute per IP to the credential / code endpoints under /auth. */
+    AUTH_RATE_LIMIT: z.coerce.number().int().min(1).default(10),
   })
   .refine((e) => !(e.NODE_ENV === "production" && e.AUTH_MODE === "dev"), {
     path: ["AUTH_MODE"],
@@ -35,3 +45,9 @@ function loadEnv(): Env {
 }
 
 export const env = loadEnv();
+
+/** Allowed CORS origins, or true (any) when CORS_ORIGIN is unset. */
+export function corsOrigins(): string[] | true {
+  if (!env.CORS_ORIGIN) return true;
+  return env.CORS_ORIGIN.split(",").map((o) => o.trim()).filter(Boolean);
+}

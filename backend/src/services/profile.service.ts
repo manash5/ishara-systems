@@ -5,7 +5,7 @@ import { HttpException } from "../exceptions/http-exception";
 import type { Profile } from "../models";
 import { CompletionPgRepository } from "../repository/completion.repository";
 import { type IProfileRepository, ProfilePgRepository } from "../repository/profile.repository";
-import type { ProfileResponse, RequestUser } from "../types/profile.types";
+import type { ProfileResponse } from "../types/profile.types";
 
 /** How many signs the learner has learned (new signs of the lessons they completed). */
 export type SignsLearnedCounter = (userId: string) => Promise<number>;
@@ -20,8 +20,8 @@ export class ProfileService {
     private readonly clock: () => Date = () => new Date(),
   ) {}
 
-  /** The learner's profile, created on first use (the auth / dev middleware calls this). */
-  async getOrCreate(user: RequestUser & { displayName?: string }): Promise<Profile> {
+  /** The learner's profile, created on first sign-in (and for the demo learner in AUTH_MODE=dev). */
+  async getOrCreate(user: { id: string; email: string; displayName?: string }): Promise<Profile> {
     return this.profileRepository.createIfMissing({
       id: user.id,
       email: user.email,
@@ -49,10 +49,7 @@ export class ProfileService {
     return this.toResponse(row ?? (await this.require(userId)));
   }
 
-  /**
-   * `DELETE /me`. With one shared demo learner (AUTH_MODE=dev) this resets the demo's progress and
-   * onboarding instead of deleting a real account.
-   */
+  /** `DELETE /me` in AUTH_MODE=dev: resets the shared demo learner instead of deleting an account. */
   async resetProgress(userId: string): Promise<void> {
     await this.require(userId);
     await this.profileRepository.deleteProgress(userId);
@@ -77,6 +74,7 @@ export class ProfileService {
       email: p.email,
       displayName: p.displayName,
       avatarUrl: p.avatarUrl,
+      role: p.role,
       joinedAt: p.createdAt.toISOString(),
       onboardingDone: p.onboardingCompletedAt !== null,
       dailyGoalMinutes: p.dailyGoalMinutes,

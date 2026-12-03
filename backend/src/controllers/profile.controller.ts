@@ -1,10 +1,12 @@
 import type { Request, Response } from "express";
 import { OnboardingDto, UpdateProfileDto } from "../dtos/profile.dto";
+import { AuthService } from "../services/auth.service";
 import { ProfileService } from "../services/profile.service";
 import "../types/express.types";
 import { ApiResponseHelper } from "../utils/api-response";
 
 const profileService = new ProfileService();
+const authService = new AuthService();
 
 export class ProfileController {
   getMe = async (req: Request, res: Response) => {
@@ -25,7 +27,7 @@ export class ProfileController {
   };
 
   deleteMe = async (req: Request, res: Response) => {
-    await profileService.resetProgress(req.user!.id);
+    await authService.deleteAccount(req.user!);
     return ApiResponseHelper.success(res, null, 200, "Account deleted");
   };
 }

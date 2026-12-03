@@ -52,6 +52,8 @@ export const ProfileSchema = z.object({
   streakFreezes: z.number().int().default(0),
   totalXp: z.number().int().default(0),
   onboardingCompletedAt: z.date().nullable(),
+  /** Set when an admin suspends the account: every request and sign-in is refused. */
+  disabledAt: z.date().nullable(),
   createdAt: z.date(),
   updatedAt: z.date(),
 });
@@ -81,6 +83,8 @@ export const ProfileResponseSchema = z.object({
   email: z.string(),
   displayName: z.string(),
   avatarUrl: z.string().nullable(),
+  /** "admin" can use the admin portal; the app ignores it. */
+  role: ProfileRoleSchema,
   joinedAt: z.string(),
   onboardingDone: z.boolean(),
   dailyGoalMinutes: z.number().int(),
@@ -90,8 +94,11 @@ export const ProfileResponseSchema = z.object({
 });
 export type ProfileResponse = z.infer<typeof ProfileResponseSchema>;
 
-/** The learner a request acts for (set by the auth / dev-learner middleware). */
+/** The account a request acts for (set by authorizedMiddleware). */
 export interface RequestUser {
   id: string;
   email: string;
+  role: ProfileRole;
+  /** The `user_sessions` row the access token belongs to; null in AUTH_MODE=dev. */
+  sessionId: string | null;
 }

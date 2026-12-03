@@ -4,3 +4,4 @@ export * from "./curriculum.model";
 export * from "./profile.model";
 export * from "./progress.model";
 export * from "./sign.model";
+export * from "./session.model";

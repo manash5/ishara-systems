@@ -7,6 +7,8 @@ import {
   units,
   type Lesson,
   type LessonExercise,
+  type NewLesson,
+  type NewUnit,
   type Sign,
   type Unit,
 } from "../models";
@@ -33,18 +35,38 @@ export interface ICurriculumRepository {
   newSignIds(lessonId: string, executor?: Executor): Promise<string[]>;
   signsByIds(ids: string[]): Promise<Sign[]>;
   signsBySlugs(slugs: string[]): Promise<Sign[]>;
+  /** Admin: every unit and lesson, published or not, with the same per-lesson counts. */
+  fullOutline(): Promise<OutlineUnit[]>;
+  findUnit(id: string): Promise<Unit | null>;
+  findLesson(id: string): Promise<Lesson | null>;
+  updateUnit(id: string, data: Partial<NewUnit>): Promise<Unit | null>;
+  updateLesson(id: string, data: Partial<NewLesson>): Promise<Lesson | null>;
 }
 
 export class CurriculumPgRepository implements ICurriculumRepository {
   async publishedOutline() {
+    return this.outline(true);
+  }
+
+  async fullOutline() {
+    return this.outline(false);
+  }
+
+  private async outline(publishedOnly: boolean): Promise<OutlineUnit[]> {
     const db = getDb();
-    const unitRows = await db.select().from(units).where(eq(units.isPublished, true)).orderBy(asc(units.position));
+    const unitRows = await db
+      .select()
+      .from(units)
+      .where(publishedOnly ? eq(units.isPublished, true) : undefined)
+      .orderBy(asc(units.position));
     if (unitRows.length === 0) return [];
+    const inUnits = inArray(lessons.unitId, unitRows.map((u) => u.id));
     const lessonRows = await db
       .select()
       .from(lessons)
-      .where(and(eq(lessons.isPublished, true), inArray(lessons.unitId, unitRows.map((u) => u.id))))
+      .where(publishedOnly ? and(eq(lessons.isPublished, true), inUnits) : inUnits)
       .orderBy(asc(lessons.position));
+    if (lessonRows.length === 0) return unitRows.map((u) => ({ ...u, lessons: [] }));
     const counts = await db
       .select({ lessonId: lessonExercises.lessonId, type: lessonExercises.type, n: count() })
       .from(lessonExercises)
@@ -113,5 +135,33 @@ export class CurriculumPgRepository implements ICurriculumRepository {
   async signsBySlugs(slugs: string[]) {
     if (slugs.length === 0) return [];
     return getDb().select().from(signs).where(inArray(signs.slug, slugs));
+  }
+
+  async findUnit(id: string) {
+    const [row] = await getDb().select().from(units).where(eq(units.id, id)).limit(1);
+    return row ?? null;
+  }
+
+  async findLesson(id: string) {
+    const [row] = await getDb().select().from(lessons).where(eq(lessons.id, id)).limit(1);
+    return row ?? null;
+  }
+
+  async updateUnit(id: string, data: Partial<NewUnit>) {
+    const [row] = await getDb()
+      .update(units)
+      .set({ ...data, updatedAt: new Date() })
+      .where(eq(units.id, id))
+      .returning();
+    return row ?? null;
+  }
+
+  async updateLesson(id: string, data: Partial<NewLesson>) {
+    const [row] = await getDb()
+      .update(lessons)
+      .set({ ...data, updatedAt: new Date() })
+      .where(eq(lessons.id, id))
+      .returning();
+    return row ?? null;
   }
 }

@@ -1,6 +1,6 @@
 import type { RequestUser } from "./profile.types";
 
-// `req.user` is set by the learner middleware (dev mode) and, later, by authorizedMiddleware.
+// `req.user` is set by authorizedMiddleware (middleware/auth.middleware.ts).
 declare global {
   namespace Express {
     interface Request {

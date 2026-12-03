@@ -12,7 +12,7 @@ export class ApiResponseHelper {
     return res.status(status).json({ status, success: true, message, data, ...(meta ? { meta } : {}) });
   }
 
-  static error(res: Response, status: number, message: string) {
-    return res.status(status).json({ status, success: false, message });
+  static error(res: Response, status: number, message: string, code?: string) {
+    return res.status(status).json({ status, success: false, message, ...(code ? { code } : {}) });
   }
 }

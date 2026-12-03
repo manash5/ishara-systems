@@ -24,6 +24,7 @@ export const profiles = pgTable("profiles", {
   streakFreezes: integer().notNull().default(0),
   totalXp: integer().notNull().default(0),
   onboardingCompletedAt: timestamp({ withTimezone: true }),
+  disabledAt: timestamp({ withTimezone: true }),
   ...timestamps,
 }).enableRLS();
 

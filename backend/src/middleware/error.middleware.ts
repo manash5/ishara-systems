@@ -16,7 +16,7 @@ function isBodyParserError(err: unknown): err is BodyParserError {
 // Express 5 forwards thrown/rejected errors from async handlers here. Must keep 4 params.
 export function errorMiddleware(err: unknown, _req: Request, res: Response, _next: NextFunction) {
   if (err instanceof HttpException) {
-    return ApiResponseHelper.error(res, err.status, err.message);
+    return ApiResponseHelper.error(res, err.status, err.message, err.code);
   }
 
   if (err instanceof ZodError) {

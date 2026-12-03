@@ -1,6 +1,14 @@
-import { and, eq, gte, lte, sql } from "drizzle-orm";
+import { and, count, desc, eq, gte, ilike, isNotNull, isNull, lte, or, sql, type SQL } from "drizzle-orm";
 import { getDb, type Executor } from "../database/db";
 import { dailyActivity, lessonCompletions, profiles, xpEvents, type NewProfile, type Profile } from "../models";
+import type { ProfileRole } from "../types/profile.types";
+
+export interface ProfileSearch {
+  /** Matches email or display name (case-insensitive substring). */
+  search?: string;
+  role?: ProfileRole;
+  status?: "active" | "suspended";
+}
 
 export interface IProfileRepository {
   findById(id: string, executor?: Executor): Promise<Profile | null>;
@@ -9,6 +17,10 @@ export interface IProfileRepository {
   update(id: string, data: Partial<NewProfile>, executor?: Executor): Promise<Profile | null>;
   /** XP per local day between [from] and [to] (inclusive, YYYY-MM-DD). */
   dailyXp(userId: string, from: string, to: string): Promise<Map<string, number>>;
+  /** Admin user list, newest first. */
+  search(page: number, limit: number, q: ProfileSearch): Promise<{ data: Profile[]; total: number }>;
+  /** Deletes the profile; completions, XP, activity and sessions cascade. */
+  delete(id: string, executor?: Executor): Promise<void>;
   /** Deletes the learner's completions, XP and activity (dev reset). */
   deleteProgress(userId: string, executor?: Executor): Promise<void>;
 }
@@ -47,6 +59,33 @@ export class ProfilePgRepository implements IProfileRepository {
         ),
       );
     return new Map(rows.map((r) => [r.day, r.xp]));
+  }
+
+  async search(page: number, limit: number, q: ProfileSearch) {
+    const conds: SQL[] = [];
+    if (q.search) {
+      const like = `%${q.search.replace(/[\\%_]/g, (c) => `\\${c}`)}%`;
+      conds.push(or(ilike(profiles.email, like), ilike(profiles.displayName, like))!);
+    }
+    if (q.role) conds.push(eq(profiles.role, q.role));
+    if (q.status === "active") conds.push(isNull(profiles.disabledAt));
+    if (q.status === "suspended") conds.push(isNotNull(profiles.disabledAt));
+    const where = conds.length ? and(...conds) : undefined;
+
+    const db = getDb();
+    const [{ total }] = await db.select({ total: count() }).from(profiles).where(where);
+    const data = await db
+      .select()
+      .from(profiles)
+      .where(where)
+      .orderBy(desc(profiles.createdAt), profiles.id)
+      .limit(limit)
+      .offset((page - 1) * limit);
+    return { data, total };
+  }
+
+  async delete(id: string, executor: Executor = getDb()) {
+    await executor.delete(profiles).where(eq(profiles.id, id));
   }
 
   async deleteProgress(userId: string, executor: Executor = getDb()) {

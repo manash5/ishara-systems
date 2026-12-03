@@ -8,13 +8,19 @@ import { DEMO_LEARNER } from "../src/config/demo-learner";
 import { dailyActivity, lessonCompletions, profiles, signs, xpEvents } from "../src/models";
 import { seedContent } from "../src/seed/seed-content";
 import { seedCurriculum } from "../src/seed/seed-curriculum";
+import { as, createTestUser, type TestUser } from "./helpers/auth";
 import { createTestDb, FakeStorage } from "./helpers/seed-fixtures";
 import { resetSigning, state } from "./helpers/route-mocks";
 
 jest.mock("../src/database/db", () => jest.requireActual("./helpers/route-mocks").dbModule);
 jest.mock("../src/config/supabase.client", () => jest.requireActual("./helpers/route-mocks").supabaseModule);
+jest.mock("../src/services/auth/token-verifier", () => jest.requireActual("./helpers/auth").tokenVerifierModule);
+jest.mock("../src/services/auth/auth.gateway", () => jest.requireActual("./helpers/fake-auth-gateway").authGatewayModule);
 
 import app from "../src/app";
+
+let demo: TestUser;
+const learner = as(app, () => demo.header);
 
 const realContent = path.resolve(__dirname, "../content");
 let test: Awaited<ReturnType<typeof createTestDb>>;
@@ -66,16 +72,17 @@ beforeEach(async () => {
   await test.db.delete(xpEvents);
   await test.db.delete(dailyActivity);
   await test.db.delete(profiles);
+  demo = await createTestUser({ id: DEMO_LEARNER.id, email: DEMO_LEARNER.email, displayName: DEMO_LEARNER.displayName });
 });
 
 async function path0(): Promise<Unit[]> {
-  const res = await request(app).get("/api/v1/path");
+  const res = await learner.get("/api/v1/path");
   expect(res.status).toBe(200);
   return res.body.data.units;
 }
 
 const complete = (lessonId: string, body: Record<string, unknown> = {}) =>
-  request(app)
+  learner
     .post(`/api/v1/lessons/${lessonId}/complete`)
     .send({
       clientEventId: randomUUID(),
@@ -116,7 +123,7 @@ describe("GET /api/v1/lessons/:id", () => {
     const first = (await path0())[0].stops[0];
     resetSigning();
 
-    const res = await request(app).get(`/api/v1/lessons/${first.id}`);
+    const res = await learner.get(`/api/v1/lessons/${first.id}`);
 
     expect(res.status).toBe(200);
     const { lesson, exercises, signs: lessonSigns } = res.body.data;
@@ -143,9 +150,9 @@ describe("GET /api/v1/lessons/:id", () => {
 
   it("a locked lesson is 404, an unknown one too, a malformed id is 400", async () => {
     const locked = (await path0())[0].stops[1];
-    expect((await request(app).get(`/api/v1/lessons/${locked.id}`)).status).toBe(404);
-    expect((await request(app).get(`/api/v1/lessons/${randomUUID()}`)).status).toBe(404);
-    expect((await request(app).get(`/api/v1/lessons/nope`)).status).toBe(400);
+    expect((await learner.get(`/api/v1/lessons/${locked.id}`)).status).toBe(404);
+    expect((await learner.get(`/api/v1/lessons/${randomUUID()}`)).status).toBe(404);
+    expect((await learner.get(`/api/v1/lessons/nope`)).status).toBe(400);
   });
 });
 
@@ -171,7 +178,7 @@ describe("POST /api/v1/lessons/:id/complete", () => {
     });
     expect(res.body.data.signs.map((s: { slug: string }) => s.slug)).toEqual(["a", "aa", "i", "ii"]);
 
-    const me = (await request(app).get("/api/v1/me")).body.data;
+    const me = (await learner.get("/api/v1/me")).body.data;
     expect(me.stats).toMatchObject({ totalXp: 15, weeklyXp: 15, streakDays: 1, signsLearned: 4 });
 
     const units = await path0();
@@ -188,7 +195,7 @@ describe("POST /api/v1/lessons/:id/complete", () => {
 
     expect(res.body.data).toMatchObject({ xpEarned: 10, hearts: 3 });
     expect(res.body.data.accuracy).toBeLessThan(1);
-    const me = (await request(app).get("/api/v1/me")).body.data;
+    const me = (await learner.get("/api/v1/me")).body.data;
     expect(me.stats.hearts).toBe(3);
     expect(me.stats.heartsRefillAt).not.toBeNull();
   });
@@ -205,7 +212,7 @@ describe("POST /api/v1/lessons/:id/complete", () => {
     expect(b.body.data.xpEarned).toBe(a.body.data.xpEarned);
     expect(await test.db.select().from(lessonCompletions)).toHaveLength(1);
     expect(await test.db.select().from(xpEvents)).toHaveLength(1);
-    const me = (await request(app).get("/api/v1/me")).body.data;
+    const me = (await learner.get("/api/v1/me")).body.data;
     expect(me.stats.totalXp).toBe(15);
   });
 
@@ -245,7 +252,7 @@ describe("POST /api/v1/progress/sync", () => {
     const e2 = randomUUID();
     const e3 = randomUUID();
 
-    const res = await request(app)
+    const res = await learner
       .post("/api/v1/progress/sync")
       .send({
         events: [
@@ -275,7 +282,7 @@ describe("POST /api/v1/progress/sync", () => {
       durationSeconds: 1,
       completedAt: new Date().toISOString(),
     }));
-    expect((await request(app).post("/api/v1/progress/sync").send({ events })).status).toBe(400);
+    expect((await learner.post("/api/v1/progress/sync").send({ events })).status).toBe(400);
   });
 });
 
@@ -284,7 +291,7 @@ describe("GET /api/v1/leaderboard/weekly", () => {
     const first = (await path0())[0].stops[0];
     await complete(first.id);
 
-    const res = await request(app).get("/api/v1/leaderboard/weekly");
+    const res = await learner.get("/api/v1/leaderboard/weekly");
 
     expect(res.status).toBe(200);
     expect(res.body.data).toMatchObject({
@@ -303,7 +310,7 @@ describe("GET /api/v1/leaderboard/weekly", () => {
   it("only real profiles appear (no invented learners)", async () => {
     await path0();
     await test.db.insert(profiles).values({ id: randomUUID(), email: "b@x.test", displayName: "Other learner" });
-    const res = await request(app).get("/api/v1/leaderboard/weekly?limit=1");
+    const res = await learner.get("/api/v1/leaderboard/weekly?limit=1");
     expect(res.body.data.learnerCount).toBe(2);
     expect(res.body.data.entries.length).toBeGreaterThanOrEqual(1);
     expect(res.body.data.entries.some((e: { isMe: boolean }) => e.isMe)).toBe(true);

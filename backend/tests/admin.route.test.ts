@@ -158,6 +158,18 @@ describe(`${ADMIN}/users`, () => {
     expect(restored.body.data.suspended).toBe(false);
   });
 
+  it("shows the streak the learner sees: 0 after a missed day", async () => {
+    await test.db
+      .update(profiles)
+      .set({ currentStreak: 9, lastLessonDate: "2020-01-01" })
+      .where(eq(profiles.id, learner.id));
+    const detail = await asAdmin.get(`${ADMIN}/users/${learner.id}`);
+    expect(detail.body.data.currentStreak).toBe(0);
+    expect(detail.body.data.lastLessonDate).toBe("2020-01-01");
+    const list = await asAdmin.get(`${ADMIN}/users?search=${encodeURIComponent(learner.email)}`);
+    expect(list.body.data[0].currentStreak).toBe(0);
+  });
+
   it("promotes a learner to admin", async () => {
     const res = await asAdmin.patch(`${ADMIN}/users/${learner.id}`).send({ role: "admin" });
     expect(res.body.data.role).toBe("admin");

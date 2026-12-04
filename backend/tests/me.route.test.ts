@@ -1,5 +1,6 @@
 import request from "supertest";
 import { DEMO_LEARNER } from "../src/config/demo-learner";
+import { addDays, localDate } from "../src/domain/calendar";
 import { eq } from "drizzle-orm";
 import { dailyActivity, profiles, userSessions, xpEvents } from "../src/models";
 import { as, createTestUser, type TestUser } from "./helpers/auth";
@@ -77,7 +78,8 @@ describe(`GET ${API}`, () => {
         "weeklyXp",
         "streakDays",
         "longestStreakDays",
-        "streakFreezes",
+        "streakActiveToday",
+        "lastStreakDate",
         "hearts",
         "maxHearts",
         "heartsRefillAt",
@@ -117,6 +119,31 @@ describe(`GET ${API}`, () => {
     expected[todayIndex] += 25;
     expect(res.body.data.stats.weekXp).toEqual(expected);
     expect(res.body.data.stats.weeklyXp).toBe(40);
+  });
+
+  it("a missed day shows the streak as 0 at once; yesterday or today keeps it", async () => {
+    await learner.get(API);
+    const today = localDate(new Date(), "Asia/Kathmandu");
+    const setLast = (lastLessonDate: string | null) =>
+      test.db.update(profiles).set({ currentStreak: 12, longestStreak: 20, lastLessonDate });
+    const stats = async () => (await learner.get(API)).body.data.stats;
+
+    await setLast(today);
+    expect(await stats()).toMatchObject({ streakDays: 12, streakActiveToday: true, lastStreakDate: today });
+
+    await setLast(addDays(today, -1));
+    expect(await stats()).toMatchObject({ streakDays: 12, streakActiveToday: false });
+
+    await setLast(addDays(today, -2));
+    expect(await stats()).toMatchObject({
+      streakDays: 0,
+      longestStreakDays: 20,
+      streakActiveToday: false,
+      lastStreakDate: addDays(today, -2),
+    });
+
+    await setLast(null);
+    expect(await stats()).toMatchObject({ streakDays: 0, lastStreakDate: null });
   });
 
   it("refills hearts lazily and reports the next refill", async () => {

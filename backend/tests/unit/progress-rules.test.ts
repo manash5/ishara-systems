@@ -2,6 +2,7 @@ import { canOpen, lessonStates } from "../../src/domain/lesson-states";
 import {
   applyStreak,
   completionTimeProblem,
+  effectiveStreak,
   lessonAccuracy,
   lessonXp,
 } from "../../src/domain/progress-rules";
@@ -51,6 +52,26 @@ describe("streak", () => {
   test("an older offline completion never moves the streak backwards", () => {
     const s = applyStreak({ currentStreak: 3, longestStreak: 3, lastLessonDate: "2026-11-30" }, "2026-11-28");
     expect(s).toMatchObject({ currentStreak: 3, lastLessonDate: "2026-11-30", extended: false });
+  });
+});
+
+describe("effective streak (what the learner sees today)", () => {
+  const s = (lastLessonDate: string | null) => ({ currentStreak: 7, lastLessonDate });
+  test("a lesson today or yesterday keeps the streak", () => {
+    expect(effectiveStreak(s("2026-12-04"), "2026-12-04")).toBe(7);
+    expect(effectiveStreak(s("2026-12-03"), "2026-12-04")).toBe(7);
+  });
+  test("a missed day breaks it to 0", () => {
+    expect(effectiveStreak(s("2026-12-02"), "2026-12-04")).toBe(0);
+    expect(effectiveStreak(s("2026-11-01"), "2026-12-04")).toBe(0);
+  });
+  test("across a month and a year boundary", () => {
+    expect(effectiveStreak(s("2026-11-30"), "2026-12-01")).toBe(7);
+    expect(effectiveStreak(s("2026-12-31"), "2027-01-01")).toBe(7);
+    expect(effectiveStreak(s("2026-12-30"), "2027-01-01")).toBe(0);
+  });
+  test("never practised is 0", () => {
+    expect(effectiveStreak(s(null), "2026-12-04")).toBe(0);
   });
 });
 

@@ -49,6 +49,17 @@ export function applyStreak(state: StreakState, day: string): StreakUpdate {
   };
 }
 
+/**
+ * The streak as the learner sees it on local day [today]: the stored streak while it is still alive (the last
+ * lesson was today or yesterday), else 0 — a missed day breaks it at once, not at the next lesson. Stored values
+ * only change on completion ([applyStreak]).
+ */
+export function effectiveStreak(state: Pick<StreakState, "currentStreak" | "lastLessonDate">, today: string): number {
+  const { currentStreak, lastLessonDate } = state;
+  if (lastLessonDate === null) return 0;
+  return lastLessonDate === today || addDays(lastLessonDate, 1) === today ? currentStreak : 0;
+}
+
 /** Why a completion time can't be accepted, or null if it's fine. */
 export function completionTimeProblem(completedAt: Date, now: Date): string | null {
   if (completedAt.getTime() > now.getTime() + MAX_CLOCK_SKEW_MS) return "completedAt is in the future";

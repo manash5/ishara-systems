@@ -1,3 +1,5 @@
+import { localDate } from "../../domain/calendar";
+import { effectiveStreak } from "../../domain/progress-rules";
 import type { ListUsersQueryDto, UpdateUserDto } from "../../dtos/admin.dto";
 import { HttpException } from "../../exceptions/http-exception";
 import type { Profile } from "../../models";
@@ -9,7 +11,7 @@ import type { RequestUser } from "../../types/profile.types";
 import type { PaginationMeta } from "../../utils/api-response";
 import { AuthService } from "../auth.service";
 
-function summary(p: Profile): AdminUserSummary {
+function summary(p: Profile, now: Date): AdminUserSummary {
   return {
     id: p.id,
     email: p.email,
@@ -19,7 +21,8 @@ function summary(p: Profile): AdminUserSummary {
     suspended: p.disabledAt !== null,
     onboardingDone: p.onboardingCompletedAt !== null,
     totalXp: p.totalXp,
-    currentStreak: p.currentStreak,
+    // What the learner sees: 0 once a day was missed.
+    currentStreak: effectiveStreak(p, localDate(now, p.timezone)),
     lastLessonDate: p.lastLessonDate,
   };
 }
@@ -36,7 +39,7 @@ export class AdminUserService {
   async list(q: ListUsersQueryDto): Promise<{ data: AdminUserSummary[]; meta: PaginationMeta }> {
     const { data, total } = await this.profiles.search(q.page, q.limit, q);
     return {
-      data: data.map(summary),
+      data: data.map((p) => summary(p, this.clock())),
       meta: { page: q.page, limit: q.limit, total, totalPages: Math.ceil(total / q.limit) },
     };
   }
@@ -48,7 +51,7 @@ export class AdminUserService {
       this.completions.recentForUser(id, 20),
     ]);
     return {
-      ...summary(p),
+      ...summary(p, this.clock()),
       suspendedAt: p.disabledAt?.toISOString() ?? null,
       dailyGoalMinutes: p.dailyGoalMinutes,
       dominantHand: p.dominantHand,

@@ -63,9 +63,13 @@ export type ProfileType = z.infer<typeof ProfileSchema>;
 export const StatsResponseSchema = z.object({
   totalXp: z.number().int(),
   weeklyXp: z.number().int(),
+  /** The streak today: 0 once a day was missed (game-rules.md → Streak). */
   streakDays: z.number().int(),
   longestStreakDays: z.number().int(),
-  streakFreezes: z.number().int(),
+  /** A lesson was completed today (local day), so the streak is safe. */
+  streakActiveToday: z.boolean(),
+  /** Local day (YYYY-MM-DD) of the last completed lesson, or null. */
+  lastStreakDate: z.string().nullable(),
   hearts: z.number().int(),
   maxHearts: z.number().int(),
   heartsRefillAt: z.string().nullable(),

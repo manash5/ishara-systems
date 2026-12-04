@@ -1,3 +1,4 @@
+import { effectiveStreak } from "../domain/progress-rules";
 import { localDate, weekDays, weekdayIndex } from "../domain/calendar";
 import { MAX_HEARTS, refillHearts } from "../domain/hearts";
 import type { OnboardingDto, UpdateProfileDto } from "../dtos/profile.dto";
@@ -83,9 +84,10 @@ export class ProfileService {
       stats: {
         totalXp: p.totalXp,
         weeklyXp: weekXp.reduce((a, b) => a + b, 0),
-        streakDays: p.currentStreak,
+        streakDays: effectiveStreak(p, today),
         longestStreakDays: p.longestStreak,
-        streakFreezes: p.streakFreezes,
+        streakActiveToday: p.lastLessonDate === today,
+        lastStreakDate: p.lastLessonDate,
         hearts: hearts.hearts,
         maxHearts: MAX_HEARTS,
         heartsRefillAt: hearts.refillAt?.toISOString() ?? null,

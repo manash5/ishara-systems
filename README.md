@@ -7,7 +7,7 @@ phone:
 | Folder | What it is |
 |---|---|
 | `backend/` | REST API (`/api/v1`): Express 5 + TypeScript + Drizzle ORM on Supabase (Postgres, Auth, Storage) |
-| `ml/` | Python pipeline: MediaPipe hand landmarks from public NSL data → fingerspelling TFLite model + greeting DTW templates |
+| `ml/` | Python pipeline: MediaPipe hand landmarks from public NSL data → fingerspelling TFLite model + DTW motion templates for the movement letters (greetings deferred past v1) |
 | `docs/` | API contract, data model and game rules; kept in sync with the code |
 
 Thesis project (ST6000CEM), v1 scope.

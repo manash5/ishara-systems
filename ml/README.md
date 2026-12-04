@@ -5,8 +5,10 @@ Python pipeline that turns public Nepali Sign Language (NSL) data into the on-de
 
 - `fingerspelling.tflite` + `labels.json` + `metadata.json`: a small classifier over normalised MediaPipe hand
   landmarks (21 × (x, y, z) = 63 features).
-- Greeting DTW templates: one JSON file per sign with calibrated `correct` and `almost` thresholds. These give
-  practice feedback only; they don't verify recognition.
+- Motion DTW templates for the 9 movement letters: one JSON file per letter with calibrated `correct` and
+  `almost` thresholds. These give practice feedback only; they don't verify recognition.
+- Greeting templates: **deferred, not in v1.** The intake tooling for self-recorded greetings stays here, but the
+  app ships no greeting templates.
 
 Artefacts are delivered to `ishara-app/assets/ml/` by pull request into that repo.
 

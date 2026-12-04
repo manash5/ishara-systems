@@ -1,5 +1,5 @@
 /**
- * The one learner every request acts for while AUTH_MODE=dev (auth isn't built yet).
+ * The one learner every request acts for while AUTH_MODE=dev (local development only; refused in production).
  * Fixed id, so the demo's progress survives restarts and re-seeds.
  */
 export const DEMO_LEARNER = {

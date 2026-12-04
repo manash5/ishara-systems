@@ -51,11 +51,35 @@ beforeEach(async () => {
 });
 
 describe("admin access", () => {
-  it.each(["/stats", "/users", "/signs", "/curriculum"])("GET %s: 401 without a token, 403 for a learner", async (p) => {
-    expect((await request(app).get(`${ADMIN}${p}`)).status).toBe(401);
-    const res = await asLearner.get(`${ADMIN}${p}`);
+  // Every admin route (routes/admin/index.ts): 401 without a token, 403 for a learner, and nothing changes.
+  const ID = "00000000-0000-4000-8000-000000000000";
+  const ROUTES = [
+    ["get", "/stats"],
+    ["get", "/users"],
+    ["get", `/users/${ID}`],
+    ["patch", `/users/${ID}`],
+    ["delete", `/users/${ID}`],
+    ["delete", `/users/${ID}/sessions`],
+    ["get", "/signs"],
+    ["get", `/signs/${ID}`],
+    ["patch", `/signs/${ID}`],
+    ["get", "/curriculum"],
+    ["patch", `/units/${ID}`],
+    ["patch", `/lessons/${ID}`],
+    ["get", `/lessons/${ID}/exercises`],
+  ] as const;
+
+  it.each(ROUTES)("%s %s: 401 without a token, 403 for a learner", async (method, p) => {
+    expect((await request(app)[method](`${ADMIN}${p}`)).status).toBe(401);
+    const res = await asLearner[method](`${ADMIN}${p}`).send({ role: "admin", disabled: true, title: "x" });
     expect(res.status).toBe(403);
     expect(res.body).toMatchObject({ success: false, message: "Admin access required" });
+  });
+
+  it("a learner can't promote themselves", async () => {
+    await asLearner.patch(`${ADMIN}/users/${learner.id}`).send({ role: "admin" });
+    const [row] = await test.db.select().from(profiles).where(eq(profiles.id, learner.id));
+    expect(row.role).toBe("learner");
   });
 
   it("GET /me tells the portal the account is an admin", async () => {

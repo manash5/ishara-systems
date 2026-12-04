@@ -30,9 +30,9 @@ describe("seedCurriculum", () => {
   it("loads every unit, lesson and exercise, linked to the signs", async () => {
     const result = await seedCurriculum({ db: test.db, contentDir: dir });
 
-    expect(result).toMatchObject({ units: 8, lessons: 25, unpublishedLessons: 0 });
+    expect(result).toMatchObject({ units: 8, lessons: 30, unpublishedLessons: 0 });
     expect(await test.db.select().from(units)).toHaveLength(8);
-    expect(await test.db.select().from(lessons)).toHaveLength(25);
+    expect(await test.db.select().from(lessons)).toHaveLength(30);
     expect(await test.db.select().from(lessonExercises)).toHaveLength(result.exercises);
 
     const [ka] = await test.db.select().from(signs).where(eq(signs.slug, "ka"));
@@ -49,7 +49,7 @@ describe("seedCurriculum", () => {
     expect(second).toEqual(first);
     const again = (await test.db.select({ id: lessonExercises.id }).from(lessonExercises)).map((r) => r.id).sort();
     expect(again).toEqual(ids);
-    expect(await test.db.select().from(lessons)).toHaveLength(25);
+    expect(await test.db.select().from(lessons)).toHaveLength(30);
   });
 
   it("a lesson removed from the file is unpublished, not deleted", async () => {

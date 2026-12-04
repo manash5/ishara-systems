@@ -18,6 +18,8 @@ export interface OutlineLesson extends Lesson {
   newSignCount: number;
   /** Different signs the lesson shows (what a review practises). */
   distinctSignCount: number;
+  /** Letters on a checkpoint's Balloon Pop balloons (0 for other lessons). */
+  checkpointLetterCount: number;
   exerciseCount: number;
 }
 
@@ -79,7 +81,17 @@ export class CurriculumPgRepository implements ICurriculumRepository {
       .where(inArray(lessonExercises.lessonId, lessonRows.map((l) => l.id)))
       .groupBy(lessonExercises.lessonId);
 
-    const empty = () => ({ newSignCount: 0, distinctSignCount: 0, exerciseCount: 0 });
+    const balloons = await db
+      .select({ lessonId: lessonExercises.lessonId, payload: lessonExercises.payload })
+      .from(lessonExercises)
+      .where(
+        and(
+          inArray(lessonExercises.lessonId, lessonRows.map((l) => l.id)),
+          eq(lessonExercises.type, "balloon_pop"),
+        ),
+      );
+
+    const empty = () => ({ newSignCount: 0, distinctSignCount: 0, checkpointLetterCount: 0, exerciseCount: 0 });
     const stats = new Map<string, ReturnType<typeof empty>>();
     for (const c of counts) {
       const s = stats.get(c.lessonId) ?? empty();
@@ -91,6 +103,11 @@ export class CurriculumPgRepository implements ICurriculumRepository {
       const s = stats.get(d.lessonId) ?? empty();
       s.distinctSignCount = d.n;
       stats.set(d.lessonId, s);
+    }
+    for (const b of balloons) {
+      const s = stats.get(b.lessonId) ?? empty();
+      s.checkpointLetterCount += ((b.payload as { optionSlugs?: string[] }).optionSlugs ?? []).length;
+      stats.set(b.lessonId, s);
     }
     return unitRows.map((u) => ({
       ...u,

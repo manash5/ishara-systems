@@ -32,7 +32,7 @@ export const LessonContentDto = z.strictObject({
   id: z.uuid(),
   position: z.number().int().min(1),
   title: z.string().min(1),
-  kind: LessonKindSchema.extract(["lesson", "review"]),
+  kind: LessonKindSchema.extract(["lesson", "review", "checkpoint"]),
   xpReward: z.number().int().min(0).default(10),
   minutes: z.number().int().min(1).default(5),
   exercises: z.array(ExerciseContentDto).min(1),
@@ -88,8 +88,8 @@ export function referencedSlugs(file: CurriculumFileDto): Set<string> {
     for (const l of u.lessons) {
       for (const e of l.exercises) {
         slugs.add(e.sign);
-        const p = e.payload as { optionSlugs?: string[] };
-        for (const s of p.optionSlugs ?? []) slugs.add(s);
+        const p = e.payload as { optionSlugs?: string[]; fallback?: { optionSlugs?: string[] } };
+        for (const s of [...(p.optionSlugs ?? []), ...(p.fallback?.optionSlugs ?? [])]) slugs.add(s);
       }
     }
   }

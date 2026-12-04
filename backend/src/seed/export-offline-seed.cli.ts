@@ -4,7 +4,7 @@ import path from "node:path";
 import { closeDb } from "../database/db";
 import { CurriculumPgRepository } from "../repository/curriculum.repository";
 import { SignPgRepository } from "../repository/sign.repository";
-import { LessonService, toExerciseResponse } from "../services/lesson.service";
+import { LessonService, optionSlugsOf, toExerciseResponse } from "../services/lesson.service";
 import { toSignResponse } from "../services/sign.service";
 import type { Sign } from "../models";
 
@@ -51,19 +51,17 @@ async function main() {
   const mediaSlugs = new Set<string>();
   for (const l of chosen) {
     const exercises = await curriculum.exercises(l.id);
-    const slugs = new Set<string>();
-    for (const e of exercises) {
-      for (const s of (e.payload as { optionSlugs?: string[] }).optionSlugs ?? []) slugs.add(s);
-    }
+    const slugs = optionSlugsOf(exercises);
     const byId = new Map(
       (await curriculum.signsByIds([...new Set(exercises.map((e) => e.signId))])).map((s) => [s.id, s]),
     );
     for (const s of byId.values()) slugs.add(s.slug);
     const lessonSigns = await curriculum.signsBySlugs([...slugs]);
     lessonSigns.forEach((s) => mediaSlugs.add(s.slug));
+    const bySlug = new Map(lessonSigns.map((s) => [s.slug, s]));
     const data = {
       lesson: states.get(l.id),
-      exercises: exercises.map((e) => toExerciseResponse(e, byId.get(e.signId)!)),
+      exercises: exercises.map((e) => toExerciseResponse(e, byId.get(e.signId)!, bySlug)),
       signs: lessonSigns.map(plain),
     };
     writeFileSync(path.join(seedDir, "lessons", `${l.id}.json`), `${JSON.stringify(data, null, 2)}\n`);

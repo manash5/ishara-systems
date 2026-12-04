@@ -86,17 +86,15 @@ export class LessonService {
     if (!canOpen(state)) throw new HttpException(404, "Lesson not found");
 
     const exercises = await this.curriculum.exercises(lessonId);
-    const slugs = new Set<string>();
-    for (const e of exercises) {
-      for (const s of (e.payload as { optionSlugs?: string[] }).optionSlugs ?? []) slugs.add(s);
-    }
+    const slugs = optionSlugsOf(exercises);
     const byId = new Map((await this.curriculum.signsByIds([...new Set(exercises.map((e) => e.signId))])).map((s) => [s.id, s]));
     for (const s of byId.values()) slugs.add(s.slug);
     const signs = await this.curriculum.signsBySlugs([...slugs]);
+    const bySlug = new Map(signs.map((s) => [s.slug, s]));
 
     return {
       lesson: toSummary(lesson, state!),
-      exercises: exercises.map((e) => toExerciseResponse(e, byId.get(e.signId)!)),
+      exercises: exercises.map((e) => toExerciseResponse(e, byId.get(e.signId)!, bySlug)),
       signs: await this.signed(signs),
     };
   }
@@ -245,16 +243,36 @@ function toSummary(l: OutlineLesson, state: LessonState): LessonSummaryResponse 
     title: l.title,
     kind: l.kind,
     state,
-    // A lesson counts the signs it teaches; a review, the signs it practises.
-    signCount: l.kind === "review" ? l.distinctSignCount : l.newSignCount,
+    // A lesson counts the signs it teaches; a review, the signs it practises; a checkpoint, its balloon letters.
+    signCount:
+      l.kind === "review" ? l.distinctSignCount : l.kind === "checkpoint" ? l.checkpointLetterCount : l.newSignCount,
     minutes: l.minutes,
   };
 }
 
-const API_TYPES = { watch: "watch", recognise: "recognise", pick_sign: "pickSign", match_pairs: "matchPairs" } as const;
+const API_TYPES = {
+  watch: "watch",
+  recognise: "recognise",
+  pick_sign: "pickSign",
+  match_pairs: "matchPairs",
+  balloon_pop: "balloonPop",
+} as const;
 
-/** A stored exercise in the API's camelCase shape, with the sign it teaches. */
-export function toExerciseResponse(e: LessonExercise, sign: Sign): ExerciseResponse {
+/** Every sign slug the exercises show besides their own sign (options, balloon letters, fallbacks). */
+export function optionSlugsOf(exercises: LessonExercise[]): Set<string> {
+  const slugs = new Set<string>();
+  for (const e of exercises) {
+    const p = e.payload as { optionSlugs?: string[]; fallback?: { optionSlugs?: string[] } };
+    for (const s of [...(p.optionSlugs ?? []), ...(p.fallback?.optionSlugs ?? [])]) slugs.add(s);
+  }
+  return slugs;
+}
+
+/**
+ * A stored exercise in the API's camelCase shape, with the sign it teaches. [bySlug] holds the signs of
+ * [optionSlugsOf] (Balloon Pop sends each letter's glyph and recognition method).
+ */
+export function toExerciseResponse(e: LessonExercise, sign: Sign, bySlug: ReadonlyMap<string, Sign>): ExerciseResponse {
   const type = API_TYPES[e.type as keyof typeof API_TYPES];
   if (!type) throw new Error(`Exercise type ${e.type} isn't served yet`);
   const base = { signId: sign.id, signSlug: sign.slug };
@@ -296,5 +314,21 @@ export function toExerciseResponse(e: LessonExercise, sign: Sign): ExerciseRespo
         optionSlugs: p.optionSlugs as string[],
         videoOrder: p.videoOrder as number[],
       };
+    case "balloonPop": {
+      const fallback = p.fallback as { options: string[]; optionSlugs: string[]; answerIndex: number };
+      return {
+        ...base,
+        type,
+        letters: (p.optionSlugs as string[]).map((slug) => {
+          const s = bySlug.get(slug);
+          if (!s) throw new Error(`Balloon Pop letter ${slug} is missing`);
+          return { slug, glyph: s.glyph ?? s.meaningEn, method: s.recognitionMethod };
+        }),
+        durationSeconds: p.durationSeconds as number,
+        maxEscapes: p.maxEscapes as number,
+        passPops: p.passPops as number,
+        fallback: { ...base, type: "recognise", ...fallback },
+      };
+    }
   }
 }

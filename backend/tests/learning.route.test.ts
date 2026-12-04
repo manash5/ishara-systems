@@ -108,7 +108,11 @@ describe("GET /api/v1/path", () => {
     ]);
     expect(units.reduce((n, u) => n + u.totalCount, 0)).toBe(49);
     const stops = units.flatMap((u) => u.stops);
-    expect(stops).toHaveLength(25);
+    expect(stops).toHaveLength(30);
+    // A checkpoint after every 3 lessons; it counts its balloon letters.
+    const checkpoint = units[0].stops[3];
+    expect(checkpoint).toMatchObject({ type: "checkpoint", title: "Balloon Pop", state: "locked" });
+    expect(checkpoint.lesson!.signCount).toBe(10);
     expect(stops[0].state).toBe("current");
     expect(stops.slice(1).every((s) => s.state === "locked")).toBe(true);
     expect(stops[0].lesson).toMatchObject({ signCount: 4, state: "current" });
@@ -146,6 +150,36 @@ describe("GET /api/v1/lessons/:id", () => {
     const pick = exercises.find((e: { type: string }) => e.type === "pickSign");
     expect(pick.optionSlugs[pick.answerIndex]).toBe(pick.signSlug);
     expect(pick.optionCount).toBe(pick.optionSlugs.length);
+  });
+
+  it("after 3 lessons the Balloon Pop checkpoint opens with its letters, methods and a recognise fallback", async () => {
+    const stops = (await path0())[0].stops;
+    for (const stop of stops.slice(0, 3)) expect((await complete(stop.id)).status).toBe(200);
+    const checkpoint = (await path0())[0].stops[3];
+    expect(checkpoint).toMatchObject({ type: "checkpoint", state: "current" });
+
+    const res = await learner.get(`/api/v1/lessons/${checkpoint.id}`);
+
+    expect(res.status).toBe(200);
+    const { lesson, exercises, signs: lessonSigns } = res.body.data;
+    expect(lesson).toMatchObject({ kind: "checkpoint", title: "Balloon Pop", signCount: 10 });
+    expect(exercises).toHaveLength(1);
+    const [game] = exercises;
+    expect(game).toMatchObject({ type: "balloonPop", durationSeconds: 60, maxEscapes: 3, passPops: 8 });
+    expect(game.letters).toHaveLength(10);
+    const aa = game.letters.find((l: { slug: string }) => l.slug === "aa");
+    expect(aa).toEqual({ slug: "aa", glyph: "आ", method: "dtw" });
+    expect(game.letters.find((l: { slug: string }) => l.slug === "a")).toMatchObject({ method: "classifier" });
+    expect(game.fallback).toMatchObject({ type: "recognise", signId: game.signId, signSlug: game.signSlug });
+    expect(game.fallback.optionSlugs[game.fallback.answerIndex]).toBe(game.signSlug);
+    // Every balloon and fallback letter has its media in `signs`.
+    const slugs = new Set<string>(lessonSigns.map((s: { slug: string }) => s.slug));
+    for (const l of game.letters) expect(slugs.has(l.slug)).toBe(true);
+    for (const s of game.fallback.optionSlugs) expect(slugs.has(s)).toBe(true);
+
+    // Completing it teaches no new signs but still awards its XP.
+    const done = await complete(checkpoint.id);
+    expect(done.body.data).toMatchObject({ newSignCount: 0, xpEarned: 25 });
   });
 
   it("a locked lesson is 404, an unknown one too, a malformed id is 400", async () => {

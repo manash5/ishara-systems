@@ -4,8 +4,19 @@ import { SLUG_PATTERN } from "./sign.types";
 // Single source of truth for curriculum enums: src/models/curriculum.model.ts builds pgEnums from these.
 export const UNIT_COLORS = ["teal", "mint", "lavender", "lime"] as const;
 export const LESSON_KINDS = ["lesson", "review", "chest", "checkpoint"] as const;
-/** Stored snake_case (DB convention); the API sends camelCase (contract: pickSign, matchPairs, signIt). */
-export const EXERCISE_TYPES = ["watch", "recognise", "pick_sign", "match_pairs", "sign_it", "fingerspell"] as const;
+/**
+ * Stored snake_case (DB convention); the API sends camelCase (contract: pickSign, matchPairs, balloonPop).
+ * `sign_it` (greetings) is deferred past v1 and kept only so stored rows stay valid.
+ */
+export const EXERCISE_TYPES = [
+  "watch",
+  "recognise",
+  "pick_sign",
+  "match_pairs",
+  "sign_it",
+  "fingerspell",
+  "balloon_pop",
+] as const;
 
 export const UnitColorSchema = z.enum(UNIT_COLORS);
 export const LessonKindSchema = z.enum(LESSON_KINDS);
@@ -88,11 +99,30 @@ export const MatchPairsPayloadSchema = z
     message: "videoOrder must be a permutation of the word indexes",
   });
 
+/** Balloon Pop rules (docs/game-rules.md → Camera checkpoint). */
+export const BALLOON_POP = { durationSeconds: 60, maxEscapes: 3, passPops: 8, minLetters: 3, maxLetters: 12 } as const;
+
+/**
+ * Camera checkpoint game: balloons carrying [optionSlugs] letters rise over the camera; signing a visible letter pops
+ * it. [fallback] is the recognise exercise used when the learner can't use the camera (its answer is the exercise's
+ * sign).
+ */
+export const BalloonPopPayloadSchema = z
+  .strictObject({
+    optionSlugs: z.array(Slug).min(BALLOON_POP.minLetters).max(BALLOON_POP.maxLetters),
+    durationSeconds: z.number().int().min(10).max(300),
+    maxEscapes: z.number().int().min(1).max(10),
+    passPops: z.number().int().min(1),
+    fallback: RecognisePayloadSchema,
+  })
+  .refine((p) => new Set(p.optionSlugs).size === p.optionSlugs.length, { message: "balloonPop letters must be distinct" });
+
 export const ExercisePayloadSchemas = {
   watch: WatchPayloadSchema,
   recognise: RecognisePayloadSchema,
   pick_sign: PickSignPayloadSchema,
   match_pairs: MatchPairsPayloadSchema,
+  balloon_pop: BalloonPopPayloadSchema,
 } as const;
 export type AuthoredExerciseType = keyof typeof ExercisePayloadSchemas;
 

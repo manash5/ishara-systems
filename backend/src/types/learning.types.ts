@@ -1,7 +1,7 @@
 // API shapes for the Learn path, lessons, completion and the league (ishara-app docs/api-contract.md).
 import type { LessonState } from "../domain/lesson-states";
 import type { LessonKind, UnitColor } from "./curriculum.types";
-import type { SignResponse } from "./sign.types";
+import type { RecognitionMethod, SignResponse } from "./sign.types";
 
 export interface LessonSummaryResponse {
   id: string;
@@ -52,7 +52,24 @@ export type ExerciseResponse =
       answerIndex: number;
       optionCount: number;
     })
-  | (ExerciseBase & { type: "matchPairs"; words: string[]; optionSlugs: string[]; videoOrder: number[] });
+  | (ExerciseBase & { type: "matchPairs"; words: string[]; optionSlugs: string[]; videoOrder: number[] })
+  | (ExerciseBase & {
+      type: "balloonPop";
+      /** The balloons' letters; [method] says how the app checks each (classifier, or dtw for movement letters). */
+      letters: { slug: string; glyph: string; method: RecognitionMethod }[];
+      durationSeconds: number;
+      maxEscapes: number;
+      passPops: number;
+      /** Played instead when the learner can't use the camera. */
+      fallback: RecogniseExerciseResponse;
+    });
+
+export type RecogniseExerciseResponse = ExerciseBase & {
+  type: "recognise";
+  options: string[];
+  optionSlugs: string[];
+  answerIndex: number;
+};
 
 export interface LessonResponse {
   lesson: LessonSummaryResponse;

@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { balancedChunks, buildCurriculum } from "../../src/content/build-curriculum";
+import { uuidV5 } from "../../src/utils/uuid-v5";
 import { CurriculumFileDto, referencedSlugs } from "../../src/dtos/curriculum-content.dto";
 import { SignsContentFileDto } from "../../src/dtos/sign-content.dto";
 
@@ -39,6 +40,7 @@ describe("buildCurriculum (from the real signs.json)", () => {
   });
 
   test("units follow the chart: Vowels first, Conjuncts last, each ending in a review", () => {
+    const kinds = new Set(["lesson", "checkpoint"]);
     expect(curriculum.units.map((u) => u.title)).toEqual([
       "Vowels",
       "क-वर्ग",
@@ -51,8 +53,40 @@ describe("buildCurriculum (from the real signs.json)", () => {
     ]);
     for (const u of curriculum.units) {
       expect(u.lessons.at(-1)!.kind).toBe("review");
-      expect(u.lessons.slice(0, -1).every((l) => l.kind === "lesson")).toBe(true);
+      expect(u.lessons.slice(0, -1).every((l) => kinds.has(l.kind))).toBe(true);
+      expect(u.lessons.map((l) => l.position)).toEqual(u.lessons.map((_, i) => i + 1));
     }
+  });
+
+  test("a Balloon Pop checkpoint follows every 3rd lesson, with the letters those 3 lessons taught", () => {
+    let since: string[] = [];
+    let normal = 0;
+    let checkpoints = 0;
+    for (const l of allLessons) {
+      if (l.kind === "lesson") {
+        normal++;
+        since.push(...l.exercises.filter((e) => e.type === "watch").map((e) => e.sign));
+      } else if (l.kind === "checkpoint") {
+        checkpoints++;
+        expect(normal % 3).toBe(0);
+        expect(l).toMatchObject({ title: "Balloon Pop", xpReward: 20, minutes: 2 });
+        expect(l.exercises).toHaveLength(1);
+        const [e] = l.exercises;
+        const p = e.payload as { optionSlugs: string[]; passPops: number; fallback: { optionSlugs: string[]; answerIndex: number } };
+        expect(e.type).toBe("balloon_pop");
+        expect([...p.optionSlugs].sort()).toEqual([...since].sort());
+        expect(p.optionSlugs.length).toBeGreaterThanOrEqual(3);
+        expect(p.fallback.optionSlugs[p.fallback.answerIndex]).toBe(e.sign);
+        expect(p.optionSlugs).toContain(e.sign);
+        since = [];
+      }
+    }
+    expect(checkpoints).toBe(Math.floor(normal / 3));
+  });
+
+  test("lesson ids don't depend on the checkpoints (completions stay linked)", () => {
+    const vowels1 = allLessons.find((l) => l.title === "अ आ इ ई")!;
+    expect(vowels1.id).toBe(uuidV5("lesson:vowels:1"));
   });
 
   test("lessons teach at most 4 new letters and have at most 14 steps", () => {

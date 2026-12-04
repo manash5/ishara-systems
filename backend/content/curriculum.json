@@ -565,8 +565,55 @@
           ]
         },
         {
-          "id": "0c790bb8-4174-53cf-a4fc-f15d6d0889bd",
+          "id": "fbd374f5-20d2-51ad-8757-9c2d213660ba",
           "position": 4,
+          "title": "Balloon Pop",
+          "kind": "checkpoint",
+          "xpReward": 20,
+          "minutes": 2,
+          "exercises": [
+            {
+              "id": "d65c60bf-078f-5d84-addd-da22fabacc52",
+              "type": "balloon_pop",
+              "sign": "uu",
+              "payload": {
+                "optionSlugs": [
+                  "uu",
+                  "o",
+                  "u",
+                  "ii",
+                  "ai",
+                  "aa",
+                  "a",
+                  "i",
+                  "e",
+                  "ri"
+                ],
+                "durationSeconds": 60,
+                "maxEscapes": 3,
+                "passPops": 8,
+                "fallback": {
+                  "options": [
+                    "ऊ  ū",
+                    "उ  u",
+                    "ऐ  ai",
+                    "ऋ  ṛ"
+                  ],
+                  "optionSlugs": [
+                    "uu",
+                    "u",
+                    "ai",
+                    "ri"
+                  ],
+                  "answerIndex": 0
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "0c790bb8-4174-53cf-a4fc-f15d6d0889bd",
+          "position": 5,
           "title": "औ अं अः",
           "kind": "lesson",
           "xpReward": 10,
@@ -736,7 +783,7 @@
         },
         {
           "id": "46d0d5c3-311e-5634-b6bd-69b528bab77e",
-          "position": 5,
+          "position": 6,
           "title": "Review: Vowels",
           "kind": "review",
           "xpReward": 10,
@@ -1310,8 +1357,53 @@
           ]
         },
         {
-          "id": "b3fff975-95cd-561c-9b57-6cb8fc03bf62",
+          "id": "aa3fa6ee-05fa-535e-b398-1cb9bdc3ec90",
           "position": 3,
+          "title": "Balloon Pop",
+          "kind": "checkpoint",
+          "xpReward": 20,
+          "minutes": 2,
+          "exercises": [
+            {
+              "id": "c9fd005f-36fd-5136-92d9-c317ac880f48",
+              "type": "balloon_pop",
+              "sign": "ah",
+              "payload": {
+                "optionSlugs": [
+                  "ah",
+                  "am",
+                  "ga",
+                  "au",
+                  "kha",
+                  "nga",
+                  "gha",
+                  "ka"
+                ],
+                "durationSeconds": 60,
+                "maxEscapes": 3,
+                "passPops": 8,
+                "fallback": {
+                  "options": [
+                    "क  ka",
+                    "ग  ga",
+                    "अः  aḥ",
+                    "ङ  ṅa"
+                  ],
+                  "optionSlugs": [
+                    "ka",
+                    "ga",
+                    "ah",
+                    "nga"
+                  ],
+                  "answerIndex": 2
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "b3fff975-95cd-561c-9b57-6cb8fc03bf62",
+          "position": 4,
           "title": "Review: क-वर्ग",
           "kind": "review",
           "xpReward": 10,
@@ -2213,8 +2305,53 @@
           ]
         },
         {
-          "id": "2689dc1b-40ce-503c-8963-678c50e1d661",
+          "id": "d2c03128-6432-5a25-8aad-9fbb33e451c9",
           "position": 2,
+          "title": "Balloon Pop",
+          "kind": "checkpoint",
+          "xpReward": 20,
+          "minutes": 2,
+          "exercises": [
+            {
+              "id": "8ab972a3-ed40-5f58-89ec-2e05d53cc707",
+              "type": "balloon_pop",
+              "sign": "ttha",
+              "payload": {
+                "optionSlugs": [
+                  "ttha",
+                  "dda",
+                  "nya",
+                  "ja",
+                  "chha",
+                  "cha",
+                  "jha",
+                  "tta"
+                ],
+                "durationSeconds": 60,
+                "maxEscapes": 3,
+                "passPops": 8,
+                "fallback": {
+                  "options": [
+                    "झ  jha",
+                    "छ  chha",
+                    "ठ  ṭha",
+                    "ड  ḍa"
+                  ],
+                  "optionSlugs": [
+                    "jha",
+                    "chha",
+                    "ttha",
+                    "dda"
+                  ],
+                  "answerIndex": 2
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "2689dc1b-40ce-503c-8963-678c50e1d661",
+          "position": 3,
           "title": "ढ ण",
           "kind": "lesson",
           "xpReward": 10,
@@ -2335,7 +2472,7 @@
         },
         {
           "id": "6f0da7fa-08fe-5715-9f5f-eb88fe5a55c1",
-          "position": 3,
+          "position": 4,
           "title": "Review: ट-वर्ग",
           "kind": "review",
           "xpReward": 10,
@@ -2846,8 +2983,52 @@
           ]
         },
         {
-          "id": "ea8ca255-6222-5889-9492-c967a4293efa",
+          "id": "7403be59-b96d-5259-8624-5398720a901e",
           "position": 3,
+          "title": "Balloon Pop",
+          "kind": "checkpoint",
+          "xpReward": 20,
+          "minutes": 2,
+          "exercises": [
+            {
+              "id": "5ac74127-7c4d-5997-a19f-0c10ae325f37",
+              "type": "balloon_pop",
+              "sign": "da",
+              "payload": {
+                "optionSlugs": [
+                  "da",
+                  "ta",
+                  "nna",
+                  "ddha",
+                  "tha",
+                  "na",
+                  "dha"
+                ],
+                "durationSeconds": 60,
+                "maxEscapes": 3,
+                "passPops": 8,
+                "fallback": {
+                  "options": [
+                    "थ  tha",
+                    "द  da",
+                    "न  na",
+                    "ढ  ḍha"
+                  ],
+                  "optionSlugs": [
+                    "tha",
+                    "da",
+                    "na",
+                    "ddha"
+                  ],
+                  "answerIndex": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "ea8ca255-6222-5889-9492-c967a4293efa",
+          "position": 4,
           "title": "Review: त-वर्ग",
           "kind": "review",
           "xpReward": 10,
@@ -3795,8 +3976,54 @@
           ]
         },
         {
-          "id": "2a479950-545d-5539-90df-3b9011f9024d",
+          "id": "e5a2c1f5-4fa4-5e23-8bd6-21bcd0b9bf03",
           "position": 2,
+          "title": "Balloon Pop",
+          "kind": "checkpoint",
+          "xpReward": 20,
+          "minutes": 2,
+          "exercises": [
+            {
+              "id": "07a916be-bb23-5683-a613-19415db0540f",
+              "type": "balloon_pop",
+              "sign": "pha",
+              "payload": {
+                "optionSlugs": [
+                  "pha",
+                  "ra",
+                  "ma",
+                  "va",
+                  "bha",
+                  "ba",
+                  "pa",
+                  "la",
+                  "ya"
+                ],
+                "durationSeconds": 60,
+                "maxEscapes": 3,
+                "passPops": 8,
+                "fallback": {
+                  "options": [
+                    "फ  pha",
+                    "प  pa",
+                    "र  ra",
+                    "भ  bha"
+                  ],
+                  "optionSlugs": [
+                    "pha",
+                    "pa",
+                    "ra",
+                    "bha"
+                  ],
+                  "answerIndex": 0
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "2a479950-545d-5539-90df-3b9011f9024d",
+          "position": 3,
           "title": "श ष स ह",
           "kind": "lesson",
           "xpReward": 10,
@@ -4012,7 +4239,7 @@
         },
         {
           "id": "0f5391bc-5f7e-5230-aa10-82a9206754d2",
-          "position": 3,
+          "position": 4,
           "title": "Review: य–व · श–ह",
           "kind": "review",
           "xpReward": 10,

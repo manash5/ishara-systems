@@ -22,6 +22,15 @@ export const UNIT_PLAN: readonly { key: string; title: string; groups: readonly 
 ];
 
 /**
+ * A Balloon Pop camera checkpoint follows every [CHECKPOINT_EVERY] normal lessons (counted along the whole path,
+ * reviews excluded) and uses the letters those lessons taught (docs/game-rules.md → Camera checkpoint).
+ */
+export const CHECKPOINT_EVERY = 3;
+export const CHECKPOINT_TITLE = "Balloon Pop";
+export const CHECKPOINT_XP = 20;
+export const CHECKPOINT_MINUTES = 2;
+
+/**
  * Shown under every "watch" exercise. About using the player only — never a description of the NSL
  * sign (those stay unverified placeholders until checked against the NDFN dictionary, CLAUDE.md).
  */

@@ -1,6 +1,16 @@
 import type { CurriculumFileDto, ExerciseContentDto, LessonContentDto, UnitContentDto } from "../dtos/curriculum-content.dto";
 import type { SignContentDto } from "../dtos/sign-content.dto";
-import { UNIT_COLORS, UNIT_PLAN, WATCH_TIP, type LetterGroupKey } from "./curriculum-plan";
+import { BALLOON_POP } from "../types/curriculum.types";
+import {
+  CHECKPOINT_EVERY,
+  CHECKPOINT_MINUTES,
+  CHECKPOINT_TITLE,
+  CHECKPOINT_XP,
+  UNIT_COLORS,
+  UNIT_PLAN,
+  WATCH_TIP,
+  type LetterGroupKey,
+} from "./curriculum-plan";
 import { uuidV5 } from "../utils/uuid-v5";
 
 // Builds backend/content/curriculum.json from signs.json, so lessons always match the published letters.
@@ -112,6 +122,23 @@ class LessonBuilder {
     });
   }
 
+  /** The camera checkpoint: balloons carry [letters]; the fallback recognises the first of them. */
+  balloonPop(letters: SignContentDto[], tiers: SignContentDto[][]) {
+    const [answer] = letters;
+    const options = shuffle([answer, ...distractors(answer, tiers, this.random)], this.random);
+    this.add("balloon_pop", answer.slug, {
+      optionSlugs: letters.map((s) => s.slug),
+      durationSeconds: BALLOON_POP.durationSeconds,
+      maxEscapes: BALLOON_POP.maxEscapes,
+      passPops: BALLOON_POP.passPops,
+      fallback: {
+        options: options.map(letterLabel),
+        optionSlugs: options.map((o) => o.slug),
+        answerIndex: options.findIndex((o) => o.slug === answer.slug),
+      },
+    });
+  }
+
   matchPairs(group: SignContentDto[]) {
     const order = shuffle(
       group.map((_, i) => i),
@@ -136,6 +163,8 @@ export function buildCurriculum(allSigns: readonly SignContentDto[]): Curriculum
 
   const units: UnitContentDto[] = [];
   const learned: SignContentDto[] = []; // letters taught in earlier units
+  let normalLessons = 0; // along the whole path, for the checkpoints
+  let sinceCheckpoint: SignContentDto[] = []; // letters taught since the last checkpoint
 
   UNIT_PLAN.forEach((plan, ui) => {
     const unitLetters = letters.filter((s) => plan.groups.includes(s.letterGroup as LetterGroupKey));
@@ -155,7 +184,7 @@ export function buildCurriculum(allSigns: readonly SignContentDto[]): Curriculum
       if (chunk.length >= 2) b.matchPairs(shuffle(chunk, b.random).slice(0, 3));
       lessons.push({
         id: uuidV5(`lesson:${key}`),
-        position: li + 1,
+        position: lessons.length + 1,
         title: chunk.map((s) => s.glyph ?? s.meaningEn).join(" "),
         kind: "lesson",
         xpReward: 10,
@@ -163,6 +192,26 @@ export function buildCurriculum(allSigns: readonly SignContentDto[]): Curriculum
         exercises: b.build(),
       });
       taughtInUnit.push(...chunk);
+
+      normalLessons++;
+      sinceCheckpoint.push(...chunk);
+      if (normalLessons % CHECKPOINT_EVERY === 0) {
+        const n = normalLessons / CHECKPOINT_EVERY;
+        const cpKey = `${plan.key}:checkpoint:${n}`;
+        const cp = new LessonBuilder(cpKey, rng(cpKey));
+        const letters = shuffle(sinceCheckpoint, cp.random).slice(0, BALLOON_POP.maxLetters);
+        cp.balloonPop(letters, [sinceCheckpoint, taughtInUnit, [...learned].reverse()]);
+        lessons.push({
+          id: uuidV5(`lesson:${cpKey}`),
+          position: lessons.length + 1,
+          title: CHECKPOINT_TITLE,
+          kind: "checkpoint",
+          xpReward: CHECKPOINT_XP,
+          minutes: CHECKPOINT_MINUTES,
+          exercises: cp.build(),
+        });
+        sinceCheckpoint = [];
+      }
     });
 
     // Review (at most 14 steps): up to 8 letters to recognise, up to 4 to pick, and up to 2 match-pairs.

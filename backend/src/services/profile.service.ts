@@ -14,11 +14,16 @@ export type SignsLearnedCounter = (userId: string) => Promise<number>;
 const completions = new CompletionPgRepository();
 const countFromCompletions: SignsLearnedCounter = (userId) => completions.countSignsLearned(userId);
 
+/** Slugs of the signs the learner has learned (same rule as [SignsLearnedCounter]). */
+export type LearnedSignsLister = (userId: string) => Promise<string[]>;
+const listFromCompletions: LearnedSignsLister = (userId) => completions.learnedSignSlugs(userId);
+
 export class ProfileService {
   constructor(
     private readonly profileRepository: IProfileRepository = new ProfilePgRepository(),
     private readonly countSignsLearned: SignsLearnedCounter = countFromCompletions,
     private readonly clock: () => Date = () => new Date(),
+    private readonly listLearnedSigns: LearnedSignsLister = listFromCompletions,
   ) {}
 
   /** The learner's profile, created on first sign-in (and for the demo learner in AUTH_MODE=dev). */
@@ -32,6 +37,12 @@ export class ProfileService {
 
   async getMe(userId: string): Promise<ProfileResponse> {
     return this.toResponse(await this.require(userId));
+  }
+
+  /** Slugs of the signs taught in the lessons the learner completed (Dictionary and Practice unlock these). */
+  async learnedSigns(userId: string): Promise<{ slugs: string[] }> {
+    await this.require(userId);
+    return { slugs: await this.listLearnedSigns(userId) };
   }
 
   async update(userId: string, dto: UpdateProfileDto): Promise<ProfileResponse> {

@@ -350,3 +350,29 @@ describe("GET /api/v1/leaderboard/weekly", () => {
     expect(res.body.data.entries.some((e: { isMe: boolean }) => e.isMe)).toBe(true);
   });
 });
+
+describe("GET /api/v1/me/learned-signs", () => {
+  it("returns 401 without a token", async () => {
+    expect((await request(app).get("/api/v1/me/learned-signs")).status).toBe(401);
+  });
+
+  it("is empty for a new learner", async () => {
+    const res = await learner.get("/api/v1/me/learned-signs");
+
+    expect(res.status).toBe(200);
+    expect(res.body.message).toBe("Learned signs fetched successfully");
+    expect(res.body.data).toEqual({ slugs: [] });
+  });
+
+  it("lists the signs a completed lesson teaches, not its answer options", async () => {
+    const [first] = (await path0())[0].stops;
+    await complete(first.id);
+
+    const res = await learner.get("/api/v1/me/learned-signs");
+
+    expect(res.status).toBe(200);
+    expect(res.body.data.slugs).toEqual(["a", "aa", "i", "ii"]);
+    const me = (await learner.get("/api/v1/me")).body.data;
+    expect(res.body.data.slugs).toHaveLength(me.stats.signsLearned);
+  });
+});

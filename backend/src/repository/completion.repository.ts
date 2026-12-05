@@ -6,6 +6,7 @@ import {
   lessonExercises,
   lessons,
   profiles,
+  signs,
   xpEvents,
   type LessonCompletion,
   type NewLessonCompletion,
@@ -39,6 +40,8 @@ export interface ICompletionRepository {
   addDailyActivity(userId: string, day: string, xp: number, executor?: Executor): Promise<void>;
   /** Distinct signs taught as new in the lessons the learner completed. */
   countSignsLearned(userId: string): Promise<number>;
+  /** Slugs of the published signs [countSignsLearned] counts, sorted by slug. */
+  learnedSignSlugs(userId: string): Promise<string[]>;
   /** XP per learner earned since [from] (every active profile, including 0 XP; suspended ones are left out). */
   weeklyXp(from: Date): Promise<WeeklyXpRow[]>;
   deleteForUser(userId: string, executor?: Executor): Promise<void>;
@@ -101,6 +104,26 @@ export class CompletionPgRepository implements ICompletionRepository {
       .from(lessonExercises)
       .where(and(eq(lessonExercises.type, "watch"), inArray(lessonExercises.lessonId, completed)));
     return row?.n ?? 0;
+  }
+
+  async learnedSignSlugs(userId: string) {
+    const completed = getDb()
+      .selectDistinct({ lessonId: lessonCompletions.lessonId })
+      .from(lessonCompletions)
+      .where(eq(lessonCompletions.userId, userId));
+    const rows = await getDb()
+      .selectDistinct({ slug: signs.slug })
+      .from(lessonExercises)
+      .innerJoin(signs, eq(signs.id, lessonExercises.signId))
+      .where(
+        and(
+          eq(lessonExercises.type, "watch"),
+          eq(signs.isPublished, true),
+          inArray(lessonExercises.lessonId, completed),
+        ),
+      )
+      .orderBy(signs.slug);
+    return rows.map((r) => r.slug);
   }
 
   async weeklyXp(from: Date) {

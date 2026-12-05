@@ -14,6 +14,11 @@ export class ProfileController {
     return ApiResponseHelper.success(res, profile, 200, "Profile fetched successfully");
   };
 
+  getLearnedSigns = async (req: Request, res: Response) => {
+    const learned = await profileService.learnedSigns(req.user!.id);
+    return ApiResponseHelper.success(res, learned, 200, "Learned signs fetched successfully");
+  };
+
   updateMe = async (req: Request, res: Response) => {
     const dto = UpdateProfileDto.parse(req.body ?? {});
     const profile = await profileService.update(req.user!.id, dto);

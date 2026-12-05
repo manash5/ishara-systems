@@ -17,7 +17,8 @@
     "content:curriculum": "tsx src/seed/build-curriculum.cli.ts",
     "seed:curriculum": "tsx src/seed/seed-curriculum.cli.ts",
     "content:offline-seed": "tsx src/seed/export-offline-seed.cli.ts",
-    "admin:promote": "tsx src/seed/promote-admin.cli.ts"
+    "admin:promote": "tsx src/seed/promote-admin.cli.ts",
+    "demo:account": "tsx src/seed/demo-account.cli.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.119.2",
